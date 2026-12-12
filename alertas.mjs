@@ -29,8 +29,9 @@ const tg = (m, body) => fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { met
 const STATE = new URL('./estado.json', import.meta.url);
 const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {};
 if (!st.chats) st.chats = [];
+const nuevos = [];
 const up = await tg('getUpdates', { offset: st.offset || 0 });
-for (const u of up.result || []) { st.offset = u.update_id + 1; const id = u.message?.chat?.id; if (id && !st.chats.includes(id)) { st.chats.push(id); await tg('sendMessage', { chat_id: id, text: '✅ Listo. Vas a recibir acá las señales del top 10 del Laboratorio de estrategias BTC (velas de 1 hora, simulación).' }); } }
+for (const u of up.result || []) { st.offset = u.update_id + 1; const id = u.message?.chat?.id; if (id && !st.chats.includes(id)) { st.chats.push(id); nuevos.push(id); await tg('sendMessage', { chat_id: id, text: '✅ Listo. Vas a recibir acá las señales del top 10 del Laboratorio de estrategias BTC (velas de 1 hora, simulación).' }); } }
 if (!st.chats.length) { console.log('Nadie le escribió al bot todavía.'); fs.writeFileSync(STATE, JSON.stringify(st, null, 1)); process.exit(0); }
 
 // 4) Calcular igual que el tablero (orden por % de acierto)
@@ -49,6 +50,8 @@ res.forEach((r, i) => {
     msgs.push(`${p.dir === 1 ? '🟢 COMPRAR' : '🔴 VENDER'} x${r.lev} · #${i + 1} ${r.st.name}\nAcierto ${r.wr.toFixed(0)}% (${r.w}/${r.trades.length})\nEntrada ${usd(p.e)} · objetivo ${usd(p.tp)} · stop ${usd(p.sl)}\nLiquidación aprox. ${usd(liq)} · salida a más tardar ${new Date(p.until).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`); }
   else { const t = r.trades.at(-1); msgs.push(`⚪ EN ESPERA · #${i + 1} ${r.st.name}\nCerró por ${t ? t.why.toLowerCase() : '—'}${t ? ` (${t.p > 0 ? '+' : ''}${t.p.toFixed(2)}% sin apalancar)` : ''}`); }
 });
+if (nuevos.length) { const resumen = res.slice(0, CFG.top).map((r, i) => `#${i + 1} ${r.st.name} (${r.wr.toFixed(0)}%): ${r.pos ? (r.pos.dir === 1 ? '🟢 COMPRAR x' : '🔴 VENDER x') + r.lev + ' desde ' + usd(r.pos.e) : '⚪ en espera'}`).join('\n');
+  for (const id of nuevos) await tg('sendMessage', { chat_id: id, text: `Estado actual del top 10 · BTC ${usd(live[4])}\n\n${resumen}\n\nDesde ahora te aviso cada vez que alguna cambie de señal. Simulación, no es consejo financiero.` }); }
 st.pos = cur; st.last = new Date().toISOString(); st.src = src;
 if (msgs.length) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · señales nuevas (simulación, no es consejo financiero)\n\n` + msgs.join('\n\n') });
 console.log(src, closed.length, 'velas;', msgs.length, 'mensajes');
