@@ -91,7 +91,7 @@ footer a{color:inherit}
   <label>Stop-loss (× ATR)<input id="sl" type="number" step="0.5" min="0.5" value="1.5"></label>
   <label>Take-profit (× ATR)<input id="tp" type="number" step="0.5" min="0.5" value="3"></label>
   <label>Máx. velas abiertas<input id="mx" type="number" step="1" min="1" value="48"></label>
-  <label>Ordenar por<select id="sort"><option value="wr" selected>% de acierto</option><option value="pnl">Ganancia neta</option><option value="pf">Factor de beneficio</option><option value="oos">Ganancia en el último 30%</option></select></label>
+  <label>Ordenar por<select id="sort"><option value="wr" selected>% de acierto</option><option value="pnl">Ganancia neta</option><option value="pf">Factor de beneficio</option><option value="oos">Ganancia en el último 30%</option><option value="time">Señal más reciente</option></select></label>
   <label>Dirección<select id="dir"><option value="both">Compras y ventas</option><option value="long">Sólo compras</option><option value="short">Sólo ventas</option></select></label>
   <label class="chk"><span>Filtro tendencia EMA 200</span><input id="trf" type="checkbox"></label>
   <label class="chk"><span>Optimizar stop/objetivo por estrategia</span><input id="opt" type="checkbox"></label>
@@ -334,8 +334,10 @@ function compute(){
  const split=Math.floor(I.n*.7);
  results=S.map(s=>{let kk=k;if(k.opt){let best=null;for(const [sl,tp] of GRID){const c2={...k,sl,tp},r=run(s,I,c2,null,WARM,split);if(r.trades.length>=5&&(!best||r.pnl>best.pnl))best={pnl:r.pnl,c2}}if(best)kk=best.c2}
   const r=run(s,I,kk,live);r.oos=run(s,I,kk,null,split,I.n);r.opt=k.opt;return r});
- const key={wr:r=>r.wr,pnl:r=>r.pnl,pf:r=>r.pf,oos:r=>r.oos.pnl}[k.sort];
- results.sort((a,b)=>{const qa=a.trades.length>=k.mt,qb=b.trades.length>=k.mt;if(qa!==qb)return qb-qa;return key(b)-key(a)||b.pnl-a.pnl});
+ const key={wr:r=>r.wr,pnl:r=>r.pnl,pf:r=>r.pf,oos:r=>r.oos.pnl,time:r=>0}[k.sort];
+ const since=r=>r.pos?r.pos.et:(r.lastX||0);
+ if(k.sort==='time')results.sort((a,b)=>since(b)-since(a));
+ else results.sort((a,b)=>{const qa=a.trades.length>=k.mt,qb=b.trades.length>=k.mt;if(qa!==qb)return qb-qa;return key(b)-key(a)||b.pnl-a.pnl});
  results.forEach((r,i)=>r.rank=i+1);
  const now=new Map(results.map(r=>[r.st.id,r.pos?r.pos.dir:0]));
  if(prev)notify(results.filter(r=>r.rank<=10&&prev.get(r.st.id)!==now.get(r.st.id)));
