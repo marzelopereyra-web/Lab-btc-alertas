@@ -1,0 +1,55 @@
+// Alertas de Telegram del Laboratorio de estrategias BTC (simulación, no opera dinero real).
+// Usa exactamente las mismas estrategias que index.html. Corre en GitHub Actions cada hora.
+import fs from 'node:fs';
+const TOKEN = process.env.TELEGRAM_TOKEN;
+if (!TOKEN) { console.log('Falta el secreto TELEGRAM_TOKEN'); process.exit(1); }
+const CFG = { tf: '1h', ms: 36e5, sl: 1.5, tp: 3, mx: 48, mt: 8, dir: 'both', tf200: false, top: 10 };
+
+// 1) Cargar el motor de estrategias desde index.html
+const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const a = html.indexOf('// ---------- indicadores'), b = html.indexOf('// ---------- datos');
+const { S, indicators, run } = new Function(html.slice(a, b) + '\nreturn {S,indicators,run};')();
+
+// 2) Datos de mercado (Binance bloquea servidores de EE. UU.; se usa su espejo y OKX de respaldo)
+async function getJ(u) { const r = await fetch(u, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(u + ' HTTP ' + r.status); return r.json(); }
+async function candles() {
+  try {
+    const u = e => `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000${e ? '&endTime=' + e : ''}`;
+    const x = (await getJ(u())).map(k => k.slice(0, 6).map(Number)); const y = (await getJ(u(x[0][0] - 1))).map(k => k.slice(0, 6).map(Number));
+    return { rows: y.concat(x), src: 'Binance' };
+  } catch (e) {
+    console.log('Binance falló, uso OKX:', e.message); let out = [], after = '';
+    for (let p = 0; p < 4; p++) { const j = await getJ(`https://www.okx.com/api/v5/market/candles?instId=BTC-USDT&bar=1H&limit=300${after ? '&after=' + after : ''}`); const r = j.data.map(k => k.slice(0, 6).map(Number)); if (!r.length) break; out = out.concat(r); after = r.at(-1)[0]; }
+    return { rows: out.reverse(), src: 'OKX' };
+  }
+}
+
+// 3) Telegram: el chat se detecta solo (la persona que le escribió al bot)
+const tg = (m, body) => fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
+const STATE = new URL('./estado.json', import.meta.url);
+const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {};
+if (!st.chats) st.chats = [];
+const up = await tg('getUpdates', { offset: st.offset || 0 });
+for (const u of up.result || []) { st.offset = u.update_id + 1; const id = u.message?.chat?.id; if (id && !st.chats.includes(id)) { st.chats.push(id); await tg('sendMessage', { chat_id: id, text: '✅ Listo. Vas a recibir acá las señales del top 10 del Laboratorio de estrategias BTC (velas de 1 hora, simulación).' }); } }
+if (!st.chats.length) { console.log('Nadie le escribió al bot todavía.'); fs.writeFileSync(STATE, JSON.stringify(st, null, 1)); process.exit(0); }
+
+// 4) Calcular igual que el tablero (orden por % de acierto)
+const { rows, src } = await candles(), now = Date.now();
+const closed = rows.filter(k => k[0] + CFG.ms <= now), live = rows.find(k => k[0] + CFG.ms > now) || closed.at(-1);
+const d = { t: [], o: [], h: [], l: [], c: [], v: [] }; for (const k of closed) { d.t.push(k[0]); d.o.push(k[1]); d.h.push(k[2]); d.l.push(k[3]); d.c.push(k[4]); d.v.push(k[5]); }
+const I = indicators(d); I.t = d.t; I.ms = CFG.ms;
+const res = S.map(s => run(s, I, { ...CFG, tf: CFG.tf200 }, { h: live[2], l: live[3], c: live[4] }));
+res.sort((x, y) => { const qa = x.trades.length >= CFG.mt, qb = y.trades.length >= CFG.mt; if (qa !== qb) return qb - qa; return y.wr - x.wr || y.pnl - x.pnl; });
+const usd = x => '$' + Math.round(x).toLocaleString('es-AR');
+const prev = st.pos || {}, cur = {}, msgs = [];
+res.forEach((r, i) => {
+  const key = r.pos ? r.pos.dir + ':' + r.pos.et : '0'; cur[r.st.id] = key;
+  if (i >= CFG.top || prev[r.st.id] === undefined || prev[r.st.id] === key) return;
+  if (r.pos) { const p = r.pos, liq = p.e * (1 - p.dir / r.lev);
+    msgs.push(`${p.dir === 1 ? '🟢 COMPRAR' : '🔴 VENDER'} x${r.lev} · #${i + 1} ${r.st.name}\nAcierto ${r.wr.toFixed(0)}% (${r.w}/${r.trades.length})\nEntrada ${usd(p.e)} · objetivo ${usd(p.tp)} · stop ${usd(p.sl)}\nLiquidación aprox. ${usd(liq)} · salida a más tardar ${new Date(p.until).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`); }
+  else { const t = r.trades.at(-1); msgs.push(`⚪ EN ESPERA · #${i + 1} ${r.st.name}\nCerró por ${t ? t.why.toLowerCase() : '—'}${t ? ` (${t.p > 0 ? '+' : ''}${t.p.toFixed(2)}% sin apalancar)` : ''}`); }
+});
+st.pos = cur; st.last = new Date().toISOString(); st.src = src;
+if (msgs.length) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · señales nuevas (simulación, no es consejo financiero)\n\n` + msgs.join('\n\n') });
+console.log(src, closed.length, 'velas;', msgs.length, 'mensajes');
+fs.writeFileSync(STATE, JSON.stringify(st, null, 1));
