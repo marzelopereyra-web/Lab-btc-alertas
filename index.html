@@ -57,10 +57,11 @@ button[aria-pressed=true]{background:var(--top);color:#fff;border-color:var(--to
 .ok{color:var(--buy)}.ko{color:var(--sell)}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--buy)}
+.scroll{overflow-x:auto}
 details{font-size:14px}
 summary{cursor:pointer;color:var(--mut);min-height:30px}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-td,th{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right}
+td,th{padding:3px 4px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
 td:first-child,th:first-child{text-align:left}
 .msg{padding:30px 0;font-size:17px}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}
@@ -353,7 +354,8 @@ function card(r){
   <div class="mini">Entrada <b>${usd(p.e)}</b> · ahora <b class="${pp>=0?'ok':'ko'}">${pct(pp)}</b> (x${r.lev}: <b class="${pp>=0?'ok':'ko'}">${pct(pp*r.lev,1)}</b>) · liquidación ≈ <b>${usd(liq)}</b></div>
   <div class="mini">Salida: objetivo <b>${usd(p.tp)}</b>, stop <b>${usd(p.sl)}</b>, señal contraria o a más tardar <b>${fdate(p.until)}</b>. Después queda en espera.</div>`}
  else body=`<div class="mini">Sin operación abierta. Apalancamiento si se activa: <b>x${r.lev}</b>. Entra cuando aparezca la señal: ${esc(r.st.desc)}</div>`;
- const last=r.trades.slice(-8).reverse().map(x=>`<tr><td>${fdate(x.et)}</td><td>${x.dir===1?'Compra':'Venta'}</td><td>${esc(x.why)}</td><td class="${x.p>0?'ok':'ko'}">${pct(x.p)}</td></tr>`).join('');
+ const d100=v=>(v>=0?'+':'−')+'US$'+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}),lv=x=>Math.max(-100,x.p*r.lev),tot1=r.trades.reduce((a,x)=>a+x.p,0),totL=r.trades.reduce((a,x)=>a+lv(x),0);
+ const last=r.trades.slice(-15).reverse().map(x=>`<tr><td>${new Date(x.et).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}</td><td>${x.dir===1?'Compra':'Venta'}</td><td>${esc(x.why)}</td><td class="${x.p>0?'ok':'ko'}">${d100(x.p)}</td><td class="${x.p>0?'ok':'ko'}">${d100(lv(x))}</td></tr>`).join('');
  return `<article class="card">
  <div class="row"><span class="rank">#${r.rank}${r.trades.length<k.mt?' · pocas operaciones':''}</span><span class="cat">${esc(r.st.cat)}</span></div>
  <h3>${esc(r.st.name)}</h3>
@@ -363,8 +365,9 @@ function card(r){
  <div class="bar" aria-hidden="true"><i style="width:${r.wr}%"></i></div>
  <div class="mini">Stop ${r.cfg.sl}×ATR, objetivo ${r.cfg.tp}×ATR${r.opt?' (optimizado)':''} · para ganar necesita acertar más de <b>${r.be.toFixed(0)}%</b> · factor de beneficio <b>${r.pf.toFixed(2)}</b></div>
  <div class="mini">Último 30% del período (prueba fuera de muestra): <b class="${r.oos.pnl>=0?'ok':'ko'}">${pct(r.oos.pnl,1)}</b> con ${r.oos.trades.length} operaciones, ${r.oos.wr.toFixed(0)}% de acierto</div>
+ <div class="mini">Invirtiendo US$100 en cada operación: <b class="${tot1>=0?'ok':'ko'}">${d100(tot1)}</b> sin apalancar · <b class="${totL>=0?'ok':'ko'}">${d100(totL)}</b> con x${r.lev}</div>
  <div class="mini">P&amp;L simulado x1 <b class="${r.pnl>=0?'ok':'ko'}">${pct(r.pnl,1)}</b> · drawdown máx. <b>${r.dd.toFixed(1)}%</b> · ${r.trades.length} operaciones</div>
- <details><summary>Cómo funciona y últimas operaciones</summary><p>${esc(r.st.desc)}</p>${last?`<table><thead><tr><th>Entrada</th><th>Lado</th><th>Cierre</th><th>Resultado</th></tr></thead><tbody>${last}</tbody></table>`:'<p>Todavía sin operaciones en el período.</p>'}</details>
+ <details><summary>Cómo funciona y últimas operaciones</summary><p>${esc(r.st.desc)}</p>${last?`<p class="mini">Cuánto habrías ganado o perdido poniendo US$100 en cada una (ya descontada la comisión; con apalancamiento la pérdida máxima es los US$100).</p><div class="scroll"><table><thead><tr><th>Entrada</th><th>Lado</th><th>Cierre</th><th>US$100 x1</th><th>US$100 x${r.lev}</th></tr></thead><tbody>${last}</tbody></table></div>`:'<p>Todavía sin operaciones en el período.</p>'}</details>
  </article>`;
 }
 function render(){
