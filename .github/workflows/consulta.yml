@@ -1,0 +1,18 @@
+name: Consulta de estrategia
+on:
+  workflow_dispatch:
+    inputs:
+      estrategia: { description: 'Nombre exacto', required: true }
+      temporalidad: { description: '15m, 1h, 4h o 1d', default: '1h' }
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node consulta.mjs "$E" "$T"
+        env:
+          E: ${{ inputs.estrategia }}
+          T: ${{ inputs.temporalidad }}

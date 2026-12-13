@@ -90,6 +90,7 @@ footer a{color:inherit}
  <div class="ctrl">
   <label>Temporalidad<select id="tf"><option value="15m">15 minutos</option><option value="1h" selected>1 hora</option><option value="4h">4 horas</option><option value="1d">1 día</option></select></label>
   <label>Stop-loss (× ATR)<input id="sl" type="number" step="0.5" min="0.5" value="1.5"></label>
+  <label>Stop fijo en % del precio (0 = usar ATR)<input id="slp" type="number" step="0.5" min="0" value="0"></label>
   <label>Take-profit (× ATR)<input id="tp" type="number" step="0.5" min="0.5" value="3"></label>
   <label>Máx. velas abiertas<input id="mx" type="number" step="1" min="1" value="48"></label>
   <label>Ordenar por<select id="sort"><option value="wr" selected>% de acierto</option><option value="pnl">Ganancia neta</option><option value="pf">Factor de beneficio</option><option value="oos">Ganancia en el último 30%</option><option value="time">Señal más reciente</option></select></label>
@@ -285,15 +286,15 @@ function run(st,I,cfg,live,a=WARM,b=I.n){
   let s=0;try{s=st.fn(I,i)||0}catch(e){s=0}
   if(pos&&s&&s!==pos.dir)close(i,c[i],'Señal contraria',t[i]+I.ms);
   let ok=s&&(cfg.dir==='both'||(cfg.dir==='long'?s===1:s===-1))&&(!cfg.tf||(s===1?c[i]>I.e200[i]:c[i]<I.e200[i]));
-  if(!pos&&ok&&!isNaN(I.atr[i])){const a=I.atr[i],e=c[i];pos={dir:s,i,e,et:t[i]+I.ms,sl:e-s*cfg.sl*a,tp:e+s*cfg.tp*a,until:t[i]+I.ms*(cfg.mx+1)}}
+  if(!pos&&ok&&!isNaN(I.atr[i])){const a=I.atr[i],e=c[i];pos={dir:s,i,e,et:t[i]+I.ms,sl:e-s*(cfg.slp>0?e*cfg.slp/100:cfg.sl*a),tp:e+s*cfg.tp*a,until:t[i]+I.ms*(cfg.mx+1)}}
  }
  // vela en curso: chequear stop/objetivo con el precio vivo
  if(pos&&live&&b===n){const hs=pos.dir===1?live.l<=pos.sl:live.h>=pos.sl,ht=pos.dir===1?live.h>=pos.tp:live.l<=pos.tp;if(hs)close(n,pos.sl,'Stop-loss',Date.now());else if(ht)close(n,pos.tp,'Take-profit',Date.now())}
  const w=trades.filter(x=>x.p>0).length,f=trades.length-w;
  let eq=0,peak=0,dd=0;for(const x of trades){eq+=x.p;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq)}
- const wr=trades.length?100*w/trades.length:0,gw=trades.reduce((x,y)=>x+(y.p>0?y.p:0),0),gl=-trades.reduce((x,y)=>x+(y.p<0?y.p:0),0),pf=gl?gw/gl:gw?99:0,A=100*I.atr[n-1]/c[n-1],be=100*(cfg.sl*A+FEE)/((cfg.sl+cfg.tp)*A);
+ const wr=trades.length?100*w/trades.length:0,gw=trades.reduce((x,y)=>x+(y.p>0?y.p:0),0),gl=-trades.reduce((x,y)=>x+(y.p<0?y.p:0),0),pf=gl?gw/gl:gw?99:0,A=100*I.atr[n-1]/c[n-1],slE=cfg.slp>0?cfg.slp:cfg.sl*A,be=100*(slE+FEE)/(slE+cfg.tp*A);
  // apalancamiento sugerido
- const slPct=pos?Math.abs(pos.e-pos.sl)/pos.e:cfg.sl*I.atr[n-1]/c[n-1];
+ const slPct=pos?Math.abs(pos.e-pos.sl)/pos.e:(cfg.slp>0?cfg.slp/100:cfg.sl*I.atr[n-1]/c[n-1]);
  let lev=LEVS.filter(L=>1/L>=2*slPct).pop()||5;
  if(eq<=0||pf<1.2||trades.length<cfg.mt)lev=5;
  return {st,cfg,pf,be,trades,w,f,wr,pnl:eq,dd,pos,lev,lastX:trades.length?trades[trades.length-1].xt:null};
@@ -347,13 +348,13 @@ let filter='all',results=[],lastData=null;
 let alerts=false,prev=null,actx=null;
 function beep(){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}catch(e){}}
 function notify(changes){if(!alerts||!changes.length)return;beep();const txt=changes.map(r=>`${r.st.name}: ${r.pos?(r.pos.dir===1?'COMPRAR x'+r.lev:'VENDER x'+r.lev):'EN ESPERA'}`).join('\n');try{if(window.Notification&&Notification.permission==='granted')new Notification('Nuevas señales BTC (simulación)',{body:txt})}catch(e){}$('status').dataset.alert=txt}
-const cfg=()=>({sl:+$('sl').value||1.5,tp:+$('tp').value||3,mx:+$('mx').value||48,mt:+$('mt').value||8,dir:$('dir').value,tf:$('trf').checked,opt:$('opt').checked,sort:$('sort').value});
+const cfg=()=>({sl:+$('sl').value||1.5,tp:+$('tp').value||3,mx:+$('mx').value||48,slp:Math.max(0,+$('slp').value||0),mt:+$('mt').value||8,dir:$('dir').value,tf:$('trf').checked,opt:$('opt').checked,sort:$('sort').value});
 const GRID=[];for(const sl of [1,1.5,2,3])for(const tp of [1,1.5,2,3,4,6])GRID.push([sl,tp]);
 
 function compute(){
  if(!lastData)return;const {I,live}=lastData,k=cfg();
  const split=Math.floor(I.n*.7);
- results=S.map(s=>{let kk=k;if(k.opt){let best=null;for(const [sl,tp] of GRID){const c2={...k,sl,tp},r=run(s,I,c2,null,WARM,split);if(r.trades.length>=5&&(!best||r.pnl>best.pnl))best={pnl:r.pnl,c2}}if(best)kk=best.c2}
+ results=S.map(s=>{let kk=k;if(k.opt){let best=null;for(const [sl,tp] of GRID){if(k.slp>0&&sl!==1)continue;const c2={...k,sl,tp},r=run(s,I,c2,null,WARM,split);if(r.trades.length>=5&&(!best||r.pnl>best.pnl))best={pnl:r.pnl,c2}}if(best)kk=best.c2}
   const r=run(s,I,kk,live);r.oos=run(s,I,kk,null,split,I.n);r.opt=k.opt;return r});
  const key={wr:r=>r.wr,pnl:r=>r.pnl,pf:r=>r.pf,oos:r=>r.oos.pnl,time:r=>0}[k.sort];
  const since=r=>r.pos?r.pos.et:(r.lastX||0);
@@ -383,7 +384,7 @@ function card(r){
  ${body}
  <div class="stats"><div><b class="ok">${r.w}</b>Aciertos</div><div><b class="ko">${r.f}</b>Fallos</div><div><b>${r.wr.toFixed(1)}%</b>Acierto</div></div>
  <div class="bar" aria-hidden="true"><i style="width:${r.wr}%"></i></div>
- <div class="mini">Stop ${r.cfg.sl}×ATR, objetivo ${r.cfg.tp}×ATR${r.opt?' (optimizado)':''} · para ganar necesita acertar más de <b>${r.be.toFixed(0)}%</b> · factor de beneficio <b>${r.pf.toFixed(2)}</b></div>
+ <div class="mini">Stop ${r.cfg.slp>0?r.cfg.slp+'% del precio':r.cfg.sl+'×ATR'}, objetivo ${r.cfg.tp}×ATR${r.opt?' (optimizado)':''} · para ganar necesita acertar más de <b>${r.be.toFixed(0)}%</b> · factor de beneficio <b>${r.pf.toFixed(2)}</b></div>
  <div class="mini">Último 30% del período (prueba fuera de muestra): <b class="${r.oos.pnl>=0?'ok':'ko'}">${pct(r.oos.pnl,1)}</b> con ${r.oos.trades.length} operaciones, ${r.oos.wr.toFixed(0)}% de acierto</div>
  <div class="mini">Invirtiendo US$100 en cada operación, en total: <b class="${tot1>=0?'ok':'ko'}">${d100(tot1)}</b> sin apalancar · <b class="${totL>=0?'ok':'ko'}">${d100(totL)}</b> con x${r.lev}</div>
  <div class="mini">P&amp;L simulado x1 <b class="${r.pnl>=0?'ok':'ko'}">${pct(r.pnl,1)}</b> · drawdown máx. <b>${r.dd.toFixed(1)}%</b> · ${r.trades.length} operaciones</div>
@@ -415,13 +416,13 @@ async function refresh(full){
 $('rf').addEventListener('click',async()=>{$('rf').disabled=true;$('rf').textContent='Actualizando…';await refresh(false);$('rf').disabled=false;$('rf').textContent='Actualizar ahora'});
 $('al').addEventListener('click',async()=>{alerts=!alerts;$('al').setAttribute('aria-pressed',alerts);$('al').textContent=alerts?'Alertas activas':'Activar alertas';if(alerts){beep();try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}}});
 $('tf').addEventListener('change',()=>{results=[];prev=null;$('grid').innerHTML='<p class="msg">Cargando…</p>';refresh(true)});
-for(const id of ['sl','tp','mx','mt','sort','dir','trf','opt'])$(id).addEventListener('change',()=>{prev=null;compute()});
+for(const id of ['sl','slp','tp','mx','mt','sort','dir','trf','opt'])$(id).addEventListener('change',()=>{prev=null;compute()});
 $('q').addEventListener('input',render);
 for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{filter=b.dataset.f;for(const x of document.querySelectorAll('[data-f]'))x.setAttribute('aria-pressed',x===b);render()});
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
 setInterval(()=>{for(const e of document.querySelectorAll('[data-t]')){const t=+e.dataset.t;if(t)e.textContent=dur(Date.now()-t)}},1000);
 setInterval(()=>refresh(false),30000);
-const KEYS=['tf','sl','tp','mx','mt','sort','dir','trf','opt'];
+const KEYS=['tf','sl','slp','tp','mx','mt','sort','dir','trf','opt'];
 try{const sv=JSON.parse(localStorage.getItem('labBTC')||'{}');for(const id of KEYS)if(id in sv){if($(id).type==='checkbox')$(id).checked=sv[id];else $(id).value=sv[id]}}catch(e){}
 for(const id of KEYS)$(id).addEventListener('change',()=>{try{localStorage.setItem('labBTC',JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]))))}catch(e){}});
 refresh(true);
