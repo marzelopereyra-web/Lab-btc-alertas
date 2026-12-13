@@ -15,10 +15,11 @@
   "CCI ±100": "-1:1797156000000",
   "Williams %R": "1:1797184800000",
   "ADX + cruce DI": "-1:1797159600000",
-  "RSI estocástico": "1:1797170400000",
   "Ruptura con volumen": "0",
   "Donchian con filtro Choppiness": "1:1797040800000",
   "Triple pantalla de Elder": "0",
+  "RSI estocástico": "1:1797170400000",
+  "RSI 50 + EMA 200": "-1:1797159600000",
   "RSI-2 de Connors": "1:1797159600000",
   "Estrella de la mañana / de la tarde": "1:1797127200000",
   "Cruce EMA 20/50": "1:1797084000000",
@@ -48,13 +49,14 @@
   "MACD + filtro RSI": "-1:1797159600000",
   "MACD cruce de señal": "-1:1797159600000",
   "Cinta EMA 5/8/13": "-1:1797163200000",
+  "RSI 50 + ADX": "0",
   "Cruce DEMA 10/30": "-1:1797163200000",
-  "Elder Ray": "1:1797184800000",
+  "Elder Ray": "-1:1797199200000",
   "Reversión a la media (z-score 50)": "0",
   "Tortugas 55 velas (Donchian)": "0",
   "RSI cruce de 50": "1:1797184800000",
-  "Media adaptativa de Kaufman (KAMA)": "1:1797184800000"
+  "Media adaptativa de Kaufman (KAMA)": "-1:1797195600000"
  },
- "last": "2026-12-13T20:55:10.511Z",
+ "last": "2026-12-13T22:02:14.276Z",
  "src": "Binance"
 }
