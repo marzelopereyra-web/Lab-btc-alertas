@@ -2,7 +2,9 @@ name: Alertas Telegram
 on:
   schedule:
     - cron: '3 * * * *'   # cada hora, apenas cierra la vela de 1 h
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      prueba: { description: 'si = manda un mensaje de prueba', default: 'no' }
 permissions:
   contents: write
 concurrency: alertas
@@ -17,6 +19,7 @@ jobs:
       - run: node alertas.mjs
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          PRUEBA: ${{ inputs.prueba }}
       - name: Guardar estado
         run: |
           git config user.name "alertas-bot"
