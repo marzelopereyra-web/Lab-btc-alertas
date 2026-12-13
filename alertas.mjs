@@ -44,8 +44,8 @@ res.sort((x, y) => { const qa = x.trades.length >= CFG.mt, qb = y.trades.length 
 const usd = x => '$' + Math.round(x).toLocaleString('es-AR');
 const prev = st.pos || {}, cur = {}, msgs = [];
 res.forEach((r, i) => {
-  const key = r.pos ? r.pos.dir + ':' + r.pos.et : '0'; cur[r.st.id] = key;
-  if (i >= CFG.top || prev[r.st.id] === undefined || prev[r.st.id] === key) return;
+  const key = r.pos ? r.pos.dir + ':' + r.pos.et : '0'; cur[r.st.name] = key;
+  if (i >= CFG.top || prev[r.st.name] === undefined || prev[r.st.name] === key) return;
   if (r.pos) { const p = r.pos, liq = p.e * (1 - p.dir / r.lev);
     msgs.push(`${p.dir === 1 ? '🟢 COMPRAR' : '🔴 VENDER'} x${r.lev} · #${i + 1} ${r.st.name}\nAcierto ${r.wr.toFixed(0)}% (${r.w}/${r.trades.length})\nEntrada ${usd(p.e)} · objetivo ${usd(p.tp)} · stop ${usd(p.sl)}\nLiquidación aprox. ${usd(liq)} · salida a más tardar ${new Date(p.until).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`); }
   else { const t = r.trades.at(-1); msgs.push(`⚪ EN ESPERA · #${i + 1} ${r.st.name}\nCerró por ${t ? t.why.toLowerCase() : '—'}${t ? ` (${t.p > 0 ? '+' : ''}${t.p.toFixed(2)}% sin apalancar)` : ''}`); }

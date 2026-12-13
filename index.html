@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratorio de estrategias BTC</title>
-<meta name="claude:search" content="Tablero que prueba 56 estrategias de trading técnico sobre Bitcoin con datos públicos de Binance, en modo simulación. Cada estrategia muestra en una tarjeta su señal actual (comprar, vender o en espera), un reloj desde que se activó, el apalancamiento sugerido, la condición de salida y su historial de aciertos y fallos. Las tarjetas se ordenan en un ranking por porcentaje de acierto, como un backtester o screener de señales.">
+<meta name="claude:search" content="Tablero que prueba 50 estrategias de trading técnico sobre Bitcoin con datos públicos de Binance, en modo simulación. Cada estrategia muestra en una tarjeta su señal actual (comprar, vender o en espera), un reloj desde que se activó, el apalancamiento sugerido, la condición de salida y su historial de aciertos y fallos. Las tarjetas se ordenan en un ranking por porcentaje de acierto, como un backtester o screener de señales.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#00463c">
@@ -74,7 +74,7 @@ footer a{color:inherit}
 <header>
  <div class="wrap">
   <h1>Laboratorio de estrategias BTC</h1>
-  <p class="sub">56 estrategias técnicas probadas sobre Bitcoin (BTC/USDT, Binance) en simulación, ordenadas por porcentaje de acierto.</p>
+  <p class="sub">50 estrategias técnicas probadas sobre Bitcoin (BTC/USDT, Binance) en simulación, ordenadas por porcentaje de acierto.</p>
   <div class="hero">
    <div>
     <div class="price" id="px">—</div>
@@ -182,6 +182,14 @@ function indicators(d){
  {const H=hi(h,10),L=lo(l,10);let val=0,f=0;I.fish=nan(n);for(let i=9;i<n;i++){const m=(h[i]+l[i])/2,r=H[i]-L[i]||1;val=.66*((m-L[i])/r-.5)+.67*val;val=Math.max(-.999,Math.min(.999,val));f=.5*Math.log((1+val)/(1-val))+.5*f;I.fish[i]=f}I.fishS=shift(I.fish,1)}
  // Ultimate oscillator
  {const bp=c.map((x,i)=>i?x-Math.min(l[i],c[i-1]):NaN),t=tr.map((x,i)=>i?x:NaN),avg=p=>{const a=sum(bp,p),b=sum(t,p);return a.map((x,i)=>x/b[i])},a7=avg(7),a14=avg(14),a28=avg(28);I.uo=a7.map((x,i)=>100*(4*x+2*a14[i]+a28[i])/7)}
+
+ // --- indicadores de las estrategias nuevas ---
+ {const k=nan(n);let p=NaN;for(let i=10;i<n;i++){let vol=0;for(let j=i-9;j<=i;j++)vol+=Math.abs(c[j]-c[j-1]);const er=vol?Math.abs(c[i]-c[i-10])/vol:0,sc=(er*(2/3-2/31)+2/31)**2;p=isNaN(p)?c[i]:p+sc*(c[i]-p);k[i]=p}I.kama=k}
+ {const rc=p=>c.map((x,i)=>i>=p?100*(x-c[i-p])/c[i-p]:NaN),a=sma(rc(10),10),b2=sma(rc(15),10),c3=sma(rc(20),10),d4=sma(rc(30),15);I.kst=a.map((x,i)=>x+2*b2[i]+3*c3[i]+4*d4[i]);I.kstS=sma(I.kst,9)}
+ {const m=ema(c,23).map((x,i)=>x-I.e50[i]),st=(a)=>{const o=nan(n);let f=NaN;for(let i=0;i<n;i++){if(i<9||isNaN(a[i-9]))continue;let H=-1e18,L=1e18;for(let j=i-9;j<=i;j++){H=Math.max(H,a[j]);L=Math.min(L,a[j])}const v=H>L?100*(a[i]-L)/(H-L):(isNaN(f)?50:f);f=isNaN(f)?v:f+.5*(v-f);o[i]=f}return o};I.stc=st(st(m))}
+ {I.lrU=nan(n);I.lrL=nan(n);const p=50;for(let i=p-1;i<n;i++){let sx=0,sy=0,sxy=0,sxx=0;for(let j=0;j<p;j++){const y=c[i-p+1+j];sx+=j;sy+=y;sxy+=j*y;sxx+=j*j}const b=(p*sxy-sx*sy)/(p*sxx-sx*sx),a=(sy-b*sx)/p;let e=0;for(let j=0;j<p;j++)e+=(c[i-p+1+j]-(a+b*j))**2;const sd=Math.sqrt(e/p),v=a+b*(p-1);I.lrU[i]=v+2*sd;I.lrL[i]=v-2*sd}}
+ {const t1=sum(tr,14),H=hi(h,14),L=lo(l,14);I.chop=t1.map((x,i)=>100*Math.log10(x/(H[i]-L[i]||1))/Math.log10(14))}
+ I.I_rng=h.map((x,i)=>x-l[i]);
  I.bull=h.map((x,i)=>x-I.e13[i]);I.bear=l.map((x,i)=>x-I.e13[i]);
  return I;
 }
@@ -193,6 +201,8 @@ const dn=(a,b,i)=>at(a,i)<at(b,i)&&at(a,i-1)>=at(b,i-1);
 const cr=(a,b,i)=>up(a,b,i)?1:dn(a,b,i)?-1:0;
 const turn=(a,i)=>a[i]>a[i-1]&&a[i-1]<=a[i-2]?1:a[i]<a[i-1]&&a[i-1]>=a[i-2]?-1:0;
 const T='Tendencia',M='Momentum',R='Reversión',B='Ruptura',V='Volumen',C='Velas',X='Combinada';
+// Quitadas el 13/12/2026 por peor resultado con datos reales (acierto, ganancia y último 30% en 1 h; ganancia y acierto en 4 h)
+const DROP=["Cruce de precio y SMA 100", "OBV sobre su media", "Doble momentum de medias", "Cruce EMA 9/21", "Heikin Ashi cambio de color", "Martillo / estrella fugaz", "MFI 20/80", "Hull MA giro", "Estiramiento de 3 ATR", "Cruce de VWAP 24", "Bollinger + RSI extremo", "Vela envolvente", "ROC 10 (momentum)", "Ichimoku Tenkan/Kijun", "Oscilador de Chaikin", "Oscilador Último 30/70"];
 const S=[
 ['Cruce EMA 9/21',T,'Compra cuando la EMA 9 cruza por encima de la EMA 21; vende en el cruce contrario.',(I,i)=>cr(I.e9,I.e21,i)],
 ['Cruce dorado / de la muerte (SMA 50/200)',T,'Cruce de la media de 50 sobre la de 200 (cruce dorado) o por debajo (cruce de la muerte).',(I,i)=>cr(I.s50,I.s200,i)],
@@ -250,7 +260,17 @@ const S=[
 ['Estiramiento de 3 ATR',R,'El precio se aleja más de 3 ATR de la EMA 50: apuesta a que vuelve.',(I,i)=>I.c[i]<I.e50[i]-3*I.atr[i]?1:I.c[i]>I.e50[i]+3*I.atr[i]?-1:0],
 ['Supertrend + EMA 200',X,'Cambio del Supertrend sólo a favor de la tendencia mayor (EMA 200).',(I,i)=>{const s=I.stDir[i]!==I.stDir[i-1]&&I.stDir[i-1]?I.stDir[i]:0;return s===1&&I.c[i]>I.e200[i]?1:s===-1&&I.c[i]<I.e200[i]?-1:0}],
 ['Cruce de precio y SMA 100',T,'El cierre cruza la media simple de 100 velas.',(I,i)=>cr(I.c,I.s100,i)],
-].map(([name,cat,desc,fn],k)=>({id:k,name,cat,desc,fn}));
+['Estrella de la mañana / de la tarde',C,'Tres velas: una fuerte, una chica de indecisión y una fuerte al revés que cierra más allá de la mitad de la primera.',(I,i)=>{const{o,c,atr}=I,b=j=>Math.abs(c[j]-o[j]);if(b(i-2)<.6*atr[i]||b(i-1)>.35*b(i-2))return 0;const mid=(o[i-2]+c[i-2])/2;return c[i-2]<o[i-2]&&c[i]>o[i]&&c[i]>mid&&c[i-2]<I.s20[i-2]?1:c[i-2]>o[i-2]&&c[i]<o[i]&&c[i]<mid&&c[i-2]>I.s20[i-2]?-1:0}],
+['Pauta penetrante / nube oscura',C,'Tras una vela fuerte, la siguiente abre al otro lado y cierra pasando la mitad de su cuerpo sin envolverla.',(I,i)=>{const{o,c,atr}=I;if(Math.abs(c[i-1]-o[i-1])<.6*atr[i])return 0;const mid=(o[i-1]+c[i-1])/2;return c[i-1]<o[i-1]&&o[i]<=c[i-1]&&c[i]>mid&&c[i]<o[i-1]?1:c[i-1]>o[i-1]&&o[i]>=c[i-1]&&c[i]<mid&&c[i]>o[i-1]?-1:0}],
+['Harami con RSI extremo',C,'Vela chica contenida en el cuerpo de la anterior (fuerte) cuando el RSI estaba en sobreventa o sobrecompra.',(I,i)=>{const{o,c}=I,top=Math.max(o[i-1],c[i-1]),bot=Math.min(o[i-1],c[i-1]),inside=Math.max(o[i],c[i])<=top&&Math.min(o[i],c[i])>=bot&&Math.abs(c[i]-o[i])<.5*(top-bot);if(!inside)return 0;return c[i-1]<o[i-1]&&c[i]>o[i]&&I.rsi[i-1]<35?1:c[i-1]>o[i-1]&&c[i]<o[i]&&I.rsi[i-1]>65?-1:0}],
+['Divergencia de RSI',R,'El precio hace un nuevo mínimo (o máximo) pero el RSI no lo acompaña: señal de agotamiento.',(I,i)=>{if(i<45)return 0;const{l,h,rsi}=I;let jl=i-40,jh=i-40;for(let j=i-40;j<=i-8;j++){if(l[j]<l[jl])jl=j;if(h[j]>h[jh])jh=j}const ll=Math.min(...l.slice(i-4,i+1)),hh=Math.max(...h.slice(i-4,i+1));return l[i]===ll&&l[i]<l[jl]&&rsi[i]>rsi[jl]+3&&rsi[i]<40&&I.c[i]>I.o[i]?1:h[i]===hh&&h[i]>h[jh]&&rsi[i]<rsi[jh]-3&&rsi[i]>60&&I.c[i]<I.o[i]?-1:0}],
+['Media adaptativa de Kaufman (KAMA)',T,'El precio cruza la KAMA (10, 2, 30), que se acelera con tendencia y se frena en rango; la KAMA debe ir en la misma dirección.',(I,i)=>{const k=I.kama;return up(I.c,k,i)&&k[i]>k[i-1]?1:dn(I.c,k,i)&&k[i]<k[i-1]?-1:0}],
+['KST (Know Sure Thing)',M,'Oscilador de Pring que suma cuatro velocidades de momentum; opera el cruce con su señal.',(I,i)=>cr(I.kst,I.kstS,i)],
+['Schaff Trend Cycle',M,'MACD pasado dos veces por un estocástico: compra al salir de 25 y vende al bajar de 75.',(I,i)=>up(I.stc,25,i)?1:dn(I.stc,75,i)?-1:0],
+['Canal de regresión lineal',R,'El precio vuelve a entrar en el canal de regresión de 50 velas (±2 desvíos).',(I,i)=>up(I.c,I.lrL,i)?1:dn(I.c,I.lrU,i)?-1:0],
+['Ruptura NR7',B,'La vela anterior fue la de rango más chico de las últimas 7 (compresión); se opera la ruptura.',(I,i)=>{if(i<8)return 0;const r=I.I_rng;for(let j=i-7;j<i-1;j++)if(r[j]<=r[i-1])return 0;return I.c[i]>I.h[i-1]?1:I.c[i]<I.l[i-1]?-1:0}],
+['Donchian con filtro Choppiness',B,'Ruptura de 20 velas sólo cuando el mercado sale de un período lateral (Choppiness alto que empieza a bajar).',(I,i)=>{const ch=I.chop;if(!(ch[i]<50&&Math.max(...ch.slice(i-10,i))>58))return 0;return I.c[i]>I.dh20[i]?1:I.c[i]<I.dl20[i]?-1:0}],
+].filter(([name])=>!DROP.includes(name)).map(([name,cat,desc,fn],k)=>({id:k,name,cat,desc,fn}));
 
 // ---------- backtest ----------
 const LEVS=[5,10,15,20,25,50,75,100,125,150,200],FEE=.1,WARM=60;
