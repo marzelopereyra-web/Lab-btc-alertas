@@ -10,9 +10,9 @@ const x = await getJ(u()), y = await getJ(u(x[0][0] - 1)), rows = y.concat(x).ma
 const d = { t: [], o: [], h: [], l: [], c: [], v: [] }; for (const k of rows) { d.t.push(k[0]); d.o.push(k[1]); d.h.push(k[2]); d.l.push(k[3]); d.c.push(k[4]); d.v.push(k[5]); }
 const I = indicators(d); I.t = d.t; I.ms = ms; const st = S.find(s => s.name === name);
 const out = { velas: I.n, desde: new Date(I.t[0]).toISOString(), atrPct: 100 * I.atr[I.n - 1] / I.c[I.n - 1] };
-for (const [lab, extra] of [['atr1', { sl: 1, slp: 0 }], ['p2', { slp: 2 }], ['p10', { slp: 10 }], ['p0.5', { slp: .5 }]]) for (const tp of [3, 6]) {
+for (const [lab, extra] of [['atr1', { sl: 1, slp: 0 }], ['p2', { slp: 2 }], ['p10', { slp: 10 }], ['sinSenal_p2', { slp: 2, noRev: true }], ['sinSenal_p10', { slp: 10, noRev: true }]]) for (const tp of [3, 6]) {
   const r = run(st, I, { sl: 1.5, tp, mx: 48, mt: 8, dir: 'both', tf: false, ...extra }, null);
   const why = {}; for (const t of r.trades) why[t.why] = (why[t.why] || 0) + 1;
-  out[lab + '_tp' + tp] = { n: r.trades.length, w: r.w, f: r.f, wr: +r.wr.toFixed(1), pnl: +r.pnl.toFixed(2), worst: +Math.min(...r.trades.map(t => t.p)).toFixed(2), best: +Math.max(...r.trades.map(t => t.p)).toFixed(2), dd: +r.dd.toFixed(1), why };
+  out[lab + '_tp' + tp] = { n: r.trades.length, w: r.w, f: r.f, wr: +r.wr.toFixed(1), pnl: +r.pnl.toFixed(2), worst: +Math.min(...r.trades.map(t => t.p)).toFixed(2), best: +Math.max(...r.trades.map(t => t.p)).toFixed(2), dd: +r.dd.toFixed(1), why, x5: +r.trades.reduce((a, t) => a + Math.max(-100, t.p * 5), 0).toFixed(2), liq5: r.trades.filter(t => t.p * 5 <= -100).length, tpPct: +(tp * out.atrPct).toFixed(2) };
 }
 console.log('CONSULTA_JSON ' + JSON.stringify(out));

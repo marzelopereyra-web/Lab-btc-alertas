@@ -284,7 +284,7 @@ function run(st,I,cfg,live,a=WARM,b=I.n){
    if(hs)close(i,pos.sl,'Stop-loss',t[i]+I.ms);else if(ht)close(i,pos.tp,'Take-profit',t[i]+I.ms);else if(i-pos.i>=cfg.mx)close(i,c[i],'Tiempo máximo',t[i]+I.ms);
   }
   let s=0;try{s=st.fn(I,i)||0}catch(e){s=0}
-  if(pos&&s&&s!==pos.dir)close(i,c[i],'Señal contraria',t[i]+I.ms);
+  if(pos&&s&&s!==pos.dir&&!cfg.noRev)close(i,c[i],'Señal contraria',t[i]+I.ms);
   let ok=s&&(cfg.dir==='both'||(cfg.dir==='long'?s===1:s===-1))&&(!cfg.tf||(s===1?c[i]>I.e200[i]:c[i]<I.e200[i]));
   if(!pos&&ok&&!isNaN(I.atr[i])){const a=I.atr[i],e=c[i];pos={dir:s,i,e,et:t[i]+I.ms,sl:e-s*(cfg.slp>0?e*cfg.slp/100:cfg.sl*a),tp:e+s*cfg.tp*a,until:t[i]+I.ms*(cfg.mx+1)}}
  }
