@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratorio de estrategias BTC</title>
-<meta name="claude:search" content="Tablero que prueba 50 estrategias de trading técnico sobre Bitcoin con datos públicos de Binance, en modo simulación. Cada estrategia muestra en una tarjeta su señal actual (comprar, vender o en espera), un reloj desde que se activó, el apalancamiento sugerido, la condición de salida y su historial de aciertos y fallos. Las tarjetas se ordenan en un ranking por porcentaje de acierto, como un backtester o screener de señales.">
+<meta name="claude:search" content="Tablero que prueba 52 estrategias de trading técnico sobre Bitcoin con datos públicos de Binance, en modo simulación. Cada estrategia muestra en una tarjeta su señal actual (comprar, vender o en espera), un reloj desde que se activó, el apalancamiento sugerido, la condición de salida y su historial de aciertos y fallos. Las tarjetas se ordenan en un ranking por porcentaje de acierto, como un backtester o screener de señales.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#00463c">
@@ -74,7 +74,7 @@ footer a{color:inherit}
 <header>
  <div class="wrap">
   <h1>Laboratorio de estrategias BTC</h1>
-  <p class="sub">50 estrategias técnicas probadas sobre Bitcoin (BTC/USDT, Binance) en simulación, ordenadas por porcentaje de acierto.</p>
+  <p class="sub">52 estrategias técnicas probadas sobre Bitcoin (BTC/USDT, Binance) en simulación, ordenadas por porcentaje de acierto.</p>
   <div class="hero">
    <div>
     <div class="price" id="px">—</div>
@@ -261,6 +261,8 @@ const S=[
 ['Estiramiento de 3 ATR',R,'El precio se aleja más de 3 ATR de la EMA 50: apuesta a que vuelve.',(I,i)=>I.c[i]<I.e50[i]-3*I.atr[i]?1:I.c[i]>I.e50[i]+3*I.atr[i]?-1:0],
 ['Supertrend + EMA 200',X,'Cambio del Supertrend sólo a favor de la tendencia mayor (EMA 200).',(I,i)=>{const s=I.stDir[i]!==I.stDir[i-1]&&I.stDir[i-1]?I.stDir[i]:0;return s===1&&I.c[i]>I.e200[i]?1:s===-1&&I.c[i]<I.e200[i]?-1:0}],
 ['Cruce de precio y SMA 100',T,'El cierre cruza la media simple de 100 velas.',(I,i)=>cr(I.c,I.s100,i)],
+['RSI 50 + EMA 200',X,'Cruce del RSI por 50, pero sólo a favor de la tendencia mayor: compra si el precio está sobre la EMA 200 y vende si está debajo.',(I,i)=>{const s=cr(I.rsi,50,i);return s===1&&I.c[i]>I.e200[i]?1:s===-1&&I.c[i]<I.e200[i]?-1:0}],
+['RSI 50 + ADX',X,'Cruce del RSI por 50 sólo cuando hay tendencia fuerte (ADX mayor a 25). Mejor resultado en velas de 1 hora.',(I,i)=>I.adx[i]>25?cr(I.rsi,50,i):0],
 ['Estrella de la mañana / de la tarde',C,'Tres velas: una fuerte, una chica de indecisión y una fuerte al revés que cierra más allá de la mitad de la primera.',(I,i)=>{const{o,c,atr}=I,b=j=>Math.abs(c[j]-o[j]);if(b(i-2)<.6*atr[i]||b(i-1)>.35*b(i-2))return 0;const mid=(o[i-2]+c[i-2])/2;return c[i-2]<o[i-2]&&c[i]>o[i]&&c[i]>mid&&c[i-2]<I.s20[i-2]?1:c[i-2]>o[i-2]&&c[i]<o[i]&&c[i]<mid&&c[i-2]>I.s20[i-2]?-1:0}],
 ['Pauta penetrante / nube oscura',C,'Tras una vela fuerte, la siguiente abre al otro lado y cierra pasando la mitad de su cuerpo sin envolverla.',(I,i)=>{const{o,c,atr}=I;if(Math.abs(c[i-1]-o[i-1])<.6*atr[i])return 0;const mid=(o[i-1]+c[i-1])/2;return c[i-1]<o[i-1]&&o[i]<=c[i-1]&&c[i]>mid&&c[i]<o[i-1]?1:c[i-1]>o[i-1]&&o[i]>=c[i-1]&&c[i]<mid&&c[i]>o[i-1]?-1:0}],
 ['Harami con RSI extremo',C,'Vela chica contenida en el cuerpo de la anterior (fuerte) cuando el RSI estaba en sobreventa o sobrecompra.',(I,i)=>{const{o,c}=I,top=Math.max(o[i-1],c[i-1]),bot=Math.min(o[i-1],c[i-1]),inside=Math.max(o[i],c[i])<=top&&Math.min(o[i],c[i])>=bot&&Math.abs(c[i]-o[i])<.5*(top-bot);if(!inside)return 0;return c[i-1]<o[i-1]&&c[i]>o[i]&&I.rsi[i-1]<35?1:c[i-1]>o[i-1]&&c[i]<o[i]&&I.rsi[i-1]>65?-1:0}],
