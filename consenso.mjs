@@ -16,8 +16,9 @@ for (const [tf, ms] of [['15m', 9e5], ['1h', 36e5]]) {
   for (const [setName, ks] of Object.entries(sel)) {
     const L = new Array(n).fill(0), Sh = new Array(n).fill(0);
     for (let i = 0; i < n; i++) for (const k of ks) { if (pos[k][i] === 1) L[i]++; else if (pos[k][i] === -1) Sh[i]++; }
-    for (const k of [1, 2, 3, 5, 8]) {
-      const fn = (I, i) => L[i] >= k && L[i - 1] < k && Sh[i] === 0 ? 1 : Sh[i] >= k && Sh[i - 1] < k && L[i] === 0 ? -1 : 0;
+    const N = L.map((x, i) => x - Sh[i]);
+    for (const k of setName === 'todas' ? [1, 3, 5, 10, 15, 20] : [1, 2, 3, 5, 7]) {
+      const fn = (I, i) => N[i] >= k && N[i - 1] < k ? 1 : N[i] <= -k && N[i - 1] > -k ? -1 : 0;
       const full = run({ fn }, I, cfg, null), oos = run({ fn }, I, cfg, null, split, n);
       const f = r => [r.trades.length, r.w, r.f, +r.wr.toFixed(1), +r.pnl.toFixed(1)];
       out[`${tf}|${setName}|${k}`] = { todo: f(full), ult30: f(oos) };
