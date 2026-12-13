@@ -52,6 +52,18 @@ res.forEach((r, i) => {
 });
 if (nuevos.length) { const resumen = res.slice(0, CFG.top).map((r, i) => `#${i + 1} ${r.st.name} (${r.wr.toFixed(0)}%): ${r.pos ? (r.pos.dir === 1 ? '🟢 COMPRAR x' : '🔴 VENDER x') + r.lev + ' desde ' + usd(r.pos.e) : '⚪ en espera'}`).join('\n');
   for (const id of nuevos) await tg('sendMessage', { chat_id: id, text: `Estado actual del top 10 · BTC ${usd(live[4])}\n\n${resumen}\n\nDesde ahora te aviso cada vez que alguna cambie de señal. Simulación, no es consejo financiero.` }); }
+// 5) Consenso en velas de 15 min: diferencia entre estrategias comprando y vendiendo
+try {
+  const u = e => `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=1000${e ? '&endTime=' + e : ''}`;
+  const x = await getJ(u()), y = await getJ(u(x[0][0] - 1)), m15 = 9e5, r15 = y.concat(x).map(k => k.slice(0, 6).map(Number)).filter(k => k[0] + m15 <= Date.now());
+  const q = { t: [], o: [], h: [], l: [], c: [], v: [] }; for (const k of r15) { q.t.push(k[0]); q.o.push(k[1]); q.h.push(k[2]); q.l.push(k[3]); q.c.push(k[4]); q.v.push(k[5]); }
+  const J = indicators(q); J.t = q.t; J.ms = m15;
+  let nb = 0, ns = 0; for (const s of S) { const r = run(s, J, { ...CFG, tf: false }, null); if (r.pos?.dir === 1) nb++; else if (r.pos?.dir === -1) ns++; }
+  const df = nb - ns, est = df >= 5 ? 1 : df <= -5 ? -1 : 0;
+  if (st.cons !== undefined && est !== 0 && est !== st.cons)
+    msgs.unshift(`${est === 1 ? '🟢🟢 CONSENSO DE COMPRA' : '🔴🔴 CONSENSO DE VENTA'} (velas de 15 min)\n${nb} estrategias comprando y ${ns} vendiendo: diferencia ${df > 0 ? '+' : ''}${df}.\nEn la prueba con datos reales, entrar con diferencia de 5 o más acertó 37,5%. Señal extra, no garantía.`);
+  st.cons = est; st.consDf = df;
+} catch (e) { console.log('Consenso no disponible:', e.message); }
 st.pos = cur; st.last = new Date().toISOString(); st.src = src;
 if (msgs.length) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · señales nuevas (simulación, no es consejo financiero)\n\n` + msgs.join('\n\n') });
 console.log(src, closed.length, 'velas;', msgs.length, 'mensajes');

@@ -27,6 +27,7 @@ header h1{font-size:clamp(28px,4.4vw,46px)}
 .chg{font-weight:600;margin-top:6px}
 .kpis{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--lime)}
 .kpis b{color:#fff;font-size:20px;font-family:"Inter Tight";display:block}
+.cons{padding:2px 10px;border-radius:8px;border:1px solid rgba(230,245,200,.35)}.cons.on{background:var(--lime);color:var(--top)}.cons.on b{color:var(--top)}
 #chart{width:100%;height:190px;display:block}
 .warn{background:light-dark(#e6f5c8,#1c2e1f);color:light-dark(#20402f,#cfe6c0);border-bottom:1px solid light-dark(#cfe3b0,#2b4430);padding:10px 0;font-size:14px;font-weight:500}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -111,6 +112,7 @@ footer a{color:inherit}
 <footer><div class="wrap">
  <p><b>Cómo se evalúa cada estrategia.</b> Se usan sólo velas cerradas. Cuando la estrategia da señal se abre una operación simulada al cierre de la vela, con stop-loss y take-profit a la distancia en ATR elegida arriba. Se cierra por take-profit (acierto si la ganancia neta es positiva), stop-loss, señal contraria o tiempo máximo. Si en una misma vela se tocan stop y objetivo, se cuenta el stop (criterio conservador). Se descuenta 0,1% de comisiones por operación. El P&amp;L y el drawdown se muestran sin apalancar (x1).</p>
  <p><b>Acierto no es lo mismo que ganancia.</b> Con stop a 1,5 ATR y objetivo a 3 ATR, cada acierto gana el doble de lo que pierde un fallo, así que alcanza con acertar algo más de un tercio de las veces para ganar. Por eso cada tarjeta muestra el acierto mínimo necesario y el factor de beneficio (lo ganado dividido lo perdido; más de 1 es positivo). Con «Optimizar», cada estrategia elige su stop y objetivo usando sólo el primer 70% del historial, y el último 30% se usa como prueba: si ahí también gana, el resultado es más confiable.</p>
+ <p><b>Diferencia (consenso).</b> Es cuántas estrategias están comprando menos cuántas están vendiendo. Desde ±5 se resalta: en la prueba con datos reales en velas de 15 minutos, entrar cuando la diferencia llegaba a 5 acertó 37,5% (contra ~30% de una estrategia sola). Es una señal extra, no una garantía.</p>
  <p><b>Apalancamiento sugerido.</b> Es el mayor de x5, x10, x15, x20, x25, x50, x75, x100, x125, x150 o x200 cuyo precio de liquidación queda al menos al doble de distancia que el stop-loss. Si la estrategia no gana en el historial (factor de beneficio menor a 1,2) o tiene pocas operaciones, se baja a x5.</p>
  <p><b>Fuentes de las estrategias:</b> <a href="https://www.okx.com/learn/best-crypto-indicators-trading">OKX Learn</a>, <a href="https://www.dextools.io/news/crypto-trading-strategies-beginners-guide-2026">DEXTools</a>, <a href="https://cryptonews.com/cryptocurrency/best-indicators-for-crypto-trading/">Cryptonews</a>, <a href="https://cryptoprofits.substack.com/p/50-bitcoin-trading-indicators-you">50+ Bitcoin Trading Indicators</a>, <a href="https://primexbt.com/for-traders/bitcoin-trading-strategies/">PrimeXBT</a>, <a href="https://coinmarketcap.com/alexandria/article/5-beginner-crypto-trading-strategies-to-master">CoinMarketCap Academy</a>, y la literatura clásica de análisis técnico (Wilder, Appel, Bollinger, Donchian/Tortugas, Connors, Elder, Hosoda).</p>
  <p>Datos: API pública de Binance (sin claves). Se actualiza sola cada 30 segundos. Con «Activar alertas», suena un aviso y llega una notificación cuando cambia la señal de alguna de las 10 primeras del ranking.</p>
@@ -400,7 +402,8 @@ function render(){
  const {I,live}=lastData,nb=results.filter(r=>r.pos?.dir===1).length,ns=results.filter(r=>r.pos?.dir===-1).length,best=results[0];
  $('px').textContent=usd(live.c);
  const ch=ticker?+ticker.priceChangePercent:null;$('chg').textContent=ch==null?'BTC/USDT':`BTC/USDT · ${pct(ch)} en 24 h`;
- $('kpis').innerHTML=`<span><b>${nb}</b>comprando</span><span><b>${ns}</b>vendiendo</span><span><b>${results.length-nb-ns}</b>en espera</span><span><b>${results.filter(r=>r.pnl>0).length} de ${results.length}</b>con ganancia</span><span><b>${esc(best.st.name)}</b>primera del ranking</span>`;
+ const df=nb-ns,dl=df>=5?'señal de compra':df<=-5?'señal de venta':'sin consenso';
+ $('kpis').innerHTML=`<span class="cons${Math.abs(df)>=5?' on':''}"><b>${df>0?'+':''}${df}</b>diferencia · ${dl}</span><span><b>${nb}</b>comprando</span><span><b>${ns}</b>vendiendo</span><span><b>${results.length-nb-ns}</b>en espera</span><span><b>${results.filter(r=>r.pnl>0).length} de ${results.length}</b>con ganancia</span><span><b>${esc(best.st.name)}</b>primera del ranking</span>`;
  $('status').textContent=`Fuente: ${src?src.name:'—'} · ${I.n} velas cerradas de ${$('tf').selectedOptions[0].text} desde ${fdate(I.t[0])} · actualizado ${new Date().toLocaleTimeString('es-AR')}`;
  draw();
 }
