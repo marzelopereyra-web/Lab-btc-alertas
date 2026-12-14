@@ -1,7 +1,8 @@
 name: Alertas Telegram
 on:
   schedule:
-    - cron: '3 * * * *'   # cada hora, apenas cierra la vela de 1 h
+    - cron: '3 * * * *'    # cada hora, apenas cierra la vela de 1 h
+    - cron: '33 * * * *'   # refuerzo: GitHub a veces atrasa o saltea corridas
   workflow_dispatch:
     inputs:
       prueba: { description: 'si = manda un mensaje de prueba', default: 'no' }
