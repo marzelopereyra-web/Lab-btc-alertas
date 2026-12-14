@@ -4,12 +4,12 @@
  ],
  "offset": 145296286,
  "pos": {
-  "Cruce dorado / de la muerte (SMA 50/200)": "0",
+  "Cruce dorado / de la muerte (SMA 50/200)": "-1:1797278400000",
   "Harami con RSI extremo": "0",
   "Giro del histograma MACD": "1:1797249600000",
   "Tortugas 20 velas (Donchian)": "-1:1797238800000",
-  "Divergencia de RSI": "0",
   "RSI 50 + EMA 200": "0",
+  "Divergencia de RSI": "1:1797274800000",
   "CCI ±100": "1:1797264000000",
   "Ruptura de Bandas de Bollinger": "-1:1797238800000",
   "Williams %R": "1:1797264000000",
@@ -27,8 +27,8 @@
   "TRIX": "0",
   "Estrella de la mañana / de la tarde": "0",
   "Transformada de Fisher": "1:1797256800000",
-  "Ruptura de inside bar": "0",
   "Ruptura NR7": "-1:1797235200000",
+  "Ruptura de inside bar": "0",
   "Ruptura del canal de Keltner": "-1:1797242400000",
   "Aroon 25": "0",
   "Squeeze de Bollinger/Keltner": "-1:1797235200000",
@@ -57,8 +57,8 @@
   "Reversión a la media (z-score 50)": "1:1797249600000",
   "Media adaptativa de Kaufman (KAMA)": "0"
  },
- "last": "2026-12-14T18:56:51.852Z",
+ "last": "2026-12-14T20:19:17.690Z",
  "src": "Binance",
  "cons": -1,
- "consDf": -17
+ "consDf": -11
 }
