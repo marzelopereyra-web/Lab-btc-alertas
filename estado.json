@@ -105,10 +105,10 @@
   "Dual Thrust de Michael Chalek": "-1:1797346800000",
   "Bow Tie de Dave Landry": "0"
  },
- "last": "2026-12-15T21:07:37.087Z",
+ "last": "2026-12-15T21:45:30.655Z",
  "src": "Binance",
- "cons": 1,
- "consDf": 9,
+ "cons": -1,
+ "consDf": -9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
