@@ -25,14 +25,15 @@ async function candles() {
 }
 
 // 3) Telegram: el chat se detecta solo (la persona que le escribió al bot)
-const tg = (m, body) => fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
+const DRY = process.env.DRY === 'si';
+const tg = (m, body) => DRY ? Promise.resolve({ result: [] }) : fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
 const STATE = new URL('./estado.json', import.meta.url);
 const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {};
 if (!st.chats) st.chats = [];
 const nuevos = [];
 const up = await tg('getUpdates', { offset: st.offset || 0 });
 for (const u of up.result || []) { st.offset = u.update_id + 1; const id = u.message?.chat?.id; if (id && !st.chats.includes(id)) { st.chats.push(id); nuevos.push(id); await tg('sendMessage', { chat_id: id, text: '✅ Listo. Vas a recibir acá las señales del top 10 del Laboratorio de estrategias BTC (velas de 1 hora, simulación).' }); } }
-if (!st.chats.length) { console.log('Nadie le escribió al bot todavía.'); fs.writeFileSync(STATE, JSON.stringify(st, null, 1)); process.exit(0); }
+if (!st.chats.length && !DRY) { console.log('Nadie le escribió al bot todavía.'); fs.writeFileSync(STATE, JSON.stringify(st, null, 1)); process.exit(0); }
 
 // 4) Calcular igual que el tablero (orden por % de acierto)
 const { rows, src } = await candles(), now = Date.now();
@@ -78,4 +79,5 @@ st.pos = cur; st.last = new Date().toISOString(); st.src = src;
 if (process.env.PRUEBA === 'si') { const k = res.findIndex(r => r.pos); if (k >= 0) msgs.push('🧪 MENSAJE DE PRUEBA (formato nuevo)\n\n' + fmt(res[k], k)); }
 if (msgs.length) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · señales nuevas (simulación, no es consejo financiero)\n\n` + msgs.join('\n\n') });
 console.log(src, closed.length, 'velas;', msgs.length, 'mensajes');
+if (DRY) { console.log('TOP10 (1 h):\n' + res.slice(0, CFG.top).map((r, i) => `#${i + 1} ${r.st.name} ${r.wr.toFixed(0)}% ${r.pos ? (r.pos.dir === 1 ? 'COMPRA' : 'VENTA') + ' desde ' + hora(r.pos.et) : 'espera'}`).join('\n') + `\nTotal 1 h: ${res.filter(r => r.pos?.dir === 1).length} comprando, ${res.filter(r => r.pos?.dir === -1).length} vendiendo · consenso 15m ${st.consDf}`); process.exit(0); }
 fs.writeFileSync(STATE, JSON.stringify(st, null, 1));
