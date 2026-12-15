@@ -6,7 +6,7 @@
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Harami con RSI extremo": "0",
-  "Giro del histograma MACD": "0",
+  "Giro del histograma MACD": "1:1797296400000",
   "Tortugas 20 velas (Donchian)": "-1:1797289200000",
   "Ruptura de Bandas de Bollinger": "-1:1797289200000",
   "RSI 50 + EMA 200": "0",
@@ -15,7 +15,7 @@
   "ADX + cruce DI": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "Williams %R": "1:1797292800000",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "1:1797296400000",
   "MACD cruce de cero": "0",
   "Ruptura con volumen": "-1:1797289200000",
   "RSI estocástico": "0",
@@ -41,7 +41,7 @@
   "MACD + filtro RSI": "0",
   "Schaff Trend Cycle": "0",
   "Ichimoku ruptura de nube": "0",
-  "Rebote en Bandas de Bollinger": "0",
+  "Rebote en Bandas de Bollinger": "1:1797296400000",
   "MACD cruce de señal": "0",
   "RSI 50 + ADX": "0",
   "Supertrend (10, 3)": "0",
@@ -55,10 +55,10 @@
   "Tortugas 55 velas (Donchian)": "-1:1797289200000",
   "RSI cruce de 50": "0",
   "Media adaptativa de Kaufman (KAMA)": "0",
-  "Reversión a la media (z-score 50)": "0"
+  "Reversión a la media (z-score 50)": "1:1797296400000"
  },
- "last": "2026-12-15T00:46:27.216Z",
+ "last": "2026-12-15T01:33:20.704Z",
  "src": "Binance",
  "cons": 0,
- "consDf": 2
+ "consDf": -3
 }
