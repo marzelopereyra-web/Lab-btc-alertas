@@ -21,10 +21,10 @@
   "Williams %R": "1:1797325200000",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "Parabolic SAR": "1:1797332400000",
-  "RSI estocástico": "0",
   "RSI-2 de Connors": "-1:1797339600000",
   "Ruptura con volumen": "0",
   "Donchian con filtro Choppiness": "0",
+  "RSI estocástico": "-1:1797343200000",
   "Canal de regresión lineal": "1:1797325200000",
   "Pauta penetrante / nube oscura": "0",
   "Cruce EMA 20/50": "0",
@@ -41,7 +41,7 @@
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura NR7": "1:1797339600000",
   "Transformada de Fisher": "1:1797325200000",
-  "KST (Know Sure Thing)": "0",
+  "KST (Know Sure Thing)": "1:1797343200000",
   "Triple pantalla de Elder": "0",
   "MACD + filtro RSI": "0",
   "Pivotes clásicos R1/S1": "0",
@@ -57,10 +57,10 @@
   "Tortugas 55 velas (Donchian)": "0",
   "Reversión a la media (z-score 50)": "0"
  },
- "last": "2026-12-15T13:35:30.572Z",
+ "last": "2026-12-15T14:24:52.302Z",
  "src": "Binance",
- "cons": 0,
- "consDf": 0,
+ "cons": -1,
+ "consDf": -17,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -118,7 +118,7 @@
    "e": 45876.7,
    "lev": 25,
    "sent": 1797341729653,
-   "upd": false,
+   "upd": true,
    "hit": true
   }
  ]
