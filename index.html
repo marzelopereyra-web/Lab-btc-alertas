@@ -46,6 +46,7 @@ button[aria-pressed=true]{background:var(--top);color:#fff;border-color:var(--to
 .rank{font:700 14px "Inter Tight";color:var(--mut)}
 .card h3{font-size:19px}
 .cat{font-size:12px;color:var(--mut)}
+.lib{display:inline-block;min-width:1.4em;text-align:center;font-size:13px;font-weight:700;padding:0 5px;margin-right:6px;border-radius:5px;background:#1d4ed8;color:#fff;vertical-align:2px}
 .sig{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:9px;color:#fff;font-weight:700}
 .sig.b{background:var(--buy)}.sig.s{background:var(--sell)}.sig.w{background:var(--wait)}
 .sig .t{font:600 15px Inter;font-variant-numeric:tabular-nums}
@@ -87,7 +88,7 @@ footer a{color:inherit}
   </div>
  </div>
 </header>
-<div class="warn"><div class="wrap">Modo simulación: nada de esto opera dinero real ni es consejo financiero. Con apalancamiento x50 alcanza un movimiento de ~2% en contra para liquidar la posición; con x100, ~1%; con x200, ~0,5%. Los resultados pasados no garantizan los futuros.</div></div>
+<div class="warn"><div class="wrap">Modo simulación: nada de esto opera dinero real ni es consejo financiero. Con apalancamiento x50 alcanza un movimiento de ~2% en contra para liquidar la posición; con x100, ~1%; con x200, ~0,5%; con x300, ~0,3%. Los resultados pasados no garantizan los futuros.</div></div>
 <main class="wrap">
  <div class="ctrl">
   <label>Temporalidad<select id="tf"><option value="15m">15 minutos</option><option value="1h" selected>1 hora</option><option value="4h">4 horas</option><option value="1d">1 día</option></select></label>
@@ -106,19 +107,20 @@ footer a{color:inherit}
   <button id="rf">Actualizar ahora</button>
   <button id="al" aria-pressed="false">Activar alertas</button>
   <div class="tabs" role="group" aria-label="Filtrar por señal">
-   <button data-f="all" aria-pressed="true">Todas</button><button data-f="b" aria-pressed="false">Comprar</button><button data-f="s" aria-pressed="false">Vender</button><button data-f="w" aria-pressed="false">En espera</button>
+   <button data-f="all" aria-pressed="true">Todas</button><button data-f="b" aria-pressed="false">Comprar</button><button data-f="s" aria-pressed="false">Vender</button><button data-f="w" aria-pressed="false">En espera</button><button data-f="L" aria-pressed="false">L · Libertex</button>
   </div>
  </div>
  <div class="status" id="status"></div>
  <div class="grid" id="grid"></div>
 </main>
 <footer><div class="wrap">
- <p><b>Cómo se evalúa cada estrategia.</b> Se usan sólo velas cerradas. Cuando la estrategia da señal se abre una operación simulada al cierre de la vela, con stop-loss y take-profit a la distancia en ATR elegida arriba. Se cierra por take-profit (acierto si la ganancia neta es positiva), stop-loss, señal contraria o tiempo máximo. Si en una misma vela se tocan stop y objetivo, se cuenta el stop (criterio conservador). Se descuenta 0,1% de comisiones por operación. El P&amp;L y el drawdown se muestran sin apalancar (x1).</p>
+ <p><b>Cómo se evalúa cada estrategia.</b> Se usan sólo velas cerradas. Cuando la estrategia da señal se abre una operación simulada al cierre de la vela, con stop-loss y take-profit a la distancia en ATR elegida arriba. Se cierra por take-profit (acierto si la ganancia neta es positiva), stop-loss, señal contraria o tiempo máximo. Si en una misma vela se tocan stop y objetivo, se cuenta el stop (criterio conservador). Se descuenta 0,05% por operación, que es el costo del diferencial de BTC en Libertex (unos US$19 con BTC cerca de US$45.000). El P&amp;L y el drawdown se muestran sin apalancar (x1).</p>
  <p><b>Acierto no es lo mismo que ganancia.</b> Con stop a 1,5 ATR y objetivo a 3 ATR, cada acierto gana el doble de lo que pierde un fallo, así que alcanza con acertar algo más de un tercio de las veces para ganar. Por eso cada tarjeta muestra el acierto mínimo necesario y el factor de beneficio (lo ganado dividido lo perdido; más de 1 es positivo). Con «Optimizar», cada estrategia elige su stop y objetivo usando sólo el primer 70% del historial, y el último 30% se usa como prueba: si ahí también gana, el resultado es más confiable.</p>
  <p><b>Modo alto acierto.</b> Pone velas de 4 horas, stop a 4 ATR y objetivo a 1 ATR. Así se acierta mucho más seguido (en la prueba con datos reales, varias estrategias pasaron el 85%), pero cada fallo cuesta lo que unas 4 ganancias: una racha de 2 o 3 fallos se come muchos aciertos. No uses apalancamiento alto con este modo.</p>
  <p><b>Tablero y Telegram.</b> El robot de Telegram usa siempre velas de 1 hora, stop 1,5 ATR, objetivo 3 ATR, compras y ventas, sin filtro de tendencia y sin optimizar (el consenso lo mide en velas de 15 minutos). Si el tablero tiene otros ajustes, las señales pueden no coincidir: el botón «Igual que Telegram» pone los mismos.</p>
+ <p><b>Estrategias L (Libertex).</b> Las 12 marcadas con <span class="lib">L</span> entraron el 15/12/2026 en lugar de las 12 que más fallaban. Se eligieron probándolas con datos reales y con el costo del diferencial de BTC en Libertex. Con el botón «L · Libertex» se ven sólo ellas.</p>
  <p><b>Diferencia (consenso).</b> Es cuántas estrategias están comprando menos cuántas están vendiendo. Desde ±5 se resalta: en la prueba con datos reales en velas de 15 minutos, entrar cuando la diferencia llegaba a 5 acertó 37,5% (contra ~30% de una estrategia sola). Es una señal extra, no una garantía.</p>
- <p><b>Apalancamiento sugerido.</b> Es el mayor de x5, x10, x15, x20, x25, x50, x75, x100, x125, x150 o x200 cuyo precio de liquidación queda al menos al doble de distancia que el stop-loss. Si la estrategia no gana en el historial (factor de beneficio menor a 1,2) o tiene pocas operaciones, se baja a x5.</p>
+ <p><b>Apalancamiento sugerido.</b> Es el mayor de x5, x10, x15, x20, x25, x50, x75, x100, x125, x150, x200 o x300 (el máximo de Libertex para BTC) cuyo precio de liquidación queda al menos al doble de distancia que el stop-loss. Si la estrategia no gana en el historial (factor de beneficio menor a 1,2) o tiene pocas operaciones, se baja a x5.</p>
  <p><b>Fuentes de las estrategias:</b> <a href="https://www.okx.com/learn/best-crypto-indicators-trading">OKX Learn</a>, <a href="https://www.dextools.io/news/crypto-trading-strategies-beginners-guide-2026">DEXTools</a>, <a href="https://cryptonews.com/cryptocurrency/best-indicators-for-crypto-trading/">Cryptonews</a>, <a href="https://cryptoprofits.substack.com/p/50-bitcoin-trading-indicators-you">50+ Bitcoin Trading Indicators</a>, <a href="https://primexbt.com/for-traders/bitcoin-trading-strategies/">PrimeXBT</a>, <a href="https://coinmarketcap.com/alexandria/article/5-beginner-crypto-trading-strategies-to-master">CoinMarketCap Academy</a>, y la literatura clásica de análisis técnico (Wilder, Appel, Bollinger, Donchian/Tortugas, Connors, Elder, Hosoda).</p>
  <p>Datos: API pública de Binance (sin claves). Se actualiza sola cada 30 segundos. Con «Activar alertas», suena un aviso y llega una notificación cuando cambia la señal de alguna de las 10 primeras del ranking.</p>
 </div></footer>
@@ -199,6 +201,11 @@ function indicators(d){
  {const t1=sum(tr,14),H=hi(h,14),L=lo(l,14);I.chop=t1.map((x,i)=>100*Math.log10(x/(H[i]-L[i]||1))/Math.log10(14))}
  I.I_rng=h.map((x,i)=>x-l[i]);
  I.bull=h.map((x,i)=>x-I.e13[i]);I.bear=l.map((x,i)=>x-I.e13[i]);
+ // --- indicadores de las estrategias de Libertex (15/12) ---
+ {const t=d.t||[];I.e100=ema(c,100);I.pdh=nan(n);I.pdl=nan(n);I.vwd=nan(n);I.hr=new Array(n).fill(0);let day=-1,dh=-Infinity,dl=Infinity,ph=NaN,pl=NaN,pv=0,vv=0;for(let i=0;i<n;i++){const dd=Math.floor(t[i]/864e5);I.hr[i]=new Date(t[i]).getUTCHours();if(dd!==day){if(day>=0){ph=dh;pl=dl}day=dd;dh=-Infinity;dl=Infinity;pv=0;vv=0}I.pdh[i]=ph;I.pdl[i]=pl;dh=Math.max(dh,h[i]);dl=Math.min(dl,l[i]);pv+=tp[i]*v[i];vv+=v[i];I.vwd[i]=vv?pv/vv:NaN}}
+ I.dh50=shift(hi(h,50),1);I.dl50=shift(lo(l,50),1);
+ I.ibs=c.map((x,i)=>h[i]>l[i]?(x-l[i])/(h[i]-l[i]):.5);
+ I.fibB=nan(n);I.fibS=nan(n);for(let i=60;i<n;i++){let jh=i-50,jl=i-50;for(let j=i-50;j<i;j++){if(h[j]>h[jh])jh=j;if(l[j]<l[jl])jl=j}const rg=h[jh]-l[jl];if(rg<3*I.atr[i])continue;if(jl<jh)I.fibB[i]=h[jh]-.618*rg;else I.fibS[i]=l[jl]+.618*rg}
  return I;
 }
 
@@ -210,7 +217,8 @@ const cr=(a,b,i)=>up(a,b,i)?1:dn(a,b,i)?-1:0;
 const turn=(a,i)=>a[i]>a[i-1]&&a[i-1]<=a[i-2]?1:a[i]<a[i-1]&&a[i-1]>=a[i-2]?-1:0;
 const T='Tendencia',M='Momentum',R='Reversión',B='Ruptura',V='Volumen',C='Velas',X='Combinada';
 // Quitadas el 13/12/2026 por peor resultado con datos reales (acierto, ganancia y último 30% en 1 h; ganancia y acierto en 4 h)
-const DROP=["Cruce de precio y SMA 100", "OBV sobre su media", "Doble momentum de medias", "Cruce EMA 9/21", "Heikin Ashi cambio de color", "Martillo / estrella fugaz", "MFI 20/80", "Hull MA giro", "Estiramiento de 3 ATR", "Cruce de VWAP 24", "Bollinger + RSI extremo", "Vela envolvente", "ROC 10 (momentum)", "Ichimoku Tenkan/Kijun", "Oscilador de Chaikin", "Oscilador Último 30/70"];
+const DROP=["Cruce de precio y SMA 100", "OBV sobre su media", "Doble momentum de medias", "Cruce EMA 9/21", "Heikin Ashi cambio de color", "Martillo / estrella fugaz", "MFI 20/80", "Hull MA giro", "Estiramiento de 3 ATR", "Cruce de VWAP 24", "Bollinger + RSI extremo", "Vela envolvente", "ROC 10 (momentum)", "Ichimoku Tenkan/Kijun", "Oscilador de Chaikin", "Oscilador Último 30/70", "RSI 50 + ADX", "RSI cruce de 50", "Media adaptativa de Kaufman (KAMA)", "Elder Ray", "ADX + cruce DI", "Tres soldados / tres cuervos", "Divergencia de RSI", "MACD cruce de cero", "Cruce DEMA 10/30", "Ichimoku ruptura de nube", "Cinta EMA 5/8/13", "Supertrend (10, 3)"];
+const LIB=["Estocástico + EMA 50", "Retroceso de Fibonacci 61,8%", "Retroceso a la media de Bollinger", "Tres velas en contra en tendencia", "IBS con SMA 200", "Ruptura de 50 velas con ADX", "MACD + EMA 200", "Retroceso de RSI en tendencia", "Inside bar a favor de tendencia", "Rebote en la SMA 200", "VWAP diario en tendencia", "Ruptura del máximo/mínimo de ayer"];
 const S=[
 ['Cruce EMA 9/21',T,'Compra cuando la EMA 9 cruza por encima de la EMA 21; vende en el cruce contrario.',(I,i)=>cr(I.e9,I.e21,i)],
 ['Cruce dorado / de la muerte (SMA 50/200)',T,'Cruce de la media de 50 sobre la de 200 (cruce dorado) o por debajo (cruce de la muerte).',(I,i)=>cr(I.s50,I.s200,i)],
@@ -280,10 +288,23 @@ const S=[
 ['Canal de regresión lineal',R,'El precio vuelve a entrar en el canal de regresión de 50 velas (±2 desvíos).',(I,i)=>up(I.c,I.lrL,i)?1:dn(I.c,I.lrU,i)?-1:0],
 ['Ruptura NR7',B,'La vela anterior fue la de rango más chico de las últimas 7 (compresión); se opera la ruptura.',(I,i)=>{if(i<8)return 0;const r=I.I_rng;for(let j=i-7;j<i-1;j++)if(r[j]<=r[i-1])return 0;return I.c[i]>I.h[i-1]?1:I.c[i]<I.l[i-1]?-1:0}],
 ['Donchian con filtro Choppiness',B,'Ruptura de 20 velas sólo cuando el mercado sale de un período lateral (Choppiness alto que empieza a bajar).',(I,i)=>{const ch=I.chop;if(!(ch[i]<50&&Math.max(...ch.slice(i-10,i))>58))return 0;return I.c[i]>I.dh20[i]?1:I.c[i]<I.dl20[i]?-1:0}],
-].filter(([name])=>!DROP.includes(name)).map(([name,cat,desc,fn],k)=>({id:k,name,cat,desc,fn}));
+// Nuevas el 15/12/2026 (probadas con costos de Libertex). Se marcan con una L.
+['Estocástico + EMA 50', X, 'Cruce del estocástico en zona extrema sólo a favor de la EMA 50 que sube o baja.', (I, i) => { const t = I.e50[i] > I.e50[i - 5]; return t && up(I.sk, I.sd, i) && I.sk[i] < 25 ? 1 : !t && dn(I.sk, I.sd, i) && I.sk[i] > 75 ? -1 : 0; }],
+['Retroceso de Fibonacci 61,8%', R, 'Tras un tramo fuerte de 50 velas, entra cuando el precio corrige hasta el 61,8% y rebota a favor del tramo.', (I, i) => { const { c, o, l, h } = I; return !isNaN(I.fibB[i]) && l[i] <= I.fibB[i] && c[i] > I.fibB[i] && c[i] > o[i] ? 1 : !isNaN(I.fibS[i]) && h[i] >= I.fibS[i] && c[i] < I.fibS[i] && c[i] < o[i] ? -1 : 0; }],
+['Retroceso a la media de Bollinger', T, 'En tendencia (SMA 20 sobre SMA 50), entra cuando el precio toca la media de Bollinger y cierra a favor.', (I, i) => { const { c, o, h, l } = I; return I.s20[i] > I.s50[i] && l[i] <= I.s20[i] && c[i] > I.s20[i] && c[i] > o[i] && c[i - 1] > I.s20[i - 1] ? 1 : I.s20[i] < I.s50[i] && h[i] >= I.s20[i] && c[i] < I.s20[i] && c[i] < o[i] && c[i - 1] < I.s20[i - 1] ? -1 : 0; }],
+['Tres velas en contra en tendencia', R, 'Tres cierres seguidos en contra de la tendencia de la EMA 100: apuesta a que retoma.', (I, i) => { const { c } = I; return c[i] > I.e100[i] && c[i] < c[i - 1] && c[i - 1] < c[i - 2] && c[i - 2] < c[i - 3] ? 1 : c[i] < I.e100[i] && c[i] > c[i - 1] && c[i - 1] > c[i - 2] && c[i - 2] > c[i - 3] ? -1 : 0; }],
+['IBS con SMA 200', R, 'Cierre cerca del mínimo de la vela (IBS < 0,15) en tendencia alcista o cerca del máximo (> 0,85) en bajista.', (I, i) => I.c[i] > I.s200[i] && I.ibs[i] < .15 ? 1 : I.c[i] < I.s200[i] && I.ibs[i] > .85 ? -1 : 0],
+['Ruptura de 50 velas con ADX', B, 'Rompe el máximo o mínimo de 50 velas con el ADX subiendo y mayor a 20.', (I, i) => I.adx[i] > 20 && I.adx[i] > I.adx[i - 1] ? (up(I.c, I.dh50, i) ? 1 : dn(I.c, I.dl50, i) ? -1 : 0) : 0],
+['MACD + EMA 200', X, 'Cruce del MACD con su señal sólo a favor de la tendencia mayor y del lado correcto del cero.', (I, i) => up(I.macd, I.msig, i) && I.macd[i] < 0 && I.c[i] > I.e200[i] ? 1 : dn(I.macd, I.msig, i) && I.macd[i] > 0 && I.c[i] < I.e200[i] ? -1 : 0],
+['Retroceso de RSI en tendencia', X, 'Con el precio sobre la EMA 200, compra cuando el RSI baja de 40 y vuelve a subir (al revés con 60 para vender).', (I, i) => I.c[i] > I.e200[i] && up(I.rsi, 40, i) ? 1 : I.c[i] < I.e200[i] && dn(I.rsi, 60, i) ? -1 : 0],
+['Inside bar a favor de tendencia', B, 'Ruptura de una vela interna sólo en la dirección de la EMA 50.', (I, i) => { const { h, l, c } = I; if (!(h[i - 1] < h[i - 2] && l[i - 1] > l[i - 2])) return 0; return c[i] > h[i - 2] && c[i] > I.e50[i] ? 1 : c[i] < l[i - 2] && c[i] < I.e50[i] ? -1 : 0; }],
+['Rebote en la SMA 200', R, 'El precio toca la media de 200 desde arriba y cierra por encima (compra), o al revés.', (I, i) => { const { c, o, h, l } = I; return c[i - 5] > I.s200[i - 5] && l[i] <= I.s200[i] && c[i] > I.s200[i] && c[i] > o[i] ? 1 : c[i - 5] < I.s200[i - 5] && h[i] >= I.s200[i] && c[i] < I.s200[i] && c[i] < o[i] ? -1 : 0; }],
+['VWAP diario en tendencia', X, 'Con el precio sobre la EMA 200, compra cuando recupera el VWAP del día (al revés para vender).', (I, i) => I.hr[i] >= 2 ? (up(I.c, I.vwd, i) && I.c[i] > I.e200[i] ? 1 : dn(I.c, I.vwd, i) && I.c[i] < I.e200[i] ? -1 : 0) : 0],
+['Ruptura del máximo/mínimo de ayer', B, 'El precio supera el máximo del día anterior (compra) o pierde el mínimo (venta).', (I, i) => up(I.c, I.pdh, i) ? 1 : dn(I.c, I.pdl, i) ? -1 : 0],
+].filter(([name])=>!DROP.includes(name)).map(([name,cat,desc,fn],k)=>({id:k,name,cat,desc,fn,lib:LIB.includes(name)}));
 
 // ---------- backtest ----------
-const LEVS=[5,10,15,20,25,50,75,100,125,150,200],FEE=.1,WARM=60;
+const LEVS=[5,10,15,20,25,50,75,100,125,150,200,300],FEE=.05,WARM=60;
 function run(st,I,cfg,live,a=WARM,b=I.n){
  const {o,h,l,c,t,n}=I,trades=[];let pos=null;
  const close=(i,px,why,time)=>{const p=pos.dir*(px-pos.e)/pos.e*100-FEE;trades.push({...pos,x:px,xt:time,why,p});pos=null};
@@ -389,7 +410,7 @@ function card(r){
  const last=r.trades.slice(-15).reverse().map(x=>`<tr><td>${new Date(x.et).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}</td><td>${x.dir===1?'Compra':'Venta'}</td><td>${esc({'Take-profit':'Objetivo','Stop-loss':'Stop','Señal contraria':'Señal','Tiempo máximo':'Tiempo'}[x.why]||x.why)}</td><td class="${x.p>0?'ok':'ko'}">${d100(x.p)}</td><td class="${x.p>0?'ok':'ko'}">${d100(lv(x))}</td></tr>`).join('');
  return `<article class="card">
  <div class="row"><span class="rank">#${r.rank}${r.trades.length<k.mt?' · pocas operaciones':''}</span><span class="cat">${esc(r.st.cat)}</span></div>
- <h3>${esc(r.st.name)}</h3>
+ <h3>${r.st.lib?'<span class="lib" title="Estrategia nueva para Libertex (15/12)">L</span>':''}${esc(r.st.name)}</h3>
  <div class="sig ${cls}"><span>${lab}</span><span class="t" data-t="${since||''}">${since?dur(Date.now()-since):'—'}</span>${p?`<span class="fin">Inicio: ${h24(p.et)} · Fin (a más tardar): ${h24(p.until)}</span>`:''}</div>
  ${body}
  <div class="stats"><div><b class="ok">${r.w}</b>Aciertos</div><div><b class="ko">${r.f}</b>Fallos</div><div><b>${r.wr.toFixed(1)}%</b>Acierto</div></div>
@@ -403,7 +424,7 @@ function card(r){
 }
 function render(){
  const q=$('q').value.trim().toLowerCase();
- const list=results.filter(r=>{const s=r.pos?(r.pos.dir===1?'b':'s'):'w';return (filter==='all'||filter===s)&&(!q||(r.st.name+' '+r.st.cat).toLowerCase().includes(q))});
+ const list=results.filter(r=>{const s=r.pos?(r.pos.dir===1?'b':'s'):'w';return (filter==='all'||filter===s||(filter==='L'&&r.st.lib))&&(!q||(r.st.name+' '+r.st.cat).toLowerCase().includes(q))});
  $('grid').innerHTML=list.map(card).join('')||'<p class="msg">Ninguna estrategia coincide con el filtro.</p>';
  const {I,live}=lastData,nb=results.filter(r=>r.pos?.dir===1).length,ns=results.filter(r=>r.pos?.dir===-1).length,best=results[0];
  $('px').textContent=usd(live.c);

@@ -9,6 +9,8 @@ const CFG = { tf: '1h', ms: 36e5, sl: 1.5, tp: 3, mx: 48, mt: 8, dir: 'both', tf
 const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const a = html.indexOf('// ---------- indicadores'), b = html.indexOf('// ---------- datos');
 const { S, indicators, run } = new Function(html.slice(a, b) + '\nreturn {S,indicators,run};')();
+// Las estrategias nuevas para Libertex (15/12) se marcan con 🅻 en los mensajes
+for (const s of S) if (s.lib) s.name = '🅻 ' + s.name;
 
 // 2) Datos de mercado (Binance bloquea servidores de EE. UU.; se usa su espejo y OKX de respaldo)
 async function getJ(u) { const r = await fetch(u, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(u + ' HTTP ' + r.status); return r.json(); }
@@ -42,7 +44,7 @@ const d = { t: [], o: [], h: [], l: [], c: [], v: [] }; for (const k of closed) 
 const I = indicators(d); I.t = d.t; I.ms = CFG.ms;
 const res = S.map(s => run(s, I, { ...CFG, tf: CFG.tf200 }, { h: live[2], l: live[3], c: live[4] }));
 res.sort((x, y) => { const qa = x.trades.length >= CFG.mt, qb = y.trades.length >= CFG.mt; if (qa !== qb) return qb - qa; return y.wr - x.wr || y.pnl - x.pnl; });
-const FEE_ = 0.1, d100 = v => (v >= 0 ? '+' : '−') + 'US$' + Math.abs(v).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const FEE_ = 0.05, d100 = v => (v >= 0 ? '+' : '−') + 'US$' + Math.abs(v).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd = x => '$' + Math.round(x).toLocaleString('es-AR');
 const prev = st.pos || {}, cur = {}, msgs = [];
 const hora = ms => new Date(ms).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
