@@ -95,8 +95,8 @@ for (const g of st.seg || []) {
     g.done = true; continue; }
   // ¿tocó ±US$10 desde la entrada? (recorre las velas en orden)
   if (!g.hit) for (const k of rows.filter(k => k[0] + CFG.ms > g.et)) { const lo = pl(g.dir === 1 ? k[3] : k[2]), hi = pl(g.dir === 1 ? k[2] : k[3]);
-    if (lo <= -10) { g.hit = true; msgs.push(`⚠️ LLEGÓ A −US$10 · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} con x${lev}: con US$100 ya perdería unos $10.\nAhora: ${usd(live[4])} → ${d100(pl(live[4]))} con x${lev}`); break; }
-    if (hi >= 10) { g.hit = true; msgs.push(`🎯 LLEGÓ A +US$10 · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} con x${lev}: con US$100 ya ganaría unos $10.\nAhora: ${usd(live[4])} → ${d100(pl(live[4]))} con x${lev}`); break; } }
+    if (lo <= -10) { g.hit = true; msgs.push(`⚠️ TOCÓ −US$10 · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} con x${lev}: con US$100 llegó a estar perdiendo unos $10.\nAhora: ${usd(live[4])} → ${d100(pl(live[4]))} con x${lev}`); break; }
+    if (hi >= 10) { g.hit = true; msgs.push(`🎯 TOCÓ +US$10 · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} con x${lev}: con US$100 llegó a estar ganando unos $10.\nAhora: ${usd(live[4])} → ${d100(pl(live[4]))} con x${lev}`); break; } }
   if (!g.upd && Date.now() - g.sent >= 25 * 60e3) { g.upd = true; const m = Math.round((Date.now() - g.sent) / 60e3);
     msgs.push(`⏱ SEGUIMIENTO (${m} min después del aviso) · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} · ahora ${usd(live[4])}\nCon US$100: ${d100(g.dir * (live[4] - g.e) / g.e * 100 - FEE_)} sin apalancar · ${d100(pl(live[4]))} con x${lev}`); }
 }
