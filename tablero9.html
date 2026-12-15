@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de estrategias BTC</title>
+<meta name="claude:search" content="Tablero que prueba 100 estrategias de trading técnico sobre Bitcoin con datos públicos de Binance, en modo simulación. Cada estrategia muestra en una tarjeta su señal actual (comprar, vender o en espera), un reloj desde que se activó, el apalancamiento sugerido, la condición de salida y su historial de aciertos y fallos. Las tarjetas se ordenan en un ranking por porcentaje de acierto, como un backtester o screener de señales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1412);--ink:light-dark(#0d1f1b,#e8f1ee);--mut:light-dark(#5b6d68,#93a6a0);--line:light-dark(#dfe7e4,#1f2d2a);--card:light-dark(#ffffff,#101c19);--top:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--buy:light-dark(#0a7d5a,#3ddc97);--sell:light-dark(#d2412b,#ff7f6b);--wait:light-dark(#6b7a76,#8a9b96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--top);color:#fff;padding:22px 0 26px}
+header h1{font-size:clamp(28px,4.4vw,46px)}
+.sub{color:var(--lime);margin:6px 0 0;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;align-items:end;margin-top:18px}
+.price{font:700 clamp(34px,5vw,54px)/1 "Inter Tight",sans-serif}
+.chg{font-weight:600;margin-top:6px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--lime)}
+.kpis b{color:#fff;font-size:20px;font-family:"Inter Tight";display:block}
+.cons{padding:2px 10px;border-radius:8px;border:1px solid rgba(230,245,200,.35)}.cons.on{background:var(--lime);color:var(--top)}.cons.on b{color:var(--top)}
+#chart{width:100%;height:190px;display:block}
+.warn{background:light-dark(#e6f5c8,#1c2e1f);color:light-dark(#20402f,#cfe6c0);border-bottom:1px solid light-dark(#cfe3b0,#2b4430);padding:10px 0;font-size:14px;font-weight:500}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:16px 0;border-bottom:1px solid var(--line)}
+.ctrl label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+select,input{font:16px Inter,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=number]{width:90px}
+input[type=checkbox]{width:26px;height:26px;min-height:26px;margin:9px 0;accent-color:var(--top)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--top);color:#fff;border-color:var(--top)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.status{font-size:13px;color:var(--mut);padding:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;padding-bottom:30px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:9px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rank{font:700 14px "Inter Tight";color:var(--mut)}
+.card h3{font-size:19px}
+.cat{font-size:12px;color:var(--mut)}
+.lib{display:inline-block;min-width:1.4em;text-align:center;font-size:13px;font-weight:700;padding:0 5px;margin-right:6px;border-radius:5px;background:#1d4ed8;color:#fff;vertical-align:2px}
+.sig{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:9px;color:#fff;font-weight:700}
+.sig.b{background:var(--buy)}.sig.s{background:var(--sell)}.sig.w{background:var(--wait)}
+.sig .t{font:600 15px Inter;font-variant-numeric:tabular-nums}
+.sig .fin{flex-basis:100%;font:600 14px Inter;opacity:.95;font-variant-numeric:tabular-nums}
+.mini{font-size:14px;color:var(--mut)}
+.mini b{color:var(--ink);font-weight:600}
+.lev{font:700 22px "Inter Tight";color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.stats div{background:light-dark(#f2f6f4,#16241f);border-radius:8px;padding:6px 2px}
+.stats b{display:block;font:700 20px "Inter Tight"}
+.ok{color:var(--buy)}.ko{color:var(--sell)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--buy)}
+.scroll{overflow-x:auto}
+details{font-size:14px}
+summary{cursor:pointer;color:var(--mut);min-height:30px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:3px 4px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+.msg{padding:30px 0;font-size:17px}
+.au{font-size:13px;color:var(--mut);margin-top:-4px}.au b{color:var(--ink);font-weight:600}
+.danger{background:light-dark(#fde8e4,#3a1712);color:light-dark(#8a2412,#ffb4a6);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
+.spark{width:100%;height:46px;display:block}
+.aub{display:inline-block;font-size:11px;font-weight:700;padding:0 5px;margin-right:6px;border-radius:5px;background:#7c3aed;color:#fff;vertical-align:3px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}
+footer a{color:inherit}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Laboratorio de estrategias BTC</h1>
+  <p class="sub">100 estrategias técnicas probadas sobre Bitcoin (BTC/USDT, Binance) en simulación, 48 de ellas de traders y autores reconocidos, ordenadas por porcentaje de acierto.</p>
+  <div class="hero">
+   <div>
+    <div class="price" id="px">—</div>
+    <div class="chg" id="chg">Cargando datos de mercado… Si este mensaje no cambia, abrí el archivo descargado con Chrome, Edge o Firefox (no desde una vista previa).</div>
+    <div class="kpis" id="kpis"></div>
+   </div>
+   <svg id="chart" role="img" aria-label="Precio de BTC en el período analizado"></svg>
+  </div>
+ </div>
+</header>
+<div class="warn"><div class="wrap">Modo simulación: nada de esto opera dinero real ni es consejo financiero. Con apalancamiento x50 alcanza un movimiento de ~2% en contra para liquidar la posición; con x100, ~1%; con x200, ~0,5%; con x300, ~0,3%. Los resultados pasados no garantizan los futuros.</div></div>
+<main class="wrap">
+ <div class="ctrl">
+  <label>Temporalidad<select id="tf"><option value="15m">15 minutos</option><option value="1h" selected>1 hora</option><option value="4h">4 horas</option><option value="1d">1 día</option></select></label>
+  <label>Stop-loss (× ATR)<input id="sl" type="number" step="0.5" min="0.5" value="1.5"></label>
+  <label>Stop fijo en % del precio (0 = usar ATR)<input id="slp" type="number" step="0.5" min="0" value="0"></label>
+  <label>Take-profit (× ATR)<input id="tp" type="number" step="0.5" min="0.5" value="3"></label>
+  <label>Máx. velas abiertas<input id="mx" type="number" step="1" min="1" value="48"></label>
+  <label>Ordenar por<select id="sort"><option value="wr" selected>% de acierto</option><option value="pnl">Ganancia neta</option><option value="pf">Factor de beneficio</option><option value="oos">Ganancia en el último 30%</option><option value="time">Señal más reciente</option></select></label>
+  <label>Dirección<select id="dir"><option value="both">Compras y ventas</option><option value="long">Sólo compras</option><option value="short">Sólo ventas</option></select></label>
+  <label class="chk"><span>Filtro tendencia EMA 200</span><input id="trf" type="checkbox"></label>
+  <label class="chk"><span>Optimizar stop/objetivo por estrategia</span><input id="opt" type="checkbox"></label>
+  <label>Costo nocturno (% diario de la posición)<input id="ov" type="number" step="0.01" min="0" value="0"></label>
+  <label>Mín. operaciones para ranking<input id="mt" type="number" step="1" min="1" value="8"></label>
+  <label>Autor<select id="au"><option value="">Todos</option><option value="*">Sólo de autores reconocidos</option></select></label>
+  <label>Buscar<input id="q" type="search" placeholder="RSI, Connors, Raschke…"></label>
+  <button id="ha">Modo alto acierto</button>
+  <button id="tg">Igual que Telegram</button>
+  <button id="rf">Actualizar ahora</button>
+  <button id="al" aria-pressed="false">Activar alertas</button>
+  <div class="tabs" role="group" aria-label="Filtrar por señal">
+   <button data-f="all" aria-pressed="true">Todas</button><button data-f="b" aria-pressed="false">Comprar</button><button data-f="s" aria-pressed="false">Vender</button><button data-f="w" aria-pressed="false">En espera</button><button data-f="L" aria-pressed="false">L · Libertex</button>
+  </div>
+ </div>
+ <div class="status" id="status"></div>
+ <div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">
+ <p><b>Cómo se evalúa cada estrategia.</b> Se usan sólo velas cerradas. Cuando la estrategia da señal se abre una operación simulada al cierre de la vela, con stop-loss y take-profit a la distancia en ATR elegida arriba. Se cierra por take-profit (acierto si la ganancia neta es positiva), stop-loss, señal contraria o tiempo máximo. Si en una misma vela se tocan stop y objetivo, se cuenta el stop (criterio conservador). Se descuenta 0,05% por operación, que es el costo del diferencial de BTC en Libertex (unos US$19 con BTC cerca de US$45.000). El P&amp;L y el drawdown se muestran sin apalancar (x1).</p>
+ <p><b>Acierto no es lo mismo que ganancia.</b> Con stop a 1,5 ATR y objetivo a 3 ATR, cada acierto gana el doble de lo que pierde un fallo, así que alcanza con acertar algo más de un tercio de las veces para ganar. Por eso cada tarjeta muestra el acierto mínimo necesario y el factor de beneficio (lo ganado dividido lo perdido; más de 1 es positivo). Con «Optimizar», cada estrategia elige su stop y objetivo usando sólo el primer 70% del historial, y el último 30% se usa como prueba: si ahí también gana, el resultado es más confiable.</p>
+ <p><b>Modo alto acierto.</b> Pone velas de 4 horas, stop a 4 ATR y objetivo a 1 ATR. Así se acierta mucho más seguido (en la prueba con datos reales, varias estrategias pasaron el 85%), pero cada fallo cuesta lo que unas 4 ganancias: una racha de 2 o 3 fallos se come muchos aciertos. No uses apalancamiento alto con este modo.</p>
+ <p><b>Tablero y Telegram.</b> El robot de Telegram usa siempre velas de 1 hora, stop 1,5 ATR, objetivo 3 ATR, compras y ventas, sin filtro de tendencia y sin optimizar (el consenso lo mide en velas de 15 minutos). Si el tablero tiene otros ajustes, las señales pueden no coincidir: el botón «Igual que Telegram» pone los mismos.</p>
+ <p><b>Estrategias L (Libertex).</b> Las 12 marcadas con <span class="lib">L</span> entraron el 15/12/2026 en lugar de las 12 que más fallaban. Se eligieron probándolas con datos reales y con el costo del diferencial de BTC en Libertex. Con el botón «L · Libertex» se ven sólo ellas.</p>
+ <p><b>Las 100 estrategias (15/12/2026).</b> Se sumaron 48 estrategias de traders y autores reconocidos: Larry Williams, Linda Raschke, Larry Connors, Ed Seykota, Richard Donchian, Nicolas Darvas, J. Welles Wilder, Alexander Elder, John Bollinger, Toby Crabel, Joe Ross, Bill Williams, John Ehlers, Tushar Chande, Jesse Livermore, Stan Weinstein, Steve Nison, Charles Dow, Richard Wyckoff, Chester Keltner, Andreas Clenow, Tom DeMark, Al Brooks, Victor Sperandeo, Chuck LeBeau, Edwin Coppock, Jake Bernstein, Price Headley, Robert Krausz, Rob Hoffman, Paul Tudor Jones, Gil Morales y Chris Kacher, Michael Chalek y Dave Landry. Las marcadas con <span class="aub">AUTOR</span> dicen de quién es y de qué libro sale. Son versiones programadas de reglas publicadas, adaptadas a Bitcoin y a velas de cualquier temporalidad: no garantizan el mismo resultado que en el libro, que en general las probó en acciones o futuros.</p>
+ <p><b>Costo nocturno.</b> Libertex cobra un costo por cada noche que una posición apalancada queda abierta. Copiá el porcentaje diario que muestra Libertex para BTC y se descuenta de cada operación según los días que estuvo abierta (con 0 no se descuenta nada).</p>
+ <p><b>Comprar y mantener.</b> Es lo que habría ganado o perdido quien compró BTC al inicio del período y no hizo nada. Si una estrategia gana menos que eso, operar no sumó.</p>
+ <p><b>Diferencia (consenso).</b> Es cuántas estrategias están comprando menos cuántas están vendiendo. Desde ±5 se resalta: en la prueba con datos reales en velas de 15 minutos, entrar cuando la diferencia llegaba a 5 acertó 37,5% (contra ~30% de una estrategia sola). Es una señal extra, no una garantía.</p>
+ <p><b>Apalancamiento sugerido.</b> Es el mayor de x5, x10, x15, x20, x25, x50, x75, x100, x125, x150, x200 o x300 (el máximo de Libertex para BTC) cuyo precio de liquidación queda al menos al doble de distancia que el stop-loss. Si la estrategia no gana en el historial (factor de beneficio menor a 1,2) o tiene pocas operaciones, se baja a x5.</p>
+ <p><b>Fuentes de las estrategias:</b> <a href="https://www.okx.com/learn/best-crypto-indicators-trading">OKX Learn</a>, <a href="https://www.dextools.io/news/crypto-trading-strategies-beginners-guide-2026">DEXTools</a>, <a href="https://cryptonews.com/cryptocurrency/best-indicators-for-crypto-trading/">Cryptonews</a>, <a href="https://cryptoprofits.substack.com/p/50-bitcoin-trading-indicators-you">50+ Bitcoin Trading Indicators</a>, <a href="https://primexbt.com/for-traders/bitcoin-trading-strategies/">PrimeXBT</a>, <a href="https://coinmarketcap.com/alexandria/article/5-beginner-crypto-trading-strategies-to-master">CoinMarketCap Academy</a>, y la literatura clásica de análisis técnico (Wilder, Appel, Bollinger, Donchian/Tortugas, Connors, Elder, Hosoda).</p>
+ <p>Datos: API pública de Binance (sin claves). Se actualiza sola cada 30 segundos. Con «Activar alertas», suena un aviso y llega una notificación cuando cambia la señal de alguna de las 10 primeras del ranking.</p>
+</div></footer>
+<script>
+{
+// ---------- indicadores ----------
+const nan=n=>new Array(n).fill(NaN);
+const sma=(a,p)=>{const o=nan(a.length);let s=0,c=0;for(let i=0;i<a.length;i++){const v=a[i];if(isNaN(v)){s=0;c=0;continue}s+=v;c++;if(c>p){s-=a[i-p];c=p}if(c>=p)o[i]=s/p}return o};
+const xma=(a,p,k)=>{const o=nan(a.length);let prev=NaN,c=0,s=0;for(let i=0;i<a.length;i++){const v=a[i];if(isNaN(v))continue;if(isNaN(prev)){s+=v;c++;if(c===p){prev=s/p;o[i]=prev}}else{prev=v*k+prev*(1-k);o[i]=prev}}return o};
+const ema=(a,p)=>xma(a,p,2/(p+1)),rma=(a,p)=>xma(a,p,1/p);
+const wma=(a,p)=>{const o=nan(a.length),d=p*(p+1)/2;for(let i=p-1;i<a.length;i++){let s=0,bad=false;for(let j=0;j<p;j++){const v=a[i-j];if(isNaN(v)){bad=true;break}s+=v*(p-j)}if(!bad)o[i]=s/d}return o};
+const std=(a,p)=>{const m=sma(a,p);return a.map((_,i)=>{if(isNaN(m[i]))return NaN;let s=0;for(let j=0;j<p;j++)s+=(a[i-j]-m[i])**2;return Math.sqrt(s/p)})};
+const hi=(a,p)=>a.map((_,i)=>i<p-1?NaN:Math.max(...a.slice(i-p+1,i+1)));
+const lo=(a,p)=>a.map((_,i)=>i<p-1?NaN:Math.min(...a.slice(i-p+1,i+1)));
+const shift=(a,k)=>a.map((_,i)=>i-k>=0?a[i-k]:NaN);
+const sum=(a,p)=>sma(a,p).map(v=>v*p);
+const rsiF=(c,p)=>{const g=c.map((v,i)=>i?Math.max(v-c[i-1],0):NaN),l=c.map((v,i)=>i?Math.max(c[i-1]-v,0):NaN),ag=rma(g,p),al=rma(l,p);return ag.map((v,i)=>isNaN(v)?NaN:al[i]===0?100:100-100/(1+v/al[i]))};
+const stochF=(h,l,c,p)=>{const H=hi(h,p),L=lo(l,p);return c.map((v,i)=>H[i]===L[i]?50:100*(v-L[i])/(H[i]-L[i]))};
+
+function indicators(d){
+ const {o,h,l,c,v}=d,n=c.length,I={o,h,l,c,v,n};
+ const tr=c.map((_,i)=>i?Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])):h[i]-l[i]);
+ I.atr=rma(tr,14);
+ for(const p of [5,8,9,12,13,20,21,26,50,52,200])I['e'+p]=ema(c,p);
+ for(const p of [20,50,100,200])I['s'+p]=sma(c,p);
+ I.rsi=rsiF(c,14);I.rsi2=rsiF(c,2);
+ I.macd=I.e12.map((v,i)=>v-I.e26[i]);I.msig=ema(I.macd,9);I.mh=I.macd.map((v,i)=>v-I.msig[i]);
+ const sr=stochF(I.rsi,I.rsi,I.rsi,14);I.srk=sma(sr,3);I.srd=sma(I.srk,3);
+ I.sk=sma(stochF(h,l,c,14),3);I.sd=sma(I.sk,3);
+ const sd20=std(c,20);I.bbU=I.s20.map((m,i)=>m+2*sd20[i]);I.bbL=I.s20.map((m,i)=>m-2*sd20[i]);
+ I.kcU=I.e20.map((m,i)=>m+1.5*I.atr[i]);I.kcL=I.e20.map((m,i)=>m-1.5*I.atr[i]);
+ I.sqz=c.map((_,i)=>I.bbU[i]<I.kcU[i]&&I.bbL[i]>I.kcL[i]);
+ I.dh20=shift(hi(h,20),1);I.dl20=shift(lo(l,20),1);I.dh55=shift(hi(h,55),1);I.dl55=shift(lo(l,55),1);
+ // supertrend
+ {const st=nan(n),dir=new Array(n).fill(0);let fu=NaN,fl=NaN;for(let i=0;i<n;i++){const a=I.atr[i];if(isNaN(a))continue;const m=(h[i]+l[i])/2,bu=m+3*a,bl=m-3*a;fu=isNaN(fu)||bu<fu||c[i-1]>fu?bu:fu;fl=isNaN(fl)||bl>fl||c[i-1]<fl?bl:fl;const pd=dir[i-1]||1;dir[i]=pd===1?(c[i]<fl?-1:1):(c[i]>fu?1:-1);st[i]=dir[i]===1?fl:fu}I.stDir=dir}
+ // parabolic SAR
+ {const dir=new Array(n).fill(0);let up=true,sar=l[0],ep=h[0],af=.02;for(let i=1;i<n;i++){sar=sar+af*(ep-sar);if(up){sar=Math.min(sar,l[i-1],l[i-2]??l[i-1]);if(l[i]<sar){up=false;sar=ep;ep=l[i];af=.02}else if(h[i]>ep){ep=h[i];af=Math.min(af+.02,.2)}}else{sar=Math.max(sar,h[i-1],h[i-2]??h[i-1]);if(h[i]>sar){up=true;sar=ep;ep=h[i];af=.02}else if(l[i]<ep){ep=l[i];af=Math.min(af+.02,.2)}}dir[i]=up?1:-1}I.psar=dir}
+ // ADX
+ {const pdm=h.map((v,i)=>{if(!i)return 0;const u=v-h[i-1],dn=l[i-1]-l[i];return u>dn&&u>0?u:0}),mdm=l.map((v,i)=>{if(!i)return 0;const u=h[i]-h[i-1],dn=l[i-1]-v;return dn>u&&dn>0?dn:0});const t=rma(tr,14);I.pdi=rma(pdm,14).map((v,i)=>100*v/t[i]);I.mdi=rma(mdm,14).map((v,i)=>100*v/t[i]);I.adx=rma(I.pdi.map((p,i)=>{const s=p+I.mdi[i];return s?100*Math.abs(p-I.mdi[i])/s:0}),14)}
+ // Ichimoku
+ {const mid=p=>{const H=hi(h,p),L=lo(l,p);return H.map((v,i)=>(v+L[i])/2)};I.tk=mid(9);I.kj=mid(26);const A=shift(I.tk.map((v,i)=>(v+I.kj[i])/2),26),B=shift(mid(52),26);I.cTop=A.map((v,i)=>Math.max(v,B[i]));I.cBot=A.map((v,i)=>Math.min(v,B[i]))}
+ // CCI, Williams, MFI
+ const tp=c.map((v,i)=>(h[i]+l[i]+v)/3);{const m=sma(tp,20);I.cci=tp.map((v,i)=>{if(isNaN(m[i]))return NaN;let s=0;for(let j=0;j<20;j++)s+=Math.abs(tp[i-j]-m[i]);return (v-m[i])/(0.015*s/20||1)})}
+ {const H=hi(h,14),L=lo(l,14);I.wr=c.map((v,i)=>H[i]===L[i]?-50:-100*(H[i]-v)/(H[i]-L[i]))}
+ {const pf=tp.map((v,i)=>i&&v>tp[i-1]?v*vol(i):0),nf=tp.map((v,i)=>i&&v<tp[i-1]?v*vol(i):0);function vol(i){return v[i]}const P=sum(pf,14),N=sum(nf,14);I.mfi=P.map((x,i)=>N[i]===0?100:100-100/(1+x/N[i]))}
+ // OBV, CMF, Chaikin
+ {let s=0;I.obv=c.map((x,i)=>{if(i)s+=x>c[i-1]?v[i]:x<c[i-1]?-v[i]:0;return s});I.obvE=ema(I.obv,20)}
+ const mfm=c.map((x,i)=>h[i]===l[i]?0:((x-l[i])-(h[i]-x))/(h[i]-l[i]));
+ {const a=sum(mfm.map((m,i)=>m*v[i]),20),b=sum(v,20);I.cmf=a.map((x,i)=>x/b[i])}
+ {let s=0;const adl=mfm.map((m,i)=>s+=m*v[i]);const a=ema(adl,3),b=ema(adl,10);I.cho=a.map((x,i)=>x-b[i])}
+ // AO, ROC, TRIX
+ {const md=h.map((x,i)=>(x+l[i])/2),a=sma(md,5),b=sma(md,34);I.ao=a.map((x,i)=>x-b[i])}
+ I.roc=c.map((x,i)=>i>=10?100*(x-c[i-10])/c[i-10]:NaN);
+ {const t=ema(ema(ema(c,15),15),15);I.trix=t.map((x,i)=>i&&!isNaN(t[i-1])?100*(x-t[i-1])/t[i-1]:NaN);I.trixS=ema(I.trix,9)}
+ // Aroon, Vortex
+ {const p=25;I.aU=nan(n);I.aD=nan(n);for(let i=p;i<n;i++){let hi_=i,lo_=i;for(let j=i-p;j<=i;j++){if(h[j]>=h[hi_])hi_=j;if(l[j]<=l[lo_])lo_=j}I.aU[i]=100*(p-(i-hi_))/p;I.aD[i]=100*(p-(i-lo_))/p}}
+ {const vp=h.map((x,i)=>i?Math.abs(x-l[i-1]):NaN),vm=l.map((x,i)=>i?Math.abs(x-h[i-1]):NaN),t=sum(tr.map((x,i)=>i?x:NaN),14),a=sum(vp,14),b=sum(vm,14);I.vip=a.map((x,i)=>x/t[i]);I.vim=b.map((x,i)=>x/t[i])}
+ // Hull, DEMA
+ {const a=wma(c,8),b=wma(c,16);I.hma=wma(a.map((x,i)=>2*x-b[i]),4)}
+ {const d=(p)=>{const e=ema(c,p),ee=ema(e,p);return e.map((x,i)=>2*x-ee[i])};I.d10=d(10);I.d30=d(30)}
+ // Heikin Ashi
+ {const hc=c.map((x,i)=>(o[i]+h[i]+l[i]+x)/4),ho=[];for(let i=0;i<n;i++)ho[i]=i?(ho[i-1]+hc[i-1])/2:(o[0]+c[0])/2;I.haG=hc.map((x,i)=>x>ho[i])}
+ // z-score, VWAP rolling, pivotes
+ {const sd=std(c,50);I.z=c.map((x,i)=>(x-I.s50[i])/sd[i])}
+ {const a=sum(tp.map((x,i)=>x*v[i]),24),b=sum(v,24);I.vwap=a.map((x,i)=>x/b[i])}
+ {const H=hi(h,24),L=lo(l,24);I.r1=nan(n);I.s1=nan(n);for(let i=24;i<n;i++){const P=(H[i-1]+L[i-1]+c[i-1])/3;I.r1[i]=2*P-L[i-1];I.s1[i]=2*P-H[i-1]}}
+ I.vs20=sma(v,20);
+ // Fisher
+ {const H=hi(h,10),L=lo(l,10);let val=0,f=0;I.fish=nan(n);for(let i=9;i<n;i++){const m=(h[i]+l[i])/2,r=H[i]-L[i]||1;val=.66*((m-L[i])/r-.5)+.67*val;val=Math.max(-.999,Math.min(.999,val));f=.5*Math.log((1+val)/(1-val))+.5*f;I.fish[i]=f}I.fishS=shift(I.fish,1)}
+ // Ultimate oscillator
+ {const bp=c.map((x,i)=>i?x-Math.min(l[i],c[i-1]):NaN),t=tr.map((x,i)=>i?x:NaN),avg=p=>{const a=sum(bp,p),b=sum(t,p);return a.map((x,i)=>x/b[i])},a7=avg(7),a14=avg(14),a28=avg(28);I.uo=a7.map((x,i)=>100*(4*x+2*a14[i]+a28[i])/7)}
+
+ // --- indicadores de las estrategias nuevas ---
+ {const k=nan(n);let p=NaN;for(let i=10;i<n;i++){let vol=0;for(let j=i-9;j<=i;j++)vol+=Math.abs(c[j]-c[j-1]);const er=vol?Math.abs(c[i]-c[i-10])/vol:0,sc=(er*(2/3-2/31)+2/31)**2;p=isNaN(p)?c[i]:p+sc*(c[i]-p);k[i]=p}I.kama=k}
+ {const rc=p=>c.map((x,i)=>i>=p?100*(x-c[i-p])/c[i-p]:NaN),a=sma(rc(10),10),b2=sma(rc(15),10),c3=sma(rc(20),10),d4=sma(rc(30),15);I.kst=a.map((x,i)=>x+2*b2[i]+3*c3[i]+4*d4[i]);I.kstS=sma(I.kst,9)}
+ {const m=ema(c,23).map((x,i)=>x-I.e50[i]),st=(a)=>{const o=nan(n);let f=NaN;for(let i=0;i<n;i++){if(i<9||isNaN(a[i-9]))continue;let H=-1e18,L=1e18;for(let j=i-9;j<=i;j++){H=Math.max(H,a[j]);L=Math.min(L,a[j])}const v=H>L?100*(a[i]-L)/(H-L):(isNaN(f)?50:f);f=isNaN(f)?v:f+.5*(v-f);o[i]=f}return o};I.stc=st(st(m))}
+ {I.lrU=nan(n);I.lrL=nan(n);const p=50;for(let i=p-1;i<n;i++){let sx=0,sy=0,sxy=0,sxx=0;for(let j=0;j<p;j++){const y=c[i-p+1+j];sx+=j;sy+=y;sxy+=j*y;sxx+=j*j}const b=(p*sxy-sx*sy)/(p*sxx-sx*sx),a=(sy-b*sx)/p;let e=0;for(let j=0;j<p;j++)e+=(c[i-p+1+j]-(a+b*j))**2;const sd=Math.sqrt(e/p),v=a+b*(p-1);I.lrU[i]=v+2*sd;I.lrL[i]=v-2*sd}}
+ {const t1=sum(tr,14),H=hi(h,14),L=lo(l,14);I.chop=t1.map((x,i)=>100*Math.log10(x/(H[i]-L[i]||1))/Math.log10(14))}
+ I.I_rng=h.map((x,i)=>x-l[i]);
+ I.bull=h.map((x,i)=>x-I.e13[i]);I.bear=l.map((x,i)=>x-I.e13[i]);
+ // --- indicadores de las estrategias de Libertex (15/12) ---
+ {const t=d.t||[];I.e100=ema(c,100);I.pdh=nan(n);I.pdl=nan(n);I.vwd=nan(n);I.hr=new Array(n).fill(0);let day=-1,dh=-Infinity,dl=Infinity,ph=NaN,pl=NaN,pv=0,vv=0;for(let i=0;i<n;i++){const dd=Math.floor(t[i]/864e5);I.hr[i]=new Date(t[i]).getUTCHours();if(dd!==day){if(day>=0){ph=dh;pl=dl}day=dd;dh=-Infinity;dl=Infinity;pv=0;vv=0}I.pdh[i]=ph;I.pdl[i]=pl;dh=Math.max(dh,h[i]);dl=Math.min(dl,l[i]);pv+=tp[i]*v[i];vv+=v[i];I.vwd[i]=vv?pv/vv:NaN}}
+ I.dh50=shift(hi(h,50),1);I.dl50=shift(lo(l,50),1);
+ I.ibs=c.map((x,i)=>h[i]>l[i]?(x-l[i])/(h[i]-l[i]):.5);
+ I.fibB=nan(n);I.fibS=nan(n);for(let i=60;i<n;i++){let jh=i-50,jl=i-50;for(let j=i-50;j<i;j++){if(h[j]>h[jh])jh=j;if(l[j]<l[jl])jl=j}const rg=h[jh]-l[jl];if(rg<3*I.atr[i])continue;if(jl<jh)I.fibB[i]=h[jh]-.618*rg;else I.fibS[i]=l[jl]+.618*rg}
+ // --- indicadores de las estrategias de autores (15/12, versión 100) ---
+ I.e10=ema(c,10);I.e15=ema(c,15);I.e150=ema(c,150);I.s5=sma(c,5);I.s30=sma(c,30);
+ I.rsi3=rsiF(c,3);I.rsi4=rsiF(c,4);
+ {const k=sma(stochF(h,l,c,7),3);I.k7=k;I.d10=sma(k,10)}
+ {const st=new Array(n).fill(0);for(let i=1;i<n;i++)st[i]=c[i]>c[i-1]?(st[i-1]>0?st[i-1]+1:1):c[i]<c[i-1]?(st[i-1]<0?st[i-1]-1:-1):0;const sr=rsiF(st,2),r1=c.map((x,i)=>i?(x-c[i-1])/c[i-1]:NaN),pr=nan(n);for(let i=101;i<n;i++){let k=0;for(let j=i-100;j<i;j++)if(r1[j]<r1[i])k++;pr[i]=k}I.crsi=I.rsi3.map((x,i)=>(x+sr[i]+pr[i])/3)}
+ {const md=h.map((x,i)=>(x+l[i])/2);I.jaw=shift(rma(md,13),8);I.teeth=shift(rma(md,8),5);I.lips=shift(rma(md,5),3)}
+ {I.fH=nan(n);I.fHi=new Array(n).fill(-1);I.pfH=nan(n);I.pfHi=new Array(n).fill(-1);I.fL=nan(n);I.fLi=new Array(n).fill(-1);I.pfL=nan(n);I.pfLi=new Array(n).fill(-1);let a=NaN,ai=-1,pa=NaN,pai=-1,b=NaN,bi=-1,pb=NaN,pbi=-1;for(let i=4;i<n;i++){const j=i-2;if(h[j]>h[j-1]&&h[j]>h[j-2]&&h[j]>=h[j+1]&&h[j]>=h[j+2]){pa=a;pai=ai;a=h[j];ai=j}if(l[j]<l[j-1]&&l[j]<l[j-2]&&l[j]<=l[j+1]&&l[j]<=l[j+2]){pb=b;pbi=bi;b=l[j];bi=j}I.fH[i]=a;I.fHi[i]=ai;I.pfH[i]=pa;I.pfHi[i]=pai;I.fL[i]=b;I.fLi[i]=bi;I.pfL[i]=pb;I.pfLi[i]=pbi}}
+ {const g=.5;let L0=0,L1=0,L2=0,L3=0;I.lag=nan(n);for(let i=0;i<n;i++){const p0=L0,p1=L1,p2=L2;L0=(1-g)*c[i]+g*L0;L1=-g*L0+p0+g*L1;L2=-g*L1+p1+g*L2;L3=-g*L2+p2+g*L3;let cu=0,cd=0;for(const [x,y] of [[L0,L1],[L1,L2],[L2,L3]]){if(x>=y)cu+=x-y;else cd+=y-x}if(i>20)I.lag[i]=cu+cd?cu/(cu+cd):.5}}
+ {const u=c.map((x,i)=>i?Math.max(x-c[i-1],0):0),d2=c.map((x,i)=>i?Math.max(c[i-1]-x,0):0),su=sum(u,14),sd2=sum(d2,14);I.cmo=su.map((x,i)=>x+sd2[i]?100*(x-sd2[i])/(x+sd2[i]):0)}
+ {const a7=rma(tr,7);I.wvs=new Array(n).fill(0);let dir=1,sic=c[0];for(let i=1;i<n;i++){if(isNaN(a7[i])){sic=c[i];continue}if(dir===1){sic=Math.max(sic,c[i]);if(c[i]<sic-3*a7[i]){dir=-1;sic=c[i]}}else{sic=Math.min(sic,c[i]);if(c[i]>sic+3*a7[i]){dir=1;sic=c[i]}}I.wvs[i]=dir}}
+ I.fi2=ema(c.map((x,i)=>i?(x-c[i-1])*v[i]:0),2);
+ I.pb=c.map((x,i)=>(x-I.bbL[i])/((I.bbU[i]-I.bbL[i])||1));
+ {const t=d.t||[],ms=n>1?t[1]-t[0]:36e5,win=Math.max(72e5,ms);I.orH=nan(n);I.orL=nan(n);if(ms<864e5){let day=-1,oh=-Infinity,ol=Infinity,ds=0;for(let i=0;i<n;i++){const dd=Math.floor(t[i]/864e5);if(dd!==day){day=dd;oh=-Infinity;ol=Infinity;ds=dd*864e5}if(t[i]<ds+win){oh=Math.max(oh,h[i]);ol=Math.min(ol,l[i])}else if(oh>-Infinity){I.orH[i]=oh;I.orL[i]=ol}}}}
+ {const m=sma(tp,10),r=sma(h.map((x,i)=>x-l[i]),10);I.k60U=m.map((x,i)=>x+r[i]);I.k60L=m.map((x,i)=>x-r[i])}
+ {I.td=new Array(n).fill(0);let b=0,s=0;for(let i=4;i<n;i++){b=c[i]<c[i-4]?b+1:0;s=c[i]>c[i-4]?s+1:0;I.td[i]=b===9?1:s===9?-1:0}}
+ {I.h2=new Array(n).fill(0);let pb=false,ref=0,k=0,pb2=false,ref2=0,k2=0;for(let i=5;i<n;i++){if(!pb&&h[i]<h[i-1]){pb=true;ref=h[i-1];k=0}else if(pb&&h[i]>h[i-1]){k++;if(k===2&&I.e20[i]>I.e20[i-5]&&c[i]>I.e50[i])I.h2[i]=1}if(pb&&h[i]>ref)pb=false;if(!pb2&&l[i]>l[i-1]){pb2=true;ref2=l[i-1];k2=0}else if(pb2&&l[i]<l[i-1]){k2++;if(k2===2&&I.e20[i]<I.e20[i-5]&&c[i]<I.e50[i])I.h2[i]=-1}if(pb2&&l[i]<ref2)pb2=false}}
+ {const H=hi(h,22),L=lo(l,22);I.chL=H.map((x,i)=>x-3*I.atr[i]);I.chS=L.map((x,i)=>x+3*I.atr[i])}
+ {const r=p=>c.map((x,i)=>i>=p?100*(x-c[i-p])/c[i-p]:NaN),a=r(14),b=r(11);I.cop=wma(a.map((x,i)=>x+b[i]),10)}
+ {const f=h.map((x,i)=>4*(x-l[i])/((x+l[i])||1));I.abU=sma(h.map((x,i)=>x*(1+f[i])),20);I.abL=sma(l.map((x,i)=>x*(1-f[i])),20)}
+ {const a=shift(sma(h,3),1),b=shift(sma(l,3),1);I.ghl=new Array(n).fill(0);let dd=0;for(let i=0;i<n;i++){if(c[i]>a[i])dd=1;else if(c[i]<b[i])dd=-1;I.ghl[i]=dd}}
+ {const sw=a=>a.map((x,i)=>i>=3?(x+2*a[i-1]+2*a[i-2]+a[i-3])/6:NaN),nu=sw(c.map((x,i)=>x-o[i])),de=sw(h.map((x,i)=>x-l[i])),N=sum(nu,10),D=sum(de,10);I.rvi=N.map((x,i)=>D[i]?x/D[i]:0);I.rviS=sw(I.rvi)}
+ return I;
+}
+
+// ---------- señales ----------
+const at=(x,i)=>typeof x==='number'?x:x[i];
+const up=(a,b,i)=>at(a,i)>at(b,i)&&at(a,i-1)<=at(b,i-1);
+const dn=(a,b,i)=>at(a,i)<at(b,i)&&at(a,i-1)>=at(b,i-1);
+const cr=(a,b,i)=>up(a,b,i)?1:dn(a,b,i)?-1:0;
+const turn=(a,i)=>a[i]>a[i-1]&&a[i-1]<=a[i-2]?1:a[i]<a[i-1]&&a[i-1]>=a[i-2]?-1:0;
+const T='Tendencia',M='Momentum',R='Reversión',B='Ruptura',V='Volumen',C='Velas',X='Combinada';
+// Quitadas el 13/12/2026 por peor resultado con datos reales (acierto, ganancia y último 30% en 1 h; ganancia y acierto en 4 h)
+// Autor y fuente de cada estrategia (sólo las que tienen un autor reconocido).
+const AU={
+'Ruptura de volatilidad de Larry Williams':['Larry Williams','Long-Term Secrets to Short-Term Trading (1999)'],
+'Oops! de Larry Williams':['Larry Williams','Long-Term Secrets to Short-Term Trading (1999)'],
+'Smash Day de Larry Williams':['Larry Williams','Long-Term Secrets to Short-Term Trading (1999)'],
+'Williams %R':['Larry Williams','creador del indicador %R'],
+'Holy Grail de Linda Raschke':['Linda Raschke','Street Smarts, con Larry Connors (1995)'],
+'Turtle Soup de Raschke y Connors':['Linda Raschke','Street Smarts, con Larry Connors (1995)'],
+'80-20 de Linda Raschke':['Linda Raschke','Street Smarts, con Larry Connors (1995)'],
+'The Anti de Linda Raschke':['Linda Raschke','Street Smarts, con Larry Connors (1995)'],
+'Connors RSI':['Larry Connors','An Introduction to ConnorsRSI'],
+'Double 7s de Connors':['Larry Connors','Short Term Trading Strategies That Work, con Cesar Alvarez (2008)'],
+'RSI acumulado de Connors':['Larry Connors','Short Term Trading Strategies That Work, con Cesar Alvarez (2008)'],
+'RSI-2 de Connors':['Larry Connors','Short Term Trading Strategies That Work, con Cesar Alvarez (2008)'],
+'Método de 3 velas de Connors':['Larry Connors','High Probability ETF Trading, con Cesar Alvarez (2009)'],
+'R3 de Connors':['Larry Connors','High Probability ETF Trading, con Cesar Alvarez (2009)'],
+'RSI 25/75 de Connors':['Larry Connors','High Probability ETF Trading, con Cesar Alvarez (2009)'],
+'Tendencia de Ed Seykota (EMA 15/150)':['Ed Seykota','entrevistado en Market Wizards, de Jack Schwager (1989)'],
+'Regla 5/20 de Donchian':['Richard Donchian','pionero del seguimiento de tendencia'],
+'Tortugas 20 velas (Donchian)':['Richard Dennis y las Tortugas','Way of the Turtle, de Curtis Faith (2007)'],
+'Tortugas 55 velas (Donchian)':['Richard Dennis y las Tortugas','Way of the Turtle, de Curtis Faith (2007)'],
+'Donchian con filtro Choppiness':['Richard Donchian','canal de Donchian'],
+'Caja de Darvas':['Nicolas Darvas','How I Made $2,000,000 in the Stock Market (1960)'],
+'Sistema de volatilidad de Wilder':['J. Welles Wilder','New Concepts in Technical Trading Systems (1978)'],
+'Parabolic SAR':['J. Welles Wilder','New Concepts in Technical Trading Systems (1978)'],
+'RSI 30/70':['J. Welles Wilder','New Concepts in Technical Trading Systems (1978)'],
+'Sistema Impulse de Elder':['Alexander Elder','Come Into My Trading Room (2002)'],
+'Índice de fuerza de Elder':['Alexander Elder','Trading for a Living (1993)'],
+'Triple pantalla de Elder':['Alexander Elder','Trading for a Living (1993)'],
+'Método II de Bollinger (%b + MFI)':['John Bollinger','Bollinger on Bollinger Bands (2001)'],
+'Rebote en Bandas de Bollinger':['John Bollinger','Bollinger on Bollinger Bands (2001)'],
+'Ruptura de Bandas de Bollinger':['John Bollinger','Bollinger on Bollinger Bands (2001)'],
+'Retroceso a la media de Bollinger':['John Bollinger','Bollinger on Bollinger Bands (2001)'],
+'Squeeze de Bollinger/Keltner':['John Carter','Mastering the Trade (2005)'],
+'ID/NR4 de Toby Crabel':['Toby Crabel','Day Trading with Short Term Price Patterns and Opening Range Breakout (1990)'],
+'Rango de apertura de Toby Crabel':['Toby Crabel','Day Trading with Short Term Price Patterns and Opening Range Breakout (1990)'],
+'Ruptura NR7':['Toby Crabel','Day Trading with Short Term Price Patterns and Opening Range Breakout (1990)'],
+'Formación 1-2-3 de Joe Ross':['Joe Ross','método 1-2-3 y Ross Hook'],
+'Alligator de Bill Williams':['Bill Williams','Trading Chaos (1995)'],
+'Fractales de Bill Williams':['Bill Williams','Trading Chaos (1995)'],
+'Awesome Oscillator':['Bill Williams','Trading Chaos (1995)'],
+'RSI Laguerre de Ehlers':['John Ehlers','Cybernetic Analysis for Stocks and Futures (2004)'],
+'Índice de vigor relativo de Ehlers':['John Ehlers','Technical Analysis of Stocks & Commodities (2002)'],
+'Transformada de Fisher':['John Ehlers','Cybernetic Analysis for Stocks and Futures (2004)'],
+'Oscilador de momentum de Chande':['Tushar Chande','The New Technical Trader, con Stanley Kroll (1994)'],
+'RSI estocástico':['Tushar Chande','The New Technical Trader, con Stanley Kroll (1994)'],
+'Aroon 25':['Tushar Chande','creador del indicador Aroon (1995)'],
+'Punto pivote de Livermore':['Jesse Livermore','How to Trade in Stocks (1940)'],
+'Etapa 2 de Stan Weinstein':['Stan Weinstein','Secrets for Profiting in Bull and Bear Markets (1988)'],
+'Doji en las bandas (Nison)':['Steve Nison','Japanese Candlestick Charting Techniques (1991)'],
+'Estrella de la mañana / de la tarde':['Steve Nison','Japanese Candlestick Charting Techniques (1991)'],
+'Pauta penetrante / nube oscura':['Steve Nison','Japanese Candlestick Charting Techniques (1991)'],
+'Harami con RSI extremo':['Steve Nison','Japanese Candlestick Charting Techniques (1991)'],
+'Teoría de Dow':['Charles Dow','Teoría de Dow (fines del siglo XIX)'],
+'Spring y upthrust de Wyckoff':['Richard Wyckoff','método Wyckoff (años 30)'],
+'Canal de Keltner original (1960)':['Chester Keltner','How to Make Money in Commodities (1960)'],
+'Ruptura del canal de Keltner':['Chester Keltner','How to Make Money in Commodities (1960), versión moderna con ATR'],
+'Tendencia de Andreas Clenow':['Andreas Clenow','Following the Trend (2013)'],
+'TD Sequential (setup 9) de DeMark':['Tom DeMark','The New Science of Technical Analysis (1994)'],
+'Segunda entrada H2/L2 de Al Brooks':['Al Brooks','Trading Price Action Trends (2012)'],
+'2B de Victor Sperandeo':['Victor Sperandeo','Trader Vic: Methods of a Wall Street Master (1991)'],
+'Chandelier de Chuck LeBeau':['Chuck LeBeau','Computer Analysis of the Futures Market, con David Lucas (1992)'],
+'Curva de Coppock':['Edwin Coppock','revista Barron\'s (1962)'],
+'Stochastic Pop de Jake Bernstein':['Jake Bernstein','Stochastic Pop'],
+'Bandas de aceleración de Price Headley':['Price Headley','Big Trends in Trading (2002)'],
+'Gann HiLo Activator':['Robert Krausz','A W.D. Gann Treasure Discovered (1998)'],
+'Barra de retroceso de Rob Hoffman':['Rob Hoffman','Inventory Retracement Bar'],
+'Media de 200 de Paul Tudor Jones':['Paul Tudor Jones','su regla de la media de 200 días'],
+'Pocket pivot de Morales y Kacher':['Gil Morales y Chris Kacher','Trade Like an O\'Neil Disciple (2010)'],
+'Dual Thrust de Michael Chalek':['Michael Chalek','sistema Dual Thrust'],
+'Bow Tie de Dave Landry':['Dave Landry','Dave Landry on Swing Trading (2002)'],
+'Estocástico 14,3,3':['George Lane','creador del estocástico'],
+'Estocástico + EMA 50':['George Lane','estocástico con filtro de tendencia'],
+'MACD cruce de señal':['Gerald Appel','creador del MACD'],
+'MACD + filtro RSI':['Gerald Appel','MACD con filtro RSI'],
+'MACD + EMA 200':['Gerald Appel','MACD con filtro de tendencia'],
+'CCI ±100':['Donald Lambert','creador del CCI (1980)'],
+'Chaikin Money Flow':['Marc Chaikin','creador del Chaikin Money Flow'],
+'TRIX':['Jack Hutson','creador del TRIX'],
+'Vortex 14':['Etienne Botes y Douglas Siepman','creadores del Vortex (2010)'],
+'KST (Know Sure Thing)':['Martin Pring','Technical Analysis Explained'],
+'Schaff Trend Cycle':['Doug Schaff','creador del Schaff Trend Cycle'],
+'Supertrend + EMA 200':['Olivier Seban','creador del Supertrend'],
+};
+
+const DROP=["Cruce de precio y SMA 100", "OBV sobre su media", "Doble momentum de medias", "Cruce EMA 9/21", "Heikin Ashi cambio de color", "Martillo / estrella fugaz", "MFI 20/80", "Hull MA giro", "Estiramiento de 3 ATR", "Cruce de VWAP 24", "Bollinger + RSI extremo", "Vela envolvente", "ROC 10 (momentum)", "Ichimoku Tenkan/Kijun", "Oscilador de Chaikin", "Oscilador Último 30/70", "RSI 50 + ADX", "RSI cruce de 50", "Media adaptativa de Kaufman (KAMA)", "Elder Ray", "ADX + cruce DI", "Tres soldados / tres cuervos", "Divergencia de RSI", "MACD cruce de cero", "Cruce DEMA 10/30", "Ichimoku ruptura de nube", "Cinta EMA 5/8/13", "Supertrend (10, 3)"];
+const LIB=["Estocástico + EMA 50", "Retroceso de Fibonacci 61,8%", "Retroceso a la media de Bollinger", "Tres velas en contra en tendencia", "IBS con SMA 200", "Ruptura de 50 velas con ADX", "MACD + EMA 200", "Retroceso de RSI en tendencia", "Inside bar a favor de tendencia", "Rebote en la SMA 200", "VWAP diario en tendencia", "Ruptura del máximo/mínimo de ayer"];
+const S=[
+['Cruce EMA 9/21',T,'Compra cuando la EMA 9 cruza por encima de la EMA 21; vende en el cruce contrario.',(I,i)=>cr(I.e9,I.e21,i)],
+['Cruce dorado / de la muerte (SMA 50/200)',T,'Cruce de la media de 50 sobre la de 200 (cruce dorado) o por debajo (cruce de la muerte).',(I,i)=>cr(I.s50,I.s200,i)],
+['Cruce EMA 20/50',T,'La EMA 20 cruza la EMA 50: tendencia de mediano plazo.',(I,i)=>cr(I.e20,I.e50,i)],
+['Cinta EMA 5/8/13',T,'Opera cuando las tres EMAs rápidas se alinean en un sentido.',(I,i)=>{const a=j=>I.e5[j]>I.e8[j]&&I.e8[j]>I.e13[j],b=j=>I.e5[j]<I.e8[j]&&I.e8[j]<I.e13[j];return a(i)&&!a(i-1)?1:b(i)&&!b(i-1)?-1:0}],
+['Retroceso a EMA 20 con tendencia EMA 200',T,'En tendencia (precio sobre/bajo EMA 200), entra cuando el precio toca la EMA 20 y rebota.',(I,i)=>{const{c,o,h,l}=I;return c[i]>I.e200[i]&&l[i]<=I.e20[i]&&c[i]>I.e20[i]&&c[i]>o[i]?1:c[i]<I.e200[i]&&h[i]>=I.e20[i]&&c[i]<I.e20[i]&&c[i]<o[i]?-1:0}],
+['MACD cruce de señal',M,'MACD (12,26,9) cruza su línea de señal.',(I,i)=>cr(I.macd,I.msig,i)],
+['MACD cruce de cero',M,'La línea MACD pasa de negativa a positiva o al revés.',(I,i)=>cr(I.macd,0,i)],
+['Giro del histograma MACD',M,'El histograma cambia de pendiente estando del lado contrario (anticipa el cruce).',(I,i)=>{const t=turn(I.mh,i);return t===1&&I.mh[i]<0?1:t===-1&&I.mh[i]>0?-1:0}],
+['RSI 30/70',R,'Compra cuando el RSI sale de sobreventa (cruza 30 hacia arriba); vende al salir de sobrecompra (70).',(I,i)=>up(I.rsi,30,i)?1:dn(I.rsi,70,i)?-1:0],
+['RSI cruce de 50',M,'El RSI cruzando la línea media como confirmación de momentum.',(I,i)=>cr(I.rsi,50,i)],
+['RSI-2 de Connors',R,'RSI de 2 períodos extremo (<10 o >90) a favor de la tendencia de la SMA 200.',(I,i)=>I.c[i]>I.s200[i]&&I.rsi2[i]<10?1:I.c[i]<I.s200[i]&&I.rsi2[i]>90?-1:0],
+['RSI estocástico',R,'Cruce de %K y %D del Stoch RSI en zonas extremas (<20 / >80).',(I,i)=>up(I.srk,I.srd,i)&&I.srk[i]<20?1:dn(I.srk,I.srd,i)&&I.srk[i]>80?-1:0],
+['Estocástico 14,3,3',R,'Cruce de %K y %D del estocástico en sobreventa o sobrecompra.',(I,i)=>up(I.sk,I.sd,i)&&I.sk[i]<20?1:dn(I.sk,I.sd,i)&&I.sk[i]>80?-1:0],
+['Rebote en Bandas de Bollinger',R,'El precio vuelve a entrar en las bandas (20, 2σ): compra desde la inferior, vende desde la superior.',(I,i)=>up(I.c,I.bbL,i)?1:dn(I.c,I.bbU,i)?-1:0],
+['Ruptura de Bandas de Bollinger',B,'Cierre fuera de la banda superior (compra) o inferior (venta).',(I,i)=>up(I.c,I.bbU,i)?1:dn(I.c,I.bbL,i)?-1:0],
+['Squeeze de Bollinger/Keltner',B,'Cuando las Bollinger salen de dentro del canal de Keltner, opera en la dirección del precio respecto a la SMA 20.',(I,i)=>I.sqz[i-1]&&!I.sqz[i]?(I.c[i]>I.s20[i]?1:-1):0],
+['Ruptura del canal de Keltner',B,'Cierre por fuera del canal EMA 20 ± 1,5 ATR.',(I,i)=>up(I.c,I.kcU,i)?1:dn(I.c,I.kcL,i)?-1:0],
+['Tortugas 20 velas (Donchian)',B,'Sistema 1 de las Tortugas: rompe el máximo o mínimo de las últimas 20 velas.',(I,i)=>I.c[i]>I.dh20[i]?1:I.c[i]<I.dl20[i]?-1:0],
+['Tortugas 55 velas (Donchian)',B,'Sistema 2 de las Tortugas: ruptura de 55 velas.',(I,i)=>I.c[i]>I.dh55[i]?1:I.c[i]<I.dl55[i]?-1:0],
+['Supertrend (10, 3)',T,'Cambio de dirección del Supertrend basado en ATR.',(I,i)=>I.stDir[i]!==I.stDir[i-1]&&I.stDir[i-1]?I.stDir[i]:0],
+['Parabolic SAR',T,'El SAR de Wilder se da vuelta de un lado al otro del precio.',(I,i)=>I.psar[i]!==I.psar[i-1]&&I.psar[i-1]?I.psar[i]:0],
+['ADX + cruce DI',T,'Cruce de +DI y −DI con ADX mayor a 20 (hay tendencia).',(I,i)=>I.adx[i]>20?cr(I.pdi,I.mdi,i):0],
+['Ichimoku Tenkan/Kijun',T,'Cruce de la Tenkan-sen sobre la Kijun-sen.',(I,i)=>cr(I.tk,I.kj,i)],
+['Ichimoku ruptura de nube',B,'El precio cierra por encima del techo o por debajo del piso de la nube Kumo.',(I,i)=>up(I.c,I.cTop,i)?1:dn(I.c,I.cBot,i)?-1:0],
+['CCI ±100',R,'El CCI (20) sale de −100 hacia arriba (compra) o de +100 hacia abajo (venta).',(I,i)=>up(I.cci,-100,i)?1:dn(I.cci,100,i)?-1:0],
+['Williams %R',R,'Sale de sobreventa (−80) o de sobrecompra (−20).',(I,i)=>up(I.wr,-80,i)?1:dn(I.wr,-20,i)?-1:0],
+['MFI 20/80',V,'Índice de flujo de dinero (RSI con volumen) saliendo de los extremos.',(I,i)=>up(I.mfi,20,i)?1:dn(I.mfi,80,i)?-1:0],
+['OBV sobre su media',V,'El On-Balance Volume cruza su EMA 20: el volumen confirma la dirección.',(I,i)=>cr(I.obv,I.obvE,i)],
+['Chaikin Money Flow',V,'El CMF (20) pasa de +0,05 (acumulación) o de −0,05 (distribución).',(I,i)=>up(I.cmf,.05,i)?1:dn(I.cmf,-.05,i)?-1:0],
+['Awesome Oscillator',M,'El AO de Bill Williams cruza la línea cero.',(I,i)=>cr(I.ao,0,i)],
+['ROC 10 (momentum)',M,'La tasa de cambio de 10 velas cruza cero.',(I,i)=>cr(I.roc,0,i)],
+['TRIX',M,'El TRIX (15) cruza su señal de 9.',(I,i)=>cr(I.trix,I.trixS,i)],
+['Aroon 25',T,'Cruce de Aroon Up y Aroon Down.',(I,i)=>cr(I.aU,I.aD,i)],
+['Vortex 14',T,'Cruce de VI+ y VI−.',(I,i)=>cr(I.vip,I.vim,i)],
+['Hull MA giro',T,'La media de Hull (16) cambia de pendiente.',(I,i)=>turn(I.hma,i)],
+['Heikin Ashi cambio de color',T,'Dos velas Heikin Ashi seguidas del nuevo color.',(I,i)=>I.haG[i]&&I.haG[i-1]&&!I.haG[i-2]?1:!I.haG[i]&&!I.haG[i-1]&&I.haG[i-2]?-1:0],
+['Vela envolvente',C,'Vela alcista que envuelve a la bajista anterior (o al revés).',(I,i)=>{const{o,c}=I;return c[i-1]<o[i-1]&&c[i]>o[i]&&o[i]<=c[i-1]&&c[i]>=o[i-1]?1:c[i-1]>o[i-1]&&c[i]<o[i]&&o[i]>=c[i-1]&&c[i]<=o[i-1]?-1:0}],
+['Martillo / estrella fugaz',C,'Mecha larga de rechazo (2× el cuerpo) bajo la SMA 20 (martillo) o sobre ella (estrella fugaz).',(I,i)=>{const{o,h,l,c}=I,b=Math.abs(c[i]-o[i]),r=h[i]-l[i];if(!r||b<r*.08)return 0;const lw=Math.min(o[i],c[i])-l[i],uw=h[i]-Math.max(o[i],c[i]);return lw>=2*b&&uw<=b*.6&&c[i]<I.s20[i]?1:uw>=2*b&&lw<=b*.6&&c[i]>I.s20[i]?-1:0}],
+['Tres soldados / tres cuervos',C,'Tres velas fuertes seguidas del mismo color, cada una cerrando más lejos.',(I,i)=>{const{o,h,l,c}=I,g=j=>c[j]>o[j]&&c[j]-o[j]>.5*(h[j]-l[j]),r=j=>c[j]<o[j]&&o[j]-c[j]>.5*(h[j]-l[j]);return g(i)&&g(i-1)&&g(i-2)&&c[i]>c[i-1]&&c[i-1]>c[i-2]?1:r(i)&&r(i-1)&&r(i-2)&&c[i]<c[i-1]&&c[i-1]<c[i-2]?-1:0}],
+['Ruptura de inside bar',B,'Una vela queda dentro de la anterior; se opera la ruptura de la vela madre.',(I,i)=>{const{h,l,c}=I;if(!(h[i-1]<h[i-2]&&l[i-1]>l[i-2]))return 0;return c[i]>h[i-2]?1:c[i]<l[i-2]?-1:0}],
+['Ruptura con volumen',V,'Ruptura del rango de 20 velas con volumen mayor al doble del promedio.',(I,i)=>I.v[i]>2*I.vs20[i]?(I.c[i]>I.dh20[i]?1:I.c[i]<I.dl20[i]?-1:0):0],
+['Reversión a la media (z-score 50)',R,'El precio vuelve desde ±2,5 desvíos de su media de 50 velas.',(I,i)=>up(I.z,-2.5,i)?1:dn(I.z,2.5,i)?-1:0],
+['Cruce de VWAP 24',T,'El precio cruza el VWAP móvil de 24 velas.',(I,i)=>cr(I.c,I.vwap,i)],
+['Pivotes clásicos R1/S1',B,'Ruptura de la resistencia R1 o del soporte S1 calculados con las 24 velas previas.',(I,i)=>up(I.c,I.r1,i)?1:dn(I.c,I.s1,i)?-1:0],
+['Transformada de Fisher',R,'Cruce de la Fisher (10) con su señal en extremos (±1).',(I,i)=>up(I.fish,I.fishS,i)&&I.fish[i]<-1?1:dn(I.fish,I.fishS,i)&&I.fish[i]>1?-1:0],
+['Elder Ray',T,'Con la EMA 13 subiendo, compra cuando la fuerza bajista negativa empieza a recuperarse (y al revés).',(I,i)=>{const e=I.e13;return e[i]>e[i-1]&&I.bear[i]<0&&I.bear[i]>I.bear[i-1]&&I.bear[i-1]<=I.bear[i-2]?1:e[i]<e[i-1]&&I.bull[i]>0&&I.bull[i]<I.bull[i-1]&&I.bull[i-1]>=I.bull[i-2]?-1:0}],
+['Oscilador Último 30/70',R,'El Ultimate Oscillator de Williams sale de 30 o de 70.',(I,i)=>up(I.uo,30,i)?1:dn(I.uo,70,i)?-1:0],
+['Oscilador de Chaikin',V,'Cruce de cero del oscilador de acumulación/distribución.',(I,i)=>cr(I.cho,0,i)],
+['Cruce DEMA 10/30',T,'Medias exponenciales dobles (más rápidas, menos retraso) cruzándose.',(I,i)=>cr(I.d10,I.d30,i)],
+['Triple pantalla de Elder',X,'Tendencia por la EMA 52 y entrada por cruce del estocástico a favor.',(I,i)=>{const t=I.e52[i]>I.e52[i-4];return t&&up(I.sk,I.sd,i)&&I.sk[i]<30?1:!t&&dn(I.sk,I.sd,i)&&I.sk[i]>70?-1:0}],
+['MACD + filtro RSI',X,'Cruce del MACD confirmado por RSI del mismo lado de 50.',(I,i)=>up(I.macd,I.msig,i)&&I.rsi[i]>50?1:dn(I.macd,I.msig,i)&&I.rsi[i]<50?-1:0],
+['Bollinger + RSI extremo',X,'Cierre fuera de la banda con RSI en sobreventa/sobrecompra (reversión).',(I,i)=>I.c[i]<I.bbL[i]&&I.rsi[i]<30?1:I.c[i]>I.bbU[i]&&I.rsi[i]>70?-1:0],
+['Doble momentum de medias',T,'Precio sobre SMA 20 y SMA 20 sobre SMA 50 (o todo al revés), al alinearse.',(I,i)=>{const a=j=>I.c[j]>I.s20[j]&&I.s20[j]>I.s50[j],b=j=>I.c[j]<I.s20[j]&&I.s20[j]<I.s50[j];return a(i)&&!a(i-1)?1:b(i)&&!b(i-1)?-1:0}],
+['Estiramiento de 3 ATR',R,'El precio se aleja más de 3 ATR de la EMA 50: apuesta a que vuelve.',(I,i)=>I.c[i]<I.e50[i]-3*I.atr[i]?1:I.c[i]>I.e50[i]+3*I.atr[i]?-1:0],
+['Supertrend + EMA 200',X,'Cambio del Supertrend sólo a favor de la tendencia mayor (EMA 200).',(I,i)=>{const s=I.stDir[i]!==I.stDir[i-1]&&I.stDir[i-1]?I.stDir[i]:0;return s===1&&I.c[i]>I.e200[i]?1:s===-1&&I.c[i]<I.e200[i]?-1:0}],
+['Cruce de precio y SMA 100',T,'El cierre cruza la media simple de 100 velas.',(I,i)=>cr(I.c,I.s100,i)],
+['RSI 50 + EMA 200',X,'Cruce del RSI por 50, pero sólo a favor de la tendencia mayor: compra si el precio está sobre la EMA 200 y vende si está debajo.',(I,i)=>{const s=cr(I.rsi,50,i);return s===1&&I.c[i]>I.e200[i]?1:s===-1&&I.c[i]<I.e200[i]?-1:0}],
+['RSI 50 + ADX',X,'Cruce del RSI por 50 sólo cuando hay tendencia fuerte (ADX mayor a 25). Mejor resultado en velas de 1 hora.',(I,i)=>I.adx[i]>25?cr(I.rsi,50,i):0],
+['Estrella de la mañana / de la tarde',C,'Tres velas: una fuerte, una chica de indecisión y una fuerte al revés que cierra más allá de la mitad de la primera.',(I,i)=>{const{o,c,atr}=I,b=j=>Math.abs(c[j]-o[j]);if(b(i-2)<.6*atr[i]||b(i-1)>.35*b(i-2))return 0;const mid=(o[i-2]+c[i-2])/2;return c[i-2]<o[i-2]&&c[i]>o[i]&&c[i]>mid&&c[i-2]<I.s20[i-2]?1:c[i-2]>o[i-2]&&c[i]<o[i]&&c[i]<mid&&c[i-2]>I.s20[i-2]?-1:0}],
+['Pauta penetrante / nube oscura',C,'Tras una vela fuerte, la siguiente abre al otro lado y cierra pasando la mitad de su cuerpo sin envolverla.',(I,i)=>{const{o,c,atr}=I;if(Math.abs(c[i-1]-o[i-1])<.6*atr[i])return 0;const mid=(o[i-1]+c[i-1])/2;return c[i-1]<o[i-1]&&o[i]<=c[i-1]&&c[i]>mid&&c[i]<o[i-1]?1:c[i-1]>o[i-1]&&o[i]>=c[i-1]&&c[i]<mid&&c[i]>o[i-1]?-1:0}],
+['Harami con RSI extremo',C,'Vela chica contenida en el cuerpo de la anterior (fuerte) cuando el RSI estaba en sobreventa o sobrecompra.',(I,i)=>{const{o,c}=I,top=Math.max(o[i-1],c[i-1]),bot=Math.min(o[i-1],c[i-1]),inside=Math.max(o[i],c[i])<=top&&Math.min(o[i],c[i])>=bot&&Math.abs(c[i]-o[i])<.5*(top-bot);if(!inside)return 0;return c[i-1]<o[i-1]&&c[i]>o[i]&&I.rsi[i-1]<35?1:c[i-1]>o[i-1]&&c[i]<o[i]&&I.rsi[i-1]>65?-1:0}],
+['Divergencia de RSI',R,'El precio hace un nuevo mínimo (o máximo) pero el RSI no lo acompaña: señal de agotamiento.',(I,i)=>{if(i<45)return 0;const{l,h,rsi}=I;let jl=i-40,jh=i-40;for(let j=i-40;j<=i-8;j++){if(l[j]<l[jl])jl=j;if(h[j]>h[jh])jh=j}const ll=Math.min(...l.slice(i-4,i+1)),hh=Math.max(...h.slice(i-4,i+1));return l[i]===ll&&l[i]<l[jl]&&rsi[i]>rsi[jl]+3&&rsi[i]<40&&I.c[i]>I.o[i]?1:h[i]===hh&&h[i]>h[jh]&&rsi[i]<rsi[jh]-3&&rsi[i]>60&&I.c[i]<I.o[i]?-1:0}],
+['Media adaptativa de Kaufman (KAMA)',T,'El precio cruza la KAMA (10, 2, 30), que se acelera con tendencia y se frena en rango; la KAMA debe ir en la misma dirección.',(I,i)=>{const k=I.kama;return up(I.c,k,i)&&k[i]>k[i-1]?1:dn(I.c,k,i)&&k[i]<k[i-1]?-1:0}],
+['KST (Know Sure Thing)',M,'Oscilador de Pring que suma cuatro velocidades de momentum; opera el cruce con su señal.',(I,i)=>cr(I.kst,I.kstS,i)],
+['Schaff Trend Cycle',M,'MACD pasado dos veces por un estocástico: compra al salir de 25 y vende al bajar de 75.',(I,i)=>up(I.stc,25,i)?1:dn(I.stc,75,i)?-1:0],
+['Canal de regresión lineal',R,'El precio vuelve a entrar en el canal de regresión de 50 velas (±2 desvíos).',(I,i)=>up(I.c,I.lrL,i)?1:dn(I.c,I.lrU,i)?-1:0],
+['Ruptura NR7',B,'La vela anterior fue la de rango más chico de las últimas 7 (compresión); se opera la ruptura.',(I,i)=>{if(i<8)return 0;const r=I.I_rng;for(let j=i-7;j<i-1;j++)if(r[j]<=r[i-1])return 0;return I.c[i]>I.h[i-1]?1:I.c[i]<I.l[i-1]?-1:0}],
+['Donchian con filtro Choppiness',B,'Ruptura de 20 velas sólo cuando el mercado sale de un período lateral (Choppiness alto que empieza a bajar).',(I,i)=>{const ch=I.chop;if(!(ch[i]<50&&Math.max(...ch.slice(i-10,i))>58))return 0;return I.c[i]>I.dh20[i]?1:I.c[i]<I.dl20[i]?-1:0}],
+// Nuevas el 15/12/2026 (probadas con costos de Libertex). Se marcan con una L.
+['Estocástico + EMA 50', X, 'Cruce del estocástico en zona extrema sólo a favor de la EMA 50 que sube o baja.', (I, i) => { const t = I.e50[i] > I.e50[i - 5]; return t && up(I.sk, I.sd, i) && I.sk[i] < 25 ? 1 : !t && dn(I.sk, I.sd, i) && I.sk[i] > 75 ? -1 : 0; }],
+['Retroceso de Fibonacci 61,8%', R, 'Tras un tramo fuerte de 50 velas, entra cuando el precio corrige hasta el 61,8% y rebota a favor del tramo.', (I, i) => { const { c, o, l, h } = I; return !isNaN(I.fibB[i]) && l[i] <= I.fibB[i] && c[i] > I.fibB[i] && c[i] > o[i] ? 1 : !isNaN(I.fibS[i]) && h[i] >= I.fibS[i] && c[i] < I.fibS[i] && c[i] < o[i] ? -1 : 0; }],
+['Retroceso a la media de Bollinger', T, 'En tendencia (SMA 20 sobre SMA 50), entra cuando el precio toca la media de Bollinger y cierra a favor.', (I, i) => { const { c, o, h, l } = I; return I.s20[i] > I.s50[i] && l[i] <= I.s20[i] && c[i] > I.s20[i] && c[i] > o[i] && c[i - 1] > I.s20[i - 1] ? 1 : I.s20[i] < I.s50[i] && h[i] >= I.s20[i] && c[i] < I.s20[i] && c[i] < o[i] && c[i - 1] < I.s20[i - 1] ? -1 : 0; }],
+['Tres velas en contra en tendencia', R, 'Tres cierres seguidos en contra de la tendencia de la EMA 100: apuesta a que retoma.', (I, i) => { const { c } = I; return c[i] > I.e100[i] && c[i] < c[i - 1] && c[i - 1] < c[i - 2] && c[i - 2] < c[i - 3] ? 1 : c[i] < I.e100[i] && c[i] > c[i - 1] && c[i - 1] > c[i - 2] && c[i - 2] > c[i - 3] ? -1 : 0; }],
+['IBS con SMA 200', R, 'Cierre cerca del mínimo de la vela (IBS < 0,15) en tendencia alcista o cerca del máximo (> 0,85) en bajista.', (I, i) => I.c[i] > I.s200[i] && I.ibs[i] < .15 ? 1 : I.c[i] < I.s200[i] && I.ibs[i] > .85 ? -1 : 0],
+['Ruptura de 50 velas con ADX', B, 'Rompe el máximo o mínimo de 50 velas con el ADX subiendo y mayor a 20.', (I, i) => I.adx[i] > 20 && I.adx[i] > I.adx[i - 1] ? (up(I.c, I.dh50, i) ? 1 : dn(I.c, I.dl50, i) ? -1 : 0) : 0],
+['MACD + EMA 200', X, 'Cruce del MACD con su señal sólo a favor de la tendencia mayor y del lado correcto del cero.', (I, i) => up(I.macd, I.msig, i) && I.macd[i] < 0 && I.c[i] > I.e200[i] ? 1 : dn(I.macd, I.msig, i) && I.macd[i] > 0 && I.c[i] < I.e200[i] ? -1 : 0],
+['Retroceso de RSI en tendencia', X, 'Con el precio sobre la EMA 200, compra cuando el RSI baja de 40 y vuelve a subir (al revés con 60 para vender).', (I, i) => I.c[i] > I.e200[i] && up(I.rsi, 40, i) ? 1 : I.c[i] < I.e200[i] && dn(I.rsi, 60, i) ? -1 : 0],
+['Inside bar a favor de tendencia', B, 'Ruptura de una vela interna sólo en la dirección de la EMA 50.', (I, i) => { const { h, l, c } = I; if (!(h[i - 1] < h[i - 2] && l[i - 1] > l[i - 2])) return 0; return c[i] > h[i - 2] && c[i] > I.e50[i] ? 1 : c[i] < l[i - 2] && c[i] < I.e50[i] ? -1 : 0; }],
+['Rebote en la SMA 200', R, 'El precio toca la media de 200 desde arriba y cierra por encima (compra), o al revés.', (I, i) => { const { c, o, h, l } = I; return c[i - 5] > I.s200[i - 5] && l[i] <= I.s200[i] && c[i] > I.s200[i] && c[i] > o[i] ? 1 : c[i - 5] < I.s200[i - 5] && h[i] >= I.s200[i] && c[i] < I.s200[i] && c[i] < o[i] ? -1 : 0; }],
+['VWAP diario en tendencia', X, 'Con el precio sobre la EMA 200, compra cuando recupera el VWAP del día (al revés para vender).', (I, i) => I.hr[i] >= 2 ? (up(I.c, I.vwd, i) && I.c[i] > I.e200[i] ? 1 : dn(I.c, I.vwd, i) && I.c[i] < I.e200[i] ? -1 : 0) : 0],
+['Ruptura del máximo/mínimo de ayer', B, 'El precio supera el máximo del día anterior (compra) o pierde el mínimo (venta).', (I, i) => up(I.c, I.pdh, i) ? 1 : dn(I.c, I.pdl, i) ? -1 : 0],
+// Nuevas el 15/12/2026 (versión 100): estrategias de traders y autores reconocidos.
+['Ruptura de volatilidad de Larry Williams',B,'Compra si el precio sube desde la apertura de la vela más de la mitad del rango de la vela anterior (vende al revés).',(I,i)=>{const r=I.h[i-1]-I.l[i-1];return I.c[i]>I.o[i]+.5*r?1:I.c[i]<I.o[i]-.5*r?-1:0}],
+['Oops! de Larry Williams',R,'Ruptura falsa: el precio perfora el mínimo de la vela anterior y vuelve a cerrar por encima (compra); al revés con el máximo.',(I,i)=>{const{h,l,c,o}=I;return l[i]<l[i-1]-.1*I.atr[i]&&c[i]>l[i-1]&&c[i]>o[i]?1:h[i]>h[i-1]+.1*I.atr[i]&&c[i]<h[i-1]&&c[i]<o[i]?-1:0}],
+['Smash Day de Larry Williams',R,'Una vela cierra por debajo del mínimo de la anterior (el golpe) y la siguiente cierra por encima de su máximo: giro al alza (y al revés).',(I,i)=>{const{h,l,c}=I;return c[i-1]<l[i-2]&&c[i]>h[i-1]?1:c[i-1]>h[i-2]&&c[i]<l[i-1]?-1:0}],
+['Holy Grail de Linda Raschke',T,'Con tendencia fuerte (ADX mayor a 30), el precio retrocede hasta la EMA 20 y después supera el máximo de la vela anterior (y al revés).',(I,i)=>{const{c,h,l,e20,adx}=I;if(!(adx[i]>30))return 0;return c[i]>e20[i]&&l[i-1]<=e20[i-1]&&c[i]>h[i-1]&&I.pdi[i]>I.mdi[i]?1:c[i]<e20[i]&&h[i-1]>=e20[i-1]&&c[i]<l[i-1]&&I.mdi[i]>I.pdi[i]?-1:0}],
+['Turtle Soup de Raschke y Connors',R,'Contra las Tortugas: el precio perfora el mínimo de 20 velas (que llevaba al menos 4 velas) y vuelve a cerrar por encima. Apuesta a la ruptura falsa.',(I,i)=>{const{c,h,l,dh20,dl20}=I;return dl20[i]===dl20[i-4]&&l[i]<dl20[i]&&c[i]>dl20[i]?1:dh20[i]===dh20[i-4]&&h[i]>dh20[i]&&c[i]<dh20[i]?-1:0}],
+['80-20 de Linda Raschke',R,'La vela anterior abrió en el 20% superior y cerró en el 20% inferior de su rango; si ahora perfora su mínimo y vuelve a entrar, compra (y al revés).',(I,i)=>{const{o,h,l,c}=I,r=h[i-1]-l[i-1];if(!r)return 0;const op=(o[i-1]-l[i-1])/r,cp=(c[i-1]-l[i-1])/r;return op>=.8&&cp<=.2&&l[i]<l[i-1]&&c[i]>l[i-1]?1:op<=.2&&cp>=.8&&h[i]>h[i-1]&&c[i]<h[i-1]?-1:0}],
+['The Anti de Linda Raschke',M,'Estocástico 7/10: con la línea lenta subiendo, compra cuando la rápida corrige y la vuelve a cruzar hacia arriba (y al revés).',(I,i)=>I.d10[i]>I.d10[i-1]&&up(I.k7,I.d10,i)?1:I.d10[i]<I.d10[i-1]&&dn(I.k7,I.d10,i)?-1:0],
+['Connors RSI',R,'Combina el RSI de 3, la racha de velas y el percentil del último cambio. Compra bajo 10 con el precio sobre la SMA 200; vende sobre 90 bajo la SMA 200.',(I,i)=>I.c[i]>I.s200[i]&&I.crsi[i]<10?1:I.c[i]<I.s200[i]&&I.crsi[i]>90?-1:0],
+['Double 7s de Connors',R,'Sobre la SMA 200, compra cuando el cierre es el más bajo de las últimas 7 velas; debajo, vende en el más alto de 7.',(I,i)=>{const s=I.c.slice(i-6,i+1);return I.c[i]>I.s200[i]&&I.c[i]===Math.min(...s)?1:I.c[i]<I.s200[i]&&I.c[i]===Math.max(...s)?-1:0}],
+['RSI acumulado de Connors',R,'Suma del RSI-2 de las dos últimas velas: menor a 35 en tendencia alcista (compra) o mayor a 165 en tendencia bajista (venta).',(I,i)=>{const s=I.rsi2[i]+I.rsi2[i-1];return I.c[i]>I.s200[i]&&s<35?1:I.c[i]<I.s200[i]&&s>165?-1:0}],
+['Método de 3 velas de Connors',R,'Sobre la SMA 200 y debajo de la SMA 5, tres velas seguidas con máximos y mínimos más bajos: compra (al revés para vender).',(I,i)=>{const{h,l,c}=I,d3=h[i]<h[i-1]&&h[i-1]<h[i-2]&&l[i]<l[i-1]&&l[i-1]<l[i-2],u3=h[i]>h[i-1]&&h[i-1]>h[i-2]&&l[i]>l[i-1]&&l[i-1]>l[i-2];return c[i]>I.s200[i]&&c[i]<I.s5[i]&&d3?1:c[i]<I.s200[i]&&c[i]>I.s5[i]&&u3?-1:0}],
+['R3 de Connors',R,'El RSI-2 baja tres velas seguidas, empieza debajo de 60 y termina debajo de 10, en tendencia alcista (y al revés).',(I,i)=>{const r=I.rsi2;return I.c[i]>I.s200[i]&&r[i]<r[i-1]&&r[i-1]<r[i-2]&&r[i-2]<60&&r[i]<10?1:I.c[i]<I.s200[i]&&r[i]>r[i-1]&&r[i-1]>r[i-2]&&r[i-2]>40&&r[i]>90?-1:0}],
+['RSI 25/75 de Connors',R,'RSI de 4 períodos bajo 25 con el precio sobre la SMA 200 (compra) o sobre 75 con el precio debajo (venta).',(I,i)=>I.c[i]>I.s200[i]&&I.rsi4[i]<25?1:I.c[i]<I.s200[i]&&I.rsi4[i]>75?-1:0],
+['Tendencia de Ed Seykota (EMA 15/150)',T,'Seguimiento de tendencia: la EMA 15 cruza la EMA 150. Versión simplificada del enfoque que Seykota describe en Market Wizards.',(I,i)=>cr(I.e15,I.e150,i)],
+['Regla 5/20 de Donchian',T,'Cruce de la media simple de 5 sobre la de 20, el sistema de medias de Richard Donchian.',(I,i)=>cr(I.s5,I.s20,i)],
+['Caja de Darvas',B,'El techo de la caja es un máximo que no se supera en 3 velas; compra cuando el precio lo rompe y vende si pierde el piso de la caja.',(I,i)=>{if(i<25)return 0;const{h,l,c}=I;let j=i-20;for(let k=i-20;k<=i-3;k++)if(h[k]>=h[j])j=k;for(let k=j+1;k<i;k++)if(h[k]>h[j])return 0;let bot=Infinity;for(let k=j;k<i;k++)bot=Math.min(bot,l[k]);return c[i]>h[j]&&c[i-1]<=h[j]?1:c[i]<bot&&c[i-1]>=bot?-1:0}],
+['Sistema de volatilidad de Wilder',T,'Stop and reverse: sigue el cierre más extremo y se da vuelta cuando el precio retrocede 3 ATR desde él.',(I,i)=>I.wvs[i]!==I.wvs[i-1]&&I.wvs[i-1]?I.wvs[i]:0],
+['Sistema Impulse de Elder',M,'La EMA 13 y el histograma MACD suben juntos (verde: compra) o bajan juntos (rojo: venta). Se opera la primera vela del color nuevo.',(I,i)=>{const g=j=>I.e13[j]>I.e13[j-1]&&I.mh[j]>I.mh[j-1],r=j=>I.e13[j]<I.e13[j-1]&&I.mh[j]<I.mh[j-1];return g(i)&&!g(i-1)?1:r(i)&&!r(i-1)?-1:0}],
+['Índice de fuerza de Elder',R,'Con la EMA 13 subiendo, compra cuando el índice de fuerza (2) pasa a negativo: un retroceso dentro de la tendencia (y al revés).',(I,i)=>I.e13[i]>I.e13[i-1]&&dn(I.fi2,0,i)?1:I.e13[i]<I.e13[i-1]&&up(I.fi2,0,i)?-1:0],
+['Método II de Bollinger (%b + MFI)',T,'Seguimiento de tendencia: %b sobre 0,8 con MFI sobre 80 confirma fuerza compradora (compra); %b bajo 0,2 con MFI bajo 20, vendedora.',(I,i)=>{const b=j=>I.pb[j]>.8&&I.mfi[j]>80,s=j=>I.pb[j]<.2&&I.mfi[j]<20;return b(i)&&!b(i-1)?1:s(i)&&!s(i-1)?-1:0}],
+['ID/NR4 de Toby Crabel',B,'La vela anterior es interna y la de rango más chico de las últimas 4: se opera la ruptura.',(I,i)=>{const{h,l,c}=I,r=I.I_rng;if(!(h[i-1]<h[i-2]&&l[i-1]>l[i-2]))return 0;for(let j=i-4;j<i-1;j++)if(r[j]<=r[i-1])return 0;return c[i]>h[i-1]?1:c[i]<l[i-1]?-1:0}],
+['Rango de apertura de Toby Crabel',B,'Marca el rango de las primeras 2 horas del día (hora UTC) y opera cuando el precio lo rompe. No da señales en velas diarias.',(I,i)=>I.c[i]>I.orH[i]&&!(I.c[i-1]>I.orH[i-1])?1:I.c[i]<I.orL[i]&&!(I.c[i-1]<I.orL[i-1])?-1:0],
+['Formación 1-2-3 de Joe Ross',B,'Un mínimo (1), un rebote hasta un máximo (2) y un mínimo más alto (3): compra cuando el precio supera el punto 2 (y al revés).',(I,i)=>{const{fH,fHi,fL,fLi,pfL,pfLi,pfH,pfHi}=I;const bu=pfLi[i]>=0&&fLi[i]>fHi[i]&&fHi[i]>pfLi[i]&&fL[i]>pfL[i]&&up(I.c,fH,i),be=pfHi[i]>=0&&fHi[i]>fLi[i]&&fLi[i]>pfHi[i]&&fH[i]<pfH[i]&&dn(I.c,fL,i);return bu?1:be?-1:0}],
+['Alligator de Bill Williams',T,'Las tres medias suavizadas (labios, dientes y mandíbula) se ordenan: el cocodrilo se despierta en una dirección.',(I,i)=>{const a=j=>I.lips[j]>I.teeth[j]&&I.teeth[j]>I.jaw[j],b=j=>I.lips[j]<I.teeth[j]&&I.teeth[j]<I.jaw[j];return a(i)&&!a(i-1)?1:b(i)&&!b(i-1)?-1:0}],
+['Fractales de Bill Williams',B,'Ruptura del último fractal superior con el precio sobre los dientes del Alligator (o del inferior, por debajo).',(I,i)=>up(I.c,I.fH,i)&&I.c[i]>I.teeth[i]?1:dn(I.c,I.fL,i)&&I.c[i]<I.teeth[i]?-1:0],
+['RSI Laguerre de Ehlers',R,'RSI suavizado con filtro de Laguerre: compra al salir de 0,2 y vende al bajar de 0,8.',(I,i)=>up(I.lag,.2,i)?1:dn(I.lag,.8,i)?-1:0],
+['Índice de vigor relativo de Ehlers',M,'Compara el cierre con la apertura respecto del rango de la vela; opera el cruce con su señal.',(I,i)=>cr(I.rvi,I.rviS,i)],
+['Oscilador de momentum de Chande',R,'El CMO (14) sale de −50 hacia arriba (compra) o de +50 hacia abajo (venta).',(I,i)=>up(I.cmo,-50,i)?1:dn(I.cmo,50,i)?-1:0],
+['Punto pivote de Livermore',B,'Tras una consolidación estrecha (10 velas dentro de 2,5 ATR), opera la ruptura del rango.',(I,i)=>{const{h,l,c}=I;let H=-Infinity,L=Infinity;for(let j=i-10;j<i;j++){H=Math.max(H,h[j]);L=Math.min(L,l[j])}if(H-L>2.5*I.atr[i])return 0;return c[i]>H?1:c[i]<L?-1:0}],
+['Etapa 2 de Stan Weinstein',T,'El precio cruza la SMA 30 mientras sube, con volumen de al menos 1,5 veces el promedio (comienzo de la suba). Al revés: etapa 4.',(I,i)=>{const s=I.s30,vv=I.v[i]>1.5*I.vs20[i];return vv&&up(I.c,s,i)&&s[i]>s[i-5]?1:vv&&dn(I.c,s,i)&&s[i]<s[i-5]?-1:0}],
+['Doji en las bandas (Nison)',C,'Un doji (vela de indecisión) en la banda de Bollinger inferior y la siguiente cierra sobre su máximo: compra (y al revés en la superior).',(I,i)=>{const{o,h,l,c}=I,r=h[i-1]-l[i-1],dj=r&&Math.abs(c[i-1]-o[i-1])<.1*r;if(!dj)return 0;return l[i-1]<=I.bbL[i-1]&&c[i]>h[i-1]?1:h[i-1]>=I.bbU[i-1]&&c[i]<l[i-1]?-1:0}],
+['Teoría de Dow',T,'Con máximos y mínimos crecientes, compra al superar el último máximo; con decrecientes, vende al perder el último mínimo.',(I,i)=>I.fH[i]>I.pfH[i]&&I.fL[i]>I.pfL[i]&&up(I.c,I.fH,i)?1:I.fH[i]<I.pfH[i]&&I.fL[i]<I.pfL[i]&&dn(I.c,I.fL,i)?-1:0],
+['Spring y upthrust de Wyckoff',R,'El precio perfora el piso de 50 velas con volumen alto y vuelve a cerrar adentro (spring: compra); al revés en el techo (upthrust: venta).',(I,i)=>{const{c,h,l}=I,vv=I.v[i]>1.5*I.vs20[i];return vv&&l[i]<I.dl50[i]&&c[i]>I.dl50[i]?1:vv&&h[i]>I.dh50[i]&&c[i]<I.dh50[i]?-1:0}],
+['Canal de Keltner original (1960)',B,'Versión original: media de 10 del precio típico ± el promedio de 10 rangos. Opera el cierre fuera del canal.',(I,i)=>up(I.c,I.k60U,i)?1:dn(I.c,I.k60L,i)?-1:0],
+['Tendencia de Andreas Clenow',B,'Ruptura del máximo de 50 velas sólo con la EMA 50 sobre la EMA 100 (o del mínimo, al revés).',(I,i)=>I.e50[i]>I.e100[i]&&up(I.c,I.dh50,i)?1:I.e50[i]<I.e100[i]&&dn(I.c,I.dl50,i)?-1:0],
+['TD Sequential (setup 9) de DeMark',R,'Nueve cierres seguidos por debajo del cierre de 4 velas antes: agotamiento de la baja, compra (y al revés).',(I,i)=>I.td[i]],
+['Segunda entrada H2/L2 de Al Brooks',T,'En tendencia alcista, después de un retroceso, el segundo intento de superar el máximo de la vela anterior (y al revés).',(I,i)=>I.h2[i]],
+['2B de Victor Sperandeo',R,'El precio supera el último máximo oscilante pero cierra de nuevo debajo: falló la ruptura, vende (y al revés en los mínimos).',(I,i)=>{const{c,h,l,fH,fL}=I;return l[i]<fL[i]&&c[i]>fL[i]?1:h[i]>fH[i]&&c[i]<fH[i]?-1:0}],
+['Chandelier de Chuck LeBeau',T,'Líneas a 3 ATR del máximo y del mínimo de 22 velas; cuando el precio las cruza, cambia la tendencia.',(I,i)=>up(I.c,I.chS,i)?1:dn(I.c,I.chL,i)?-1:0],
+['Curva de Coppock',M,'Suma de dos tasas de cambio (14 y 11) suavizada; compra cuando gira hacia arriba estando bajo cero (y al revés).',(I,i)=>{const t=turn(I.cop,i);return t===1&&I.cop[i]<0?1:t===-1&&I.cop[i]>0?-1:0}],
+['Stochastic Pop de Jake Bernstein',B,'Con el mercado sin tendencia (ADX bajo 20), el estocástico supera 80: compra la explosión (o baja de 20: venta).',(I,i)=>I.adx[i]<20&&up(I.sk,80,i)?1:I.adx[i]<20&&dn(I.sk,20,i)?-1:0],
+['Bandas de aceleración de Price Headley',B,'Bandas que se abren con la volatilidad de cada vela; opera el cierre por fuera de ellas.',(I,i)=>up(I.c,I.abU,i)?1:dn(I.c,I.abL,i)?-1:0],
+['Gann HiLo Activator',T,'El precio cierra sobre la media de los 3 últimos máximos (compra) o bajo la de los 3 últimos mínimos (venta).',(I,i)=>I.ghl[i]!==I.ghl[i-1]&&I.ghl[i-1]?I.ghl[i]:0],
+['Barra de retroceso de Rob Hoffman',T,'En tendencia, una vela con mecha de al menos 45% en contra; compra cuando el precio supera su máximo (y al revés).',(I,i)=>{const{o,h,l,c}=I,r=h[i-1]-l[i-1];if(!r)return 0;const uw=(h[i-1]-Math.max(o[i-1],c[i-1]))/r,lw=(Math.min(o[i-1],c[i-1])-l[i-1])/r,tu=I.e20[i]>I.e20[i-5]&&c[i]>I.e20[i],td=I.e20[i]<I.e20[i-5]&&c[i]<I.e20[i];return tu&&uw>=.45&&c[i]>h[i-1]?1:td&&lw>=.45&&c[i]<l[i-1]?-1:0}],
+['Media de 200 de Paul Tudor Jones',T,'El precio cruza la media simple de 200: arriba de ella sólo compras, abajo sólo ventas.',(I,i)=>cr(I.c,I.s200,i)],
+['Pocket pivot de Morales y Kacher',V,'Vela alcista sobre la SMA 50 con más volumen que cualquier vela bajista de las últimas 10 (y al revés para vender).',(I,i)=>{const{o,c,v}=I;let md=0,mu=0;for(let j=i-10;j<i;j++){if(c[j]<o[j])md=Math.max(md,v[j]);else mu=Math.max(mu,v[j])}return c[i]>o[i]&&c[i]>I.s50[i]&&md>0&&v[i]>md?1:c[i]<o[i]&&c[i]<I.s50[i]&&mu>0&&v[i]>mu?-1:0}],
+['Dual Thrust de Michael Chalek',B,'Calcula el rango de las 4 velas previas; compra si el precio sube desde la apertura más de la mitad de ese rango (y al revés).',(I,i)=>{const{o,h,l,c}=I;let HH=-Infinity,HC=-Infinity,LC=Infinity,LL=Infinity;for(let j=i-4;j<i;j++){HH=Math.max(HH,h[j]);HC=Math.max(HC,c[j]);LC=Math.min(LC,c[j]);LL=Math.min(LL,l[j])}const R=Math.max(HH-LC,HC-LL);return c[i]>o[i]+.5*R?1:c[i]<o[i]-.5*R?-1:0}],
+['Bow Tie de Dave Landry',T,'La EMA 10, la SMA 20 y la SMA 30 se ordenan en abanico y, tras un retroceso de una vela, compra al superar su máximo (y al revés).',(I,i)=>{const a=j=>I.e10[j]>I.s20[j]&&I.s20[j]>I.s30[j],b=j=>I.e10[j]<I.s20[j]&&I.s20[j]<I.s30[j],{h,l,c}=I;return a(i)&&!a(i-10)&&l[i-1]<l[i-2]&&c[i]>h[i-1]?1:b(i)&&!b(i-10)&&h[i-1]>h[i-2]&&c[i]<l[i-1]?-1:0}],
+].filter(([name])=>!DROP.includes(name)).map(([name,cat,desc,fn],k)=>({id:k,name,cat,desc,fn,lib:LIB.includes(name),au:(AU[name]||[])[0]||'',book:(AU[name]||[])[1]||''}));
+
+
+// ---------- backtest ----------
+const LEVS=[5,10,15,20,25,50,75,100,125,150,200,300],FEE=.05,WARM=60;
+function run(st,I,cfg,live,a=WARM,b=I.n){
+ const {o,h,l,c,t,n}=I,trades=[];let pos=null;
+ const close=(i,px,why,time)=>{const p=pos.dir*(px-pos.e)/pos.e*100-FEE-(cfg.ov||0)*Math.max(0,time-pos.et)/864e5;trades.push({...pos,x:px,xt:time,why,p});pos=null};
+ for(let i=Math.max(a,WARM);i<b;i++){
+  if(pos&&i>pos.i){
+   const hs=pos.dir===1?l[i]<=pos.sl:h[i]>=pos.sl,ht=pos.dir===1?h[i]>=pos.tp:l[i]<=pos.tp;
+   if(hs)close(i,pos.sl,'Stop-loss',t[i]+I.ms);else if(ht)close(i,pos.tp,'Take-profit',t[i]+I.ms);else if(i-pos.i>=cfg.mx)close(i,c[i],'Tiempo máximo',t[i]+I.ms);
+  }
+  let s=0;try{s=st.fn(I,i)||0}catch(e){s=0}
+  if(pos&&s&&s!==pos.dir&&!cfg.noRev)close(i,c[i],'Señal contraria',t[i]+I.ms);
+  let ok=s&&(cfg.dir==='both'||(cfg.dir==='long'?s===1:s===-1))&&(!cfg.tf||(s===1?c[i]>I.e200[i]:c[i]<I.e200[i]));
+  if(!pos&&ok&&!isNaN(I.atr[i])){const a=I.atr[i],e=c[i];pos={dir:s,i,e,et:t[i]+I.ms,sl:e-s*(cfg.slp>0?e*cfg.slp/100:cfg.sl*a),tp:e+s*cfg.tp*a,until:t[i]+I.ms*(cfg.mx+1)}}
+ }
+ // vela en curso: chequear stop/objetivo con el precio vivo
+ if(pos&&live&&b===n){const hs=pos.dir===1?live.l<=pos.sl:live.h>=pos.sl,ht=pos.dir===1?live.h>=pos.tp:live.l<=pos.tp;if(hs)close(n,pos.sl,'Stop-loss',Date.now());else if(ht)close(n,pos.tp,'Take-profit',Date.now())}
+ const w=trades.filter(x=>x.p>0).length,f=trades.length-w;
+ let eq=0,peak=0,dd=0,ls=0,run_=0;const curve=[0];for(const x of trades){eq+=x.p;curve.push(eq);peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq);run_=x.p>0?0:run_+1;ls=Math.max(ls,run_)}
+ const wr=trades.length?100*w/trades.length:0,gw=trades.reduce((x,y)=>x+(y.p>0?y.p:0),0),gl=-trades.reduce((x,y)=>x+(y.p<0?y.p:0),0),pf=gl?gw/gl:gw?99:0,A=100*I.atr[n-1]/c[n-1],slE=cfg.slp>0?cfg.slp:cfg.sl*A,be=100*(slE+FEE)/(slE+cfg.tp*A);
+ // apalancamiento sugerido
+ const slPct=pos?Math.abs(pos.e-pos.sl)/pos.e:(cfg.slp>0?cfg.slp/100:cfg.sl*I.atr[n-1]/c[n-1]);
+ let lev=LEVS.filter(L=>1/L>=2*slPct).pop()||5;
+ if(eq<=0||pf<1.2||trades.length<cfg.mt)lev=5;
+ return {st,cfg,pf,be,trades,w,f,wr,pnl:eq,dd,ls,curve,avg:trades.length?eq/trades.length:0,pos,lev,lastX:trades.length?trades[trades.length-1].xt:null};
+}
+
+// ---------- datos ----------
+const MS={'15m':9e5,'1h':36e5,'4h':144e5,'1d':864e5};
+const TO=9000;
+async function getJ(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),TO);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){throw new Error(e.name==='AbortError'?'sin respuesta':e.message)}finally{clearTimeout(tm)}}
+const num=a=>a.map(Number);
+const BN=H=>async(tf,full)=>{const u=e=>`${H}/api/v3/klines?symbol=BTCUSDT&interval=${tf}&limit=1000${e?'&endTime='+e:''}`;let a=(await getJ(u())).map(k=>num(k.slice(0,6)));if(full){const b=(await getJ(u(a[0][0]-1))).map(k=>num(k.slice(0,6)));a=b.concat(a)}return a};
+const PROV=[
+ {name:'Binance',get:BN('https://api.binance.com')},
+ {name:'Binance (espejo de datos)',get:BN('https://data-api.binance.vision')},
+ {name:'OKX',get:async(tf,full)=>{const bar={'15m':'15m','1h':'1H','4h':'4H','1d':'1Dutc'}[tf];let out=[],after='';for(let p=0;p<(full?4:1);p++){const j=await getJ(`https://www.okx.com/api/v5/market/candles?instId=BTC-USDT&bar=${bar}&limit=300${after?'&after='+after:''}`);if(j.code!=='0'||!j.data.length)break;const rows=j.data.map(k=>num(k.slice(0,6)));out=out.concat(rows);after=rows[rows.length-1][0]}if(!out.length)throw new Error('sin datos');return out.reverse()}},
+ {name:'Bybit',get:async(tf)=>{const iv={'15m':'15','1h':'60','4h':'240','1d':'D'}[tf];const j=await getJ(`https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=${iv}&limit=1000`);if(j.retCode!==0)throw new Error(j.retMsg);return j.result.list.map(k=>num(k.slice(0,6))).reverse()}},
+ {name:'Kraken',get:async(tf)=>{const iv={'15m':15,'1h':60,'4h':240,'1d':1440}[tf];const j=await getJ(`https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=${iv}`);if(j.error&&j.error.length)throw new Error(j.error[0]);const k=Object.keys(j.result).find(x=>x!=='last');return j.result[k].map(r=>[r[0]*1e3,+r[1],+r[2],+r[3],+r[4],+r[6]])}},
+ {name:'Coinbase',get:async(tf)=>{const g={'15m':900,'1h':3600,'1d':86400}[tf];if(!g)throw new Error('no tiene 4 h');const j=await getJ(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=${g}`);return j.map(r=>[r[0]*1e3,r[3],r[2],r[1],r[4],r[5]]).reverse()}},
+];
+let rows=new Map(),cur='',src=null,ticker=null;
+async function load(tf,full){
+ if(tf!==cur){rows=new Map();cur=tf;full=true}
+ const order=src?[src,...PROV.filter(p=>p!==src)]:PROV,errs=[];
+ for(const p of order){
+  try{$('chg').textContent=`Conectando con ${p.name}…`;const a=await p.get(tf,full);if(!a.length)throw new Error('sin datos');
+   if(p!==src){rows=new Map();if(!full){const b=await p.get(tf,true);for(const k of b)rows.set(k[0],k)}}
+   for(const k of a)rows.set(k[0],k);src=p;
+   const all=[...rows.values()].sort((x,y)=>x[0]-y[0]),last=all.at(-1),ref=[...all].reverse().find(k=>k[0]<=last[0]-864e5);
+   ticker=ref?{priceChangePercent:100*(last[4]-ref[4])/ref[4]}:null;return}
+  catch(e){errs.push(`${p.name}: ${e.message}`)}
+ }
+ throw new Error(errs.join(' · '))
+}
+function dataset(){
+ const all=[...rows.values()].sort((x,y)=>x[0]-y[0]),now=Date.now(),ms=MS[cur];if(all.length<260)throw new Error('pocas velas ('+all.length+')');
+ const closed=all.filter(k=>k[0]+ms<=now),liveK=all.find(k=>k[0]+ms>now);
+ const d={t:[],o:[],h:[],l:[],c:[],v:[]};for(const k of closed){d.t.push(k[0]);d.o.push(+k[1]);d.h.push(+k[2]);d.l.push(+k[3]);d.c.push(+k[4]);d.v.push(+k[5])}
+ const I=indicators(d);I.t=d.t;I.ms=ms;
+ const live=liveK?{h:+liveK[2],l:+liveK[3],c:+liveK[4]}:{h:d.h.at(-1),l:d.l.at(-1),c:d.c.at(-1)};
+ return {I,live};
+}
+
+// ---------- interfaz ----------
+const $=id=>document.getElementById(id);
+const usd=x=>'$'+x.toLocaleString('es-AR',{maximumFractionDigits:x<100?2:0});
+const pct=(x,d=2)=>(x>0?'+':'')+x.toFixed(d)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const dur=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=v=>String(v).padStart(2,'0');return (d?d+'d ':'')+p(h)+':'+p(m)+':'+p(x)};
+const h24=ms=>new Date(ms).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const fdate=ms=>new Date(ms).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+let filter='all',results=[],lastData=null,bh=0;
+let alerts=false,prev=null,actx=null;
+function beep(){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}catch(e){}}
+function notify(changes){if(!alerts||!changes.length)return;beep();const txt=changes.map(r=>`${r.st.name}: ${r.pos?(r.pos.dir===1?'COMPRAR x'+r.lev:'VENDER x'+r.lev):'EN ESPERA'}`).join('\n');try{if(window.Notification&&Notification.permission==='granted')new Notification('Nuevas señales BTC (simulación)',{body:txt})}catch(e){}$('status').dataset.alert=txt}
+const cfg=()=>({ov:Math.max(0,+$('ov').value||0),sl:+$('sl').value||1.5,tp:+$('tp').value||3,mx:+$('mx').value||48,slp:Math.max(0,+$('slp').value||0),mt:+$('mt').value||8,dir:$('dir').value,tf:$('trf').checked,opt:$('opt').checked,sort:$('sort').value});
+const GRID=[];for(const sl of [1,1.5,2,3])for(const tp of [1,1.5,2,3,4,6])GRID.push([sl,tp]);
+
+function compute(){
+ if(!lastData)return;const {I,live}=lastData,k=cfg();
+ const split=Math.floor(I.n*.7);bh=100*(I.c[I.n-1]-I.c[WARM])/I.c[WARM];
+ results=S.map(s=>{let kk=k;if(k.opt){let best=null;for(const [sl,tp] of GRID){if(k.slp>0&&sl!==1)continue;const c2={...k,sl,tp},r=run(s,I,c2,null,WARM,split);if(r.trades.length>=5&&(!best||r.pnl>best.pnl))best={pnl:r.pnl,c2}}if(best)kk=best.c2}
+  const r=run(s,I,kk,live);r.oos=run(s,I,kk,null,split,I.n);r.opt=k.opt;return r});
+ const key={wr:r=>r.wr,pnl:r=>r.pnl,pf:r=>r.pf,oos:r=>r.oos.pnl,time:r=>0}[k.sort];
+ const since=r=>r.pos?r.pos.et:(r.lastX||0);
+ if(k.sort==='time')results.sort((a,b)=>since(b)-since(a));
+ else results.sort((a,b)=>{const qa=a.trades.length>=k.mt,qb=b.trades.length>=k.mt;if(qa!==qb)return qb-qa;return key(b)-key(a)||b.pnl-a.pnl});
+ results.forEach((r,i)=>r.rank=i+1);
+ const now=new Map(results.map(r=>[r.st.id,r.pos?r.pos.dir:0]));
+ if(prev)notify(results.filter(r=>r.rank<=10&&prev.get(r.st.id)!==now.get(r.st.id)));
+ prev=now;
+ render();
+}
+function spark(cv){if(cv.length<3)return '';const W=300,H=46,mn=Math.min(0,...cv),mx=Math.max(0,...cv),x=i=>i/(cv.length-1)*W,y=v=>4+(H-8)*(1-(v-mn)/(mx-mn||1)),last=cv.at(-1);return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Curva de ganancia acumulada"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/><polyline points="${cv.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="${last>=0?'var(--buy)':'var(--sell)'}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`}
+function card(r){
+ const k=cfg(),{lastData:{live}}={lastData},p=r.pos,cls=p?(p.dir===1?'b':'s'):'w',lab=p?(p.dir===1?'COMPRAR (largo)':'VENDER (corto)'):'EN ESPERA';
+ const since=p?p.et:r.lastX;
+ let body='';
+ if(p){const cur=live.c,pp=p.dir*(cur-p.e)/p.e*100,liq=p.e*(1-p.dir/r.lev);
+  body=`<div class="row"><span class="mini">Apalancamiento sugerido</span><span class="lev">x${r.lev}</span></div>
+  <div class="mini">Entrada <b>${usd(p.e)}</b> · ahora <b class="${pp>=0?'ok':'ko'}">${pct(pp)}</b> (x${r.lev}: <b class="${pp>=0?'ok':'ko'}">${pct(pp*r.lev,1)}</b>) · liquidación ≈ <b>${usd(liq)}</b></div>
+  ${(()=>{const dl=100/r.lev,near=pp<0&&-pp>=.5*dl;return `<div class="${near?'danger':'mini'}">${near?'⚠ Cerca de la liquidación: ':''}el precio está a <b>${Math.abs(p.dir*(cur-liq)/cur*100).toFixed(2)}%</b> de liquidar la posición con x${r.lev}</div>`})()}
+  <div class="mini">Salida: objetivo <b>${usd(p.tp)}</b>, stop <b>${usd(p.sl)}</b>, señal contraria o a más tardar <b>${fdate(p.until)}</b>. Después queda en espera.</div>`}
+ else body=`<div class="mini">Sin operación abierta. Apalancamiento si se activa: <b>x${r.lev}</b>. Entra cuando aparezca la señal: ${esc(r.st.desc)}</div>`;
+ const d100=v=>(v>=0?'+':'−')+'$'+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}),lv=x=>Math.max(-100,x.p*r.lev),tot1=r.trades.reduce((a,x)=>a+x.p,0),totL=r.trades.reduce((a,x)=>a+lv(x),0);
+ const last=r.trades.slice(-15).reverse().map(x=>`<tr><td>${new Date(x.et).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}</td><td>${x.dir===1?'Compra':'Venta'}</td><td>${esc({'Take-profit':'Objetivo','Stop-loss':'Stop','Señal contraria':'Señal','Tiempo máximo':'Tiempo'}[x.why]||x.why)}</td><td class="${x.p>0?'ok':'ko'}">${d100(x.p)}</td><td class="${x.p>0?'ok':'ko'}">${d100(lv(x))}</td></tr>`).join('');
+ return `<article class="card">
+ <div class="row"><span class="rank">#${r.rank}${r.trades.length<k.mt?' · pocas operaciones':''}</span><span class="cat">${esc(r.st.cat)}</span></div>
+ <h3>${r.st.lib?'<span class="lib" title="Estrategia nueva para Libertex (15/12)">L</span>':''}${r.st.au?'<span class="aub">AUTOR</span>':''}${esc(r.st.name)}</h3>
+ ${r.st.au?`<div class="au">De <b>${esc(r.st.au)}</b> · ${esc(r.st.book)}</div>`:''}
+ <div class="sig ${cls}"><span>${lab}</span><span class="t" data-t="${since||''}">${since?dur(Date.now()-since):'—'}</span>${p?`<span class="fin">Inicio: ${h24(p.et)} · Fin (a más tardar): ${h24(p.until)}</span>`:''}</div>
+ ${body}
+ <div class="stats"><div><b class="ok">${r.w}</b>Aciertos</div><div><b class="ko">${r.f}</b>Fallos</div><div><b>${r.wr.toFixed(1)}%</b>Acierto</div></div>
+ <div class="bar" aria-hidden="true"><i style="width:${r.wr}%"></i></div>
+ <div class="mini">Stop ${r.cfg.slp>0?r.cfg.slp+'% del precio':r.cfg.sl+'×ATR'}, objetivo ${r.cfg.tp}×ATR${r.opt?' (optimizado)':''} · para ganar necesita acertar más de <b>${r.be.toFixed(0)}%</b> · factor de beneficio <b>${r.pf.toFixed(2)}</b></div>
+ <div class="mini">Último 30% del período (prueba fuera de muestra): <b class="${r.oos.pnl>=0?'ok':'ko'}">${pct(r.oos.pnl,1)}</b> con ${r.oos.trades.length} operaciones, ${r.oos.wr.toFixed(0)}% de acierto</div>
+ <div class="mini">Invirtiendo US$100 en cada operación, en total: <b class="${tot1>=0?'ok':'ko'}">${d100(tot1)}</b> sin apalancar · <b class="${totL>=0?'ok':'ko'}">${d100(totL)}</b> con x${r.lev}</div>
+ <div class="mini">P&amp;L simulado x1 <b class="${r.pnl>=0?'ok':'ko'}">${pct(r.pnl,1)}</b> · drawdown máx. <b>${r.dd.toFixed(1)}%</b> · ${r.trades.length} operaciones</div>
+ <div class="mini">Promedio por operación <b class="${r.avg>=0?'ok':'ko'}">${pct(r.avg,2)}</b> · peor racha <b>${r.ls}</b> fallos seguidos${r.ls*r.cfg.sl>0&&r.ls>=4?' (con apalancamiento alto, una racha así pesa mucho)':''}</div>
+ <div class="mini">Comprar y mantener BTC en el mismo período: <b class="${bh>=0?'ok':'ko'}">${pct(bh,1)}</b> → esta estrategia <b class="${r.pnl>=bh?'ok':'ko'}">${r.pnl>=bh?'le gana':'pierde contra eso'}</b></div>
+ ${spark(r.curve)}
+ <details><summary>Cómo funciona y últimas operaciones</summary><p>${esc(r.st.desc)}</p>${last?`<p class="mini">Cuánto habrías ganado o perdido poniendo US$100 en cada una, sin apalancar (x1) y con el apalancamiento sugerido (ya descontada la comisión; con apalancamiento la pérdida máxima es los US$100).</p><div class="scroll"><table><thead><tr><th>Entrada</th><th>Lado</th><th>Cierre</th><th>x1</th><th>x${r.lev}</th></tr></thead><tbody>${last}</tbody></table></div>`:'<p>Todavía sin operaciones en el período.</p>'}</details>
+ </article>`;
+}
+function render(){
+ const q=$('q').value.trim().toLowerCase(),au=$('au').value;
+ const list=results.filter(r=>{const s=r.pos?(r.pos.dir===1?'b':'s'):'w';return (filter==='all'||filter===s||(filter==='L'&&r.st.lib))&&(!au||(au==='*'?r.st.au:r.st.au===au))&&(!q||(r.st.name+' '+r.st.cat+' '+r.st.au+' '+r.st.book).toLowerCase().includes(q))});
+ $('grid').innerHTML=list.map(card).join('')||'<p class="msg">Ninguna estrategia coincide con el filtro.</p>';
+ const {I,live}=lastData,nb=results.filter(r=>r.pos?.dir===1).length,ns=results.filter(r=>r.pos?.dir===-1).length,best=results[0];
+ $('px').textContent=usd(live.c);
+ const ch=ticker?+ticker.priceChangePercent:null;$('chg').textContent=ch==null?'BTC/USDT':`BTC/USDT · ${pct(ch)} en 24 h`;
+ const df=nb-ns,dl=df>=5?'señal de compra':df<=-5?'señal de venta':'sin consenso';
+ $('kpis').innerHTML=`<span class="cons${Math.abs(df)>=5?' on':''}"><b>${df>0?'+':''}${df}</b>diferencia · ${dl}</span><span><b>${nb}</b>comprando</span><span><b>${ns}</b>vendiendo</span><span><b>${results.length-nb-ns}</b>en espera</span><span><b>${results.filter(r=>r.pnl>0).length} de ${results.length}</b>con ganancia</span><span><b>${esc(best.st.name)}</b>primera del ranking</span><span><b>${pct(bh,1)}</b>comprar y mantener</span><span><b>${results.filter(r=>r.pnl>bh).length} de ${results.length}</b>le ganan a mantener</span>`;
+ $('status').textContent=`Fuente: ${src?src.name:'—'} · ${I.n} velas cerradas de ${$('tf').selectedOptions[0].text} desde ${fdate(I.t[0])} · actualizado ${new Date().toLocaleTimeString('es-AR')}`;
+ draw();
+}
+function draw(){
+ const svg=$('chart');if(!lastData)return;const W=svg.clientWidth||600,H=190,c=lastData.I.c,n=c.length,mn=Math.min(...c),mx=Math.max(...c);
+ const x=i=>i/(n-1)*(W-60),y=v=>10+(H-30)*(1-(v-mn)/(mx-mn||1));
+ const pts=c.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="#e6f5c8" stroke-width="1.6"/><text x="${W-56}" y="${y(mx)+4}" fill="#e6f5c8" font-size="12">${usd(mx)}</text><text x="${W-56}" y="${y(mn)+4}" fill="#e6f5c8" font-size="12">${usd(mn)}</text><text x="0" y="${H-4}" fill="#e6f5c8" font-size="12">${fdate(lastData.I.t[0])}</text><text x="${W-60}" y="${H-4}" fill="#e6f5c8" font-size="12" text-anchor="end">ahora</text>`;
+}
+async function refresh(full){
+ try{await load($('tf').value,full);lastData=dataset();compute()}
+ catch(e){$('chg').textContent='No se pudo conectar con ningún exchange.';$('status').textContent='';if(!results.length)$('grid').innerHTML=`<p class="msg">No se pudieron descargar los datos de mercado. Detalle: ${esc(e.message)}. Si estás viendo esta página dentro de Claude, el visor bloquea conexiones externas: descargá el archivo .html y abrilo con doble clic en Chrome, Edge o Firefox. Si ya lo abriste así, revisá tu conexión a internet.</p>`}
+}
+const preset=(v,txt)=>{for(const k in v)$(k).value=v[k];$('trf').checked=false;$('opt').checked=false;for(const k of ['tf','sl'])$(k).dispatchEvent(new Event('change'));results=[];prev=null;$('grid').innerHTML=`<p class="msg">${txt}</p>`;refresh(true)};
+$('ha').addEventListener('click',()=>preset({tf:'4h',sl:4,slp:0,tp:1,mx:48,mt:8,sort:'wr',dir:'both'},'Cargando modo alto acierto: velas de 4 horas, stop lejos (4 ATR) y objetivo cerca (1 ATR)…'));
+$('tg').addEventListener('click',()=>{const v={tf:'1h',sl:1.5,slp:0,tp:3,mx:48,mt:8,sort:'wr',dir:'both'};for(const k in v)$(k).value=v[k];$('trf').checked=false;$('opt').checked=false;for(const k of ['tf','sl'])$(k).dispatchEvent(new Event('change'));results=[];prev=null;$('grid').innerHTML='<p class="msg">Cargando con los mismos ajustes que el robot de Telegram…</p>';refresh(true)});
+$('rf').addEventListener('click',async()=>{$('rf').disabled=true;$('rf').textContent='Actualizando…';await refresh(false);$('rf').disabled=false;$('rf').textContent='Actualizar ahora'});
+$('al').addEventListener('click',async()=>{alerts=!alerts;$('al').setAttribute('aria-pressed',alerts);$('al').textContent=alerts?'Alertas activas':'Activar alertas';if(alerts){beep();try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}}});
+$('tf').addEventListener('change',()=>{results=[];prev=null;$('grid').innerHTML='<p class="msg">Cargando…</p>';refresh(true)});
+for(const id of ['sl','slp','tp','mx','mt','sort','dir','trf','opt','ov'])$(id).addEventListener('change',()=>{prev=null;compute()});
+$('q').addEventListener('input',render);
+for(const a of [...new Set(S.map(s=>s.au).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'))){const o=document.createElement('option');o.value=a;o.textContent=a;$('au').appendChild(o)}
+$('au').addEventListener('change',render);
+for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{filter=b.dataset.f;for(const x of document.querySelectorAll('[data-f]'))x.setAttribute('aria-pressed',x===b);render()});
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+setInterval(()=>{for(const e of document.querySelectorAll('[data-t]')){const t=+e.dataset.t;if(t)e.textContent=dur(Date.now()-t)}},1000);
+setInterval(()=>refresh(false),30000);
+const KEYS=['tf','sl','slp','tp','mx','mt','sort','dir','trf','opt','ov','au'];
+try{const sv=JSON.parse(localStorage.getItem('labBTC')||'{}');for(const id of KEYS)if(id in sv){if($(id).type==='checkbox')$(id).checked=sv[id];else $(id).value=sv[id]}}catch(e){}
+for(const id of KEYS)$(id).addEventListener('change',()=>{try{localStorage.setItem('labBTC',JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]))))}catch(e){}});
+refresh(true);
+window.__lab={S,indicators,run};
+}
+</script>
+</body>
+</html>
