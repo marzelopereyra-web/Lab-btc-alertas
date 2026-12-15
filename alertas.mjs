@@ -65,9 +65,36 @@ res.forEach((r, i) => {
 if (nuevos.length) { const resumen = res.slice(0, CFG.top).map((r, i) => `#${i + 1} ${r.st.name} (${r.wr.toFixed(0)}%): ${r.pos ? (r.pos.dir === 1 ? '🟢 COMPRAR x' : '🔴 VENDER x') + r.lev + ' desde ' + usd(r.pos.e) : '⚪ en espera'}`).join('\n');
   for (const id of nuevos) await tg('sendMessage', { chat_id: id, text: `Estado actual del top 10 · BTC ${usd(live[4])}\n\n${resumen}\n\nDesde ahora te aviso cada vez que alguna cambie de señal. Simulación, no es consejo financiero.` }); }
 // 4b) Seguimiento de las señales avisadas: a los ~30 min y al llegar a ±US$10 (con el apalancamiento sugerido)
+// 4a) Modo alto acierto: velas de 4 h, stop 4 ATR, objetivo 1 ATR. Sólo estrategias con 80% o más de acierto y 15+ operaciones.
+const HA = { ms: 144e5, sl: 4, tp: 1, mx: 48, mt: 15, dir: 'both', tf: false, minWr: 80 }, haMsgs = [];
+let resHA = [];
+try {
+  const u = e => `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=1000${e ? '&endTime=' + e : ''}`;
+  const x = await getJ(u()), y = await getJ(u(x[0][0] - 1)), r4 = y.concat(x).map(k => k.slice(0, 6).map(Number)), c4 = r4.filter(k => k[0] + HA.ms <= Date.now()), l4 = r4.find(k => k[0] + HA.ms > Date.now()) || c4.at(-1);
+  const q = { t: [], o: [], h: [], l: [], c: [], v: [] }; for (const k of c4) { q.t.push(k[0]); q.o.push(k[1]); q.h.push(k[2]); q.l.push(k[3]); q.c.push(k[4]); q.v.push(k[5]); }
+  const J = indicators(q); J.t = q.t; J.ms = HA.ms;
+  resHA = S.map(s => run(s, J, HA, { h: l4[2], l: l4[3], c: l4[4] })).filter(r => r.trades.length >= HA.mt && r.wr >= HA.minWr).sort((p, q) => q.wr - p.wr);
+  const hp = st.hpos || {}, hc = {};
+  for (const r of resHA) {
+    const key = r.pos ? r.pos.dir + ':' + r.pos.et : '0'; hc[r.st.name] = key;
+    if (hp[r.st.name] === undefined || hp[r.st.name] === key || !r.pos) continue;
+    const p = r.pos, e = t => t.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+    haMsgs.push(['⭐⭐⭐ <b>ALTA PROBABILIDAD DE ACIERTO</b> ⭐⭐⭐', '',
+      `<b>${p.dir === 1 ? '🟢🟢 COMPRA' : '🔴🔴 VENTA'}</b>`,
+      `<b>Estrategia: ${e(r.st.name)}</b> (velas de 4 h)`,
+      `<b>Acierto: ${r.wr.toFixed(0)}%</b>`,
+      `Apalancamiento recomendado: x${r.lev}`,
+      `Inicio: ${hora(p.et)}`, `Fin (a más tardar): ${hora(p.until)}`,
+      `Aciertos: ${r.w} · Fallos: ${r.f}`,
+      `Stop loss: ${usd(p.sl)} · Take profit: ${usd(p.tp)}`,
+      `(Entrada ${usd(p.e)}. Objetivo cerca y stop lejos: acierta seguido, pero un fallo cuesta como 4 aciertos.)`].join('\n'));
+    (st.seg ||= []).push({ n: r.st.name, m: 'ha', et: p.et, dir: p.dir, e: p.e, lev: r.lev, sent: Date.now(), upd: false, hit: false });
+  }
+  st.hpos = hc;
+} catch (e) { console.log('Alto acierto no disponible:', e.message); }
 for (const g of st.seg || []) {
   if (g.done) continue;
-  const r = res.find(x => x.st.name === g.n), lev = g.lev, pl = px => Math.max(-100, (g.dir * (px - g.e) / g.e * 100 - FEE_) * lev);
+  const r = (g.m === 'ha' ? resHA : res).find(x => x.st.name === g.n), lev = g.lev, pl = px => Math.max(-100, (g.dir * (px - g.e) / g.e * 100 - FEE_) * lev);
   if (!r || !r.pos || r.pos.et !== g.et) { const t = r && r.trades.find(x => x.et === g.et);
     if (t) msgs.push(`🏁 RESULTADO FINAL · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} · cerró por ${t.why.toLowerCase()}\nCon US$100: ${d100(t.p)} sin apalancar · ${d100(Math.max(-100, t.p * lev))} con x${lev}`);
     g.done = true; continue; }
@@ -76,7 +103,7 @@ for (const g of st.seg || []) {
     if (lo <= -10) { g.hit = true; msgs.push(`⚠️ LLEGÓ A −US$10 · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} con x${lev}: con US$100 ya perdería unos $10.\nAhora: ${usd(live[4])} → ${d100(pl(live[4]))} con x${lev}`); break; }
     if (hi >= 10) { g.hit = true; msgs.push(`🎯 LLEGÓ A +US$10 · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} con x${lev}: con US$100 ya ganaría unos $10.\nAhora: ${usd(live[4])} → ${d100(pl(live[4]))} con x${lev}`); break; } }
   if (!g.upd && Date.now() - g.sent >= 25 * 60e3) { g.upd = true; const m = Math.round((Date.now() - g.sent) / 60e3);
-    msgs.push(`⏱ SEGUIMIENTO (${m} min después del aviso) · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} · ahora ${usd(live[4])}\nCon US$100: ${d100(pl(live[4]) / lev)} sin apalancar · ${d100(pl(live[4]))} con x${lev}`); }
+    msgs.push(`⏱ SEGUIMIENTO (${m} min después del aviso) · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} · ahora ${usd(live[4])}\nCon US$100: ${d100(g.dir * (live[4] - g.e) / g.e * 100 - FEE_)} sin apalancar · ${d100(pl(live[4]))} con x${lev}`); }
 }
 st.seg = (st.seg || []).filter(g => !g.done && Date.now() - g.sent < 3 * 864e5);
 // 5) Consenso en velas de 15 min: diferencia entre estrategias comprando y vendiendo
@@ -93,7 +120,8 @@ try {
 } catch (e) { console.log('Consenso no disponible:', e.message); }
 st.pos = cur; st.last = new Date().toISOString(); st.src = src;
 if (process.env.PRUEBA === 'si') { const k = res.findIndex(r => r.pos); if (k >= 0) msgs.push('🧪 MENSAJE DE PRUEBA (formato nuevo)\n\n' + fmt(res[k], k)); }
+for (const t of haMsgs) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · simulación, no es consejo financiero\n\n` + t, parse_mode: 'HTML' });
 if (msgs.length) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · señales nuevas (simulación, no es consejo financiero)\n\n` + msgs.join('\n\n') });
-console.log(src, closed.length, 'velas;', msgs.length, 'mensajes');
+console.log(src, closed.length, 'velas;', msgs.length, 'mensajes;', haMsgs.length, 'de alto acierto;', resHA.length, 'estrategias calificadas:', resHA.map(r => r.st.name + ' ' + r.wr.toFixed(0) + '%' + (r.pos ? (r.pos.dir === 1 ? ' COMPRA' : ' VENTA') : '')).join(' | '));
 if (DRY) { console.log('TOP10 (1 h):\n' + res.slice(0, CFG.top).map((r, i) => `#${i + 1} ${r.st.name} ${r.wr.toFixed(0)}% ${r.pos ? (r.pos.dir === 1 ? 'COMPRA' : 'VENTA') + ' desde ' + hora(r.pos.et) : 'espera'}`).join('\n') + `\nTotal 1 h: ${res.filter(r => r.pos?.dir === 1).length} comprando, ${res.filter(r => r.pos?.dir === -1).length} vendiendo · consenso 15m ${st.consDf}`); process.exit(0); }
 fs.writeFileSync(STATE, JSON.stringify(st, null, 1));
