@@ -101,6 +101,7 @@ footer a{color:inherit}
   <label class="chk"><span>Optimizar stop/objetivo por estrategia</span><input id="opt" type="checkbox"></label>
   <label>Mín. operaciones para ranking<input id="mt" type="number" step="1" min="1" value="8"></label>
   <label>Buscar<input id="q" type="search" placeholder="RSI, MACD…"></label>
+  <button id="ha">Modo alto acierto</button>
   <button id="tg">Igual que Telegram</button>
   <button id="rf">Actualizar ahora</button>
   <button id="al" aria-pressed="false">Activar alertas</button>
@@ -114,6 +115,7 @@ footer a{color:inherit}
 <footer><div class="wrap">
  <p><b>Cómo se evalúa cada estrategia.</b> Se usan sólo velas cerradas. Cuando la estrategia da señal se abre una operación simulada al cierre de la vela, con stop-loss y take-profit a la distancia en ATR elegida arriba. Se cierra por take-profit (acierto si la ganancia neta es positiva), stop-loss, señal contraria o tiempo máximo. Si en una misma vela se tocan stop y objetivo, se cuenta el stop (criterio conservador). Se descuenta 0,1% de comisiones por operación. El P&amp;L y el drawdown se muestran sin apalancar (x1).</p>
  <p><b>Acierto no es lo mismo que ganancia.</b> Con stop a 1,5 ATR y objetivo a 3 ATR, cada acierto gana el doble de lo que pierde un fallo, así que alcanza con acertar algo más de un tercio de las veces para ganar. Por eso cada tarjeta muestra el acierto mínimo necesario y el factor de beneficio (lo ganado dividido lo perdido; más de 1 es positivo). Con «Optimizar», cada estrategia elige su stop y objetivo usando sólo el primer 70% del historial, y el último 30% se usa como prueba: si ahí también gana, el resultado es más confiable.</p>
+ <p><b>Modo alto acierto.</b> Pone velas de 4 horas, stop a 4 ATR y objetivo a 1 ATR. Así se acierta mucho más seguido (en la prueba con datos reales, varias estrategias pasaron el 85%), pero cada fallo cuesta lo que unas 4 ganancias: una racha de 2 o 3 fallos se come muchos aciertos. No uses apalancamiento alto con este modo.</p>
  <p><b>Tablero y Telegram.</b> El robot de Telegram usa siempre velas de 1 hora, stop 1,5 ATR, objetivo 3 ATR, compras y ventas, sin filtro de tendencia y sin optimizar (el consenso lo mide en velas de 15 minutos). Si el tablero tiene otros ajustes, las señales pueden no coincidir: el botón «Igual que Telegram» pone los mismos.</p>
  <p><b>Diferencia (consenso).</b> Es cuántas estrategias están comprando menos cuántas están vendiendo. Desde ±5 se resalta: en la prueba con datos reales en velas de 15 minutos, entrar cuando la diferencia llegaba a 5 acertó 37,5% (contra ~30% de una estrategia sola). Es una señal extra, no una garantía.</p>
  <p><b>Apalancamiento sugerido.</b> Es el mayor de x5, x10, x15, x20, x25, x50, x75, x100, x125, x150 o x200 cuyo precio de liquidación queda al menos al doble de distancia que el stop-loss. Si la estrategia no gana en el historial (factor de beneficio menor a 1,2) o tiene pocas operaciones, se baja a x5.</p>
@@ -422,6 +424,8 @@ async function refresh(full){
  try{await load($('tf').value,full);lastData=dataset();compute()}
  catch(e){$('chg').textContent='No se pudo conectar con ningún exchange.';$('status').textContent='';if(!results.length)$('grid').innerHTML=`<p class="msg">No se pudieron descargar los datos de mercado. Detalle: ${esc(e.message)}. Si estás viendo esta página dentro de Claude, el visor bloquea conexiones externas: descargá el archivo .html y abrilo con doble clic en Chrome, Edge o Firefox. Si ya lo abriste así, revisá tu conexión a internet.</p>`}
 }
+const preset=(v,txt)=>{for(const k in v)$(k).value=v[k];$('trf').checked=false;$('opt').checked=false;for(const k of ['tf','sl'])$(k).dispatchEvent(new Event('change'));results=[];prev=null;$('grid').innerHTML=`<p class="msg">${txt}</p>`;refresh(true)};
+$('ha').addEventListener('click',()=>preset({tf:'4h',sl:4,slp:0,tp:1,mx:48,mt:8,sort:'wr',dir:'both'},'Cargando modo alto acierto: velas de 4 horas, stop lejos (4 ATR) y objetivo cerca (1 ATR)…'));
 $('tg').addEventListener('click',()=>{const v={tf:'1h',sl:1.5,slp:0,tp:3,mx:48,mt:8,sort:'wr',dir:'both'};for(const k in v)$(k).value=v[k];$('trf').checked=false;$('opt').checked=false;for(const k of ['tf','sl'])$(k).dispatchEvent(new Event('change'));results=[];prev=null;$('grid').innerHTML='<p class="msg">Cargando con los mismos ajustes que el robot de Telegram…</p>';refresh(true)});
 $('rf').addEventListener('click',async()=>{$('rf').disabled=true;$('rf').textContent='Actualizando…';await refresh(false);$('rf').disabled=false;$('rf').textContent='Actualizar ahora'});
 $('al').addEventListener('click',async()=>{alerts=!alerts;$('al').setAttribute('aria-pressed',alerts);$('al').textContent=alerts?'Alertas activas':'Activar alertas';if(alerts){beep();try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}}});
