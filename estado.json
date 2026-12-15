@@ -57,10 +57,10 @@
   "Media adaptativa de Kaufman (KAMA)": "0",
   "Reversión a la media (z-score 50)": "1:1797296400000"
  },
- "last": "2026-12-15T03:14:32.486Z",
+ "last": "2026-12-15T03:38:14.172Z",
  "src": "Binance",
  "cons": -1,
- "consDf": -11,
+ "consDf": -10,
  "hpos": {
   "RSI-2 de Connors": "0",
   "Pauta penetrante / nube oscura": "0",
