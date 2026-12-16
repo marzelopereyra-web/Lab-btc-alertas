@@ -22,7 +22,7 @@
   "Parabolic SAR": "0",
   "CCI ±100": "0",
   "Williams %R": "0",
-  "Chaikin Money Flow": "-1:1797397200000",
+  "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "0",
@@ -105,10 +105,10 @@
   "Dual Thrust de Michael Chalek": "-1:1797379200000",
   "Bow Tie de Dave Landry": "0"
  },
- "last": "2026-12-16T06:12:58.312Z",
+ "last": "2026-12-16T06:52:08.491Z",
  "src": "Binance",
- "cons": 0,
- "consDf": -1,
+ "cons": -1,
+ "consDf": -36,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -164,7 +164,7 @@
    "e": 44756.42,
    "lev": 10,
    "sent": 1797401577859,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -174,7 +174,7 @@
    "e": 44756.42,
    "lev": 10,
    "sent": 1797401577860,
-   "upd": false,
+   "upd": true,
    "hit": false
   }
  ],
