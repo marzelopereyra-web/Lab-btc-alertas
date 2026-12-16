@@ -24,7 +24,7 @@
   "Williams %R": "1:1797408000000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
-  "TRIX": "0",
+  "TRIX": "-1:1797418800000",
   "Aroon 25": "-1:1797415200000",
   "Vortex 14": "0",
   "Ruptura de inside bar": "-1:1797415200000",
@@ -105,10 +105,10 @@
   "Dual Thrust de Michael Chalek": "0",
   "Bow Tie de Dave Landry": "0"
  },
- "last": "2026-12-16T10:48:47.681Z",
+ "last": "2026-12-16T11:21:54.793Z",
  "src": "Binance",
  "cons": -1,
- "consDf": -22,
+ "consDf": -18,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -134,7 +134,7 @@
    "e": 43821,
    "lev": 10,
    "sent": 1797416661337,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -144,7 +144,7 @@
    "e": 43821,
    "lev": 10,
    "sent": 1797416661337,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -154,7 +154,7 @@
    "e": 43821,
    "lev": 5,
    "sent": 1797416661337,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -164,7 +164,7 @@
    "e": 43821,
    "lev": 5,
    "sent": 1797416661338,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -174,7 +174,7 @@
    "e": 43821,
    "lev": 5,
    "sent": 1797416661338,
-   "upd": false,
+   "upd": true,
    "hit": false
   }
  ],
