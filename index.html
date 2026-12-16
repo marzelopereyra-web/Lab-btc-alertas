@@ -46,6 +46,9 @@ button[aria-pressed=true]{background:var(--top);color:#fff;border-color:var(--to
 .rank{font:700 14px "Inter Tight";color:var(--mut)}
 .card h3{font-size:19px}
 .cat{font-size:12px;color:var(--mut)}
+.rk{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 5px;margin-left:8px;border-radius:6px;background:#00463c;color:#fff;font:700 15px "Inter Tight";vertical-align:middle}
+.levx{display:inline-block;padding:1px 9px;border-radius:6px;background:#c6ff00;color:#111;font:800 22px "Inter Tight";box-shadow:0 0 0 2px #9bd400}
+.levx.sm{font-size:15px;padding:0 7px}
 .lib{display:inline-block;min-width:1.4em;text-align:center;font-size:13px;font-weight:700;padding:0 5px;margin-right:6px;border-radius:5px;background:#1d4ed8;color:#fff;vertical-align:2px}
 .sig{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:9px;color:#fff;font-weight:700}
 .sig.b{background:var(--buy)}.sig.s{background:var(--sell)}.sig.w{background:var(--wait)}
@@ -124,6 +127,7 @@ footer a{color:inherit}
  <p><b>Acierto no es lo mismo que ganancia.</b> Con stop a 1,5 ATR y objetivo a 3 ATR, cada acierto gana el doble de lo que pierde un fallo, así que alcanza con acertar algo más de un tercio de las veces para ganar. Por eso cada tarjeta muestra el acierto mínimo necesario y el factor de beneficio (lo ganado dividido lo perdido; más de 1 es positivo). Con «Optimizar», cada estrategia elige su stop y objetivo usando sólo el primer 70% del historial, y el último 30% se usa como prueba: si ahí también gana, el resultado es más confiable.</p>
  <p><b>Modo alto acierto.</b> Pone velas de 4 horas, stop a 4 ATR y objetivo a 1 ATR. Así se acierta mucho más seguido (en la prueba con datos reales, varias estrategias pasaron el 85%), pero cada fallo cuesta lo que unas 4 ganancias: una racha de 2 o 3 fallos se come muchos aciertos. No uses apalancamiento alto con este modo.</p>
  <p><b>Tablero y Telegram.</b> El robot de Telegram usa velas de 1 hora, stop 4 ATR, objetivo 1 ATR, compras y ventas, sin filtro de tendencia, sin optimizar y sin costo nocturno. Sólo avisa de las estrategias con 75% de acierto o más, al menos 8 operaciones y ganancia positiva; esa lista se recalcula una vez por día con datos nuevos y llega a Telegram con las que entran y salen (el consenso lo sigue midiendo en velas de 15 minutos con stop 1,5 y objetivo 3). Si el tablero tiene otros ajustes, las señales pueden no coincidir: el botón «Igual que Telegram» pone los mismos.</p>
+ <p><b>Número en el cuadrado.</b> Arriba a la derecha de cada tarjeta está su puesto en el ranking por % de acierto: el 1 es la que más acierta, sin importar cómo esté ordenada la lista. El apalancamiento sugerido se resalta en verde flúor.</p>
  <p><b>Estrategias L (Libertex).</b> Las 12 marcadas con <span class="lib">L</span> entraron el 15/12/2026 en lugar de las 12 que más fallaban. Se eligieron probándolas con datos reales y con el costo del diferencial de BTC en Libertex. Con el botón «L · Libertex» se ven sólo ellas.</p>
  <p><b>Las 100 estrategias (15/12/2026).</b> Se sumaron 48 estrategias de traders y autores reconocidos: Larry Williams, Linda Raschke, Larry Connors, Ed Seykota, Richard Donchian, Nicolas Darvas, J. Welles Wilder, Alexander Elder, John Bollinger, Toby Crabel, Joe Ross, Bill Williams, John Ehlers, Tushar Chande, Jesse Livermore, Stan Weinstein, Steve Nison, Charles Dow, Richard Wyckoff, Chester Keltner, Andreas Clenow, Tom DeMark, Al Brooks, Victor Sperandeo, Chuck LeBeau, Edwin Coppock, Jake Bernstein, Price Headley, Robert Krausz, Rob Hoffman, Paul Tudor Jones, Gil Morales y Chris Kacher, Michael Chalek y Dave Landry. Las marcadas con <span class="aub">AUTOR</span> dicen de quién es y de qué libro sale. Son versiones programadas de reglas publicadas, adaptadas a Bitcoin y a velas de cualquier temporalidad: no garantizan el mismo resultado que en el libro, que en general las probó en acciones o futuros.</p>
  <p><b>Costo nocturno.</b> Libertex cobra un costo por cada noche que una posición apalancada queda abierta. Copiá el porcentaje diario que muestra Libertex para BTC y se descuenta de cada operación según los días que estuvo abierta (con 0 no se descuenta nada).</p>
@@ -557,6 +561,7 @@ function compute(){
  if(k.sort==='time')results.sort((a,b)=>since(b)-since(a));
  else results.sort((a,b)=>{const qa=a.trades.length>=k.mt,qb=b.trades.length>=k.mt;if(qa!==qb)return qb-qa;return key(b)-key(a)||b.pnl-a.pnl});
  results.forEach((r,i)=>r.rank=i+1);
+ {const byWr=[...results].sort((a,b)=>{const qa=a.trades.length>=k.mt,qb=b.trades.length>=k.mt;if(qa!==qb)return qb-qa;return b.wr-a.wr||b.pnl-a.pnl});byWr.forEach((r,i)=>r.wrRank=i+1)}
  const now=new Map(results.map(r=>[r.st.id,r.pos?r.pos.dir:0]));
  if(prev)notify(results.filter(r=>r.rank<=10&&prev.get(r.st.id)!==now.get(r.st.id)));
  prev=now;
@@ -568,15 +573,15 @@ function card(r){
  const since=p?p.et:r.lastX;
  let body='';
  if(p){const cur=live.c,pp=p.dir*(cur-p.e)/p.e*100,liq=p.e*(1-p.dir/r.lev);
-  body=`<div class="row"><span class="mini">Apalancamiento sugerido</span><span class="lev">x${r.lev}</span></div>
+  body=`<div class="row"><span class="mini">Apalancamiento sugerido</span><span class="levx">x${r.lev}</span></div>
   <div class="mini">Entrada <b>${usd(p.e)}</b> · ahora <b class="${pp>=0?'ok':'ko'}">${pct(pp)}</b> (x${r.lev}: <b class="${pp>=0?'ok':'ko'}">${pct(pp*r.lev,1)}</b>) · liquidación ≈ <b>${usd(liq)}</b></div>
   ${(()=>{const dl=100/r.lev,near=pp<0&&-pp>=.5*dl;return `<div class="${near?'danger':'mini'}">${near?'⚠ Cerca de la liquidación: ':''}el precio está a <b>${Math.abs(p.dir*(cur-liq)/cur*100).toFixed(2)}%</b> de liquidar la posición con x${r.lev}</div>`})()}
   <div class="mini">Salida: objetivo <b>${usd(p.tp)}</b>, stop <b>${usd(p.sl)}</b>, señal contraria o a más tardar <b>${fdate(p.until)}</b>. Después queda en espera.</div>`}
- else body=`<div class="mini">Sin operación abierta. Apalancamiento si se activa: <b>x${r.lev}</b>. Entra cuando aparezca la señal: ${esc(r.st.desc)}</div>`;
+ else body=`<div class="mini">Sin operación abierta. Apalancamiento si se activa: <span class="levx sm">x${r.lev}</span>. Entra cuando aparezca la señal: ${esc(r.st.desc)}</div>`;
  const d100=v=>(v>=0?'+':'−')+'$'+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}),lv=x=>Math.max(-100,x.p*r.lev),tot1=r.trades.reduce((a,x)=>a+x.p,0),totL=r.trades.reduce((a,x)=>a+lv(x),0);
  const last=r.trades.slice(-15).reverse().map(x=>`<tr><td>${new Date(x.et).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}</td><td>${x.dir===1?'Compra':'Venta'}</td><td>${esc({'Take-profit':'Objetivo','Stop-loss':'Stop','Señal contraria':'Señal','Tiempo máximo':'Tiempo'}[x.why]||x.why)}</td><td class="${x.p>0?'ok':'ko'}">${d100(x.p)}</td><td class="${x.p>0?'ok':'ko'}">${d100(lv(x))}</td></tr>`).join('');
  return `<article class="card">
- <div class="row"><span class="rank">#${r.rank}${r.trades.length<k.mt?' · pocas operaciones':''}</span><span class="cat">${esc(r.st.cat)}</span></div>
+ <div class="row"><span class="rank">${r.trades.length<k.mt?'pocas operaciones':''}</span><span class="cat">${esc(r.st.cat)}<span class="rk" title="Puesto en el ranking por % de acierto (1 = el que más acierta)">${r.wrRank}</span></span></div>
  <h3>${r.st.lib?'<span class="lib" title="Estrategia nueva para Libertex (15/12)">L</span>':''}${r.st.au?'<span class="aub">AUTOR</span>':''}${esc(r.st.name)}</h3>
  ${r.st.au?`<div class="au">De <b>${esc(r.st.au)}</b> · ${esc(r.st.book)}</div>`:''}
  <div class="sig ${cls}"><span>${lab}</span><span class="t" data-t="${since||''}">${since?dur(Date.now()-since):'—'}</span>${p?`<span class="fin">Inicio: ${h24(p.et)} · Fin (a más tardar): ${h24(p.until)}</span>`:''}</div>
