@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "-1:1797415200000",
   "RSI Laguerre de Ehlers": "1:1797397200000",
-  "Índice de vigor relativo de Ehlers": "1:1797415200000",
+  "Índice de vigor relativo de Ehlers": "0",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "-1:1797415200000",
   "Etapa 2 de Stan Weinstein": "0",
@@ -105,10 +105,10 @@
   "Dual Thrust de Michael Chalek": "0",
   "Bow Tie de Dave Landry": "0"
  },
- "last": "2026-12-16T12:16:15.498Z",
+ "last": "2026-12-16T12:50:39.295Z",
  "src": "Binance",
- "cons": -1,
- "consDf": -7,
+ "cons": 1,
+ "consDf": 11,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -135,7 +135,7 @@
    "lev": 10,
    "sent": 1797416661337,
    "upd": true,
-   "hit": false
+   "hit": true
   },
   {
    "n": "Supertrend + EMA 200",
@@ -145,7 +145,7 @@
    "lev": 10,
    "sent": 1797416661337,
    "upd": true,
-   "hit": false
+   "hit": true
   },
   {
    "n": "🅻 Inside bar a favor de tendencia",
