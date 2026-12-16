@@ -21,11 +21,11 @@
   "Tortugas 55 velas (Donchian)": "0",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
-  "Williams %R": "1:1797386400000",
+  "Williams %R": "0",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
   "TRIX": "0",
-  "Aroon 25": "1:1797382800000",
+  "Aroon 25": "0",
   "Vortex 14": "-1:1797379200000",
   "Ruptura de inside bar": "1:1797361200000",
   "Ruptura con volumen": "0",
@@ -38,7 +38,7 @@
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "0",
-  "Harami con RSI extremo": "1:1797382800000",
+  "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "1:1797343200000",
   "Schaff Trend Cycle": "-1:1797382800000",
   "Canal de regresión lineal": "0",
@@ -61,8 +61,8 @@
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "1:1797382800000",
-  "The Anti de Linda Raschke": "0",
+  "80-20 de Linda Raschke": "0",
+  "The Anti de Linda Raschke": "1:1797393600000",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
@@ -98,17 +98,17 @@
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
-  "Gann HiLo Activator": "0",
+  "Gann HiLo Activator": "1:1797393600000",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
   "Pocket pivot de Morales y Kacher": "0",
   "Dual Thrust de Michael Chalek": "-1:1797379200000",
   "Bow Tie de Dave Landry": "0"
  },
- "last": "2026-12-16T03:40:36.247Z",
+ "last": "2026-12-16T04:16:59.254Z",
  "src": "Binance",
  "cons": 1,
- "consDf": 6,
+ "consDf": 34,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -145,7 +145,7 @@
    "lev": 5,
    "sent": 1797383265038,
    "upd": true,
-   "hit": false
+   "hit": true
   },
   {
    "n": "Caja de Darvas",
@@ -155,7 +155,7 @@
    "lev": 5,
    "sent": 1797383265038,
    "upd": true,
-   "hit": false
+   "hit": true
   }
  ],
  "cal": {
