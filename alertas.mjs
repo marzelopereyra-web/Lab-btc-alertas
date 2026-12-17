@@ -7,6 +7,9 @@ if (!TOKEN) { console.log('Falta el secreto TELEGRAM_TOKEN'); process.exit(1); }
 // y ganancia positiva en el historial. La lista se recalcula una vez por día (hora de Argentina).
 // Si cambian estos ajustes, actualizar el botón «Igual que Telegram» del tablero.
 const CFG = { tf: '1h', iv: '1h', okx: '1H', ms: 36e5, sl: 4, tp: 1, mx: 48, mt: 8, dir: 'both', tf200: false, minWr: 75, needPnl: true };
+// Desde el 17/12 (pedido de Marce): todas las señales con x5 fijo. Sobre US$100: stop −US$10 (2% del precio) y objetivo +US$20 (4%).
+// La entrada es el precio del momento del aviso. Si no toca ninguno de los dos, se cierra a las 48 h.
+const OP = { lev: 5, slPct: 2, tpPct: 4, horas: 48 };
 const CONS = { sl: 1.5, tp: 3, mx: 48, mt: 8, dir: 'both', tf: false }; // el consenso de 15 min sigue con los ajustes con que se probó
 
 // 1) Cargar el motor de estrategias desde index.html
@@ -67,33 +70,48 @@ if (!st.cal || st.cal.dia !== hoy || st.cal.clave !== clave) {
 const lista = res.filter(r => st.cal.n.includes(r.st.name)).sort((x, y) => y.wr - x.wr || y.pnl - x.pnl);
 const prev = st.pos || {}, cur = {}, msgs = [], haMsgs = [], resHA = [];
 const e = t => String(t).replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
-const fmt = r => { const p = r.pos, liq = p.e * (1 - p.dir / r.lev);
+const niveles = (dir, ent) => ({ sl: ent * (1 - dir * OP.slPct / 100), tp: ent * (1 + dir * OP.tpPct / 100), liq: ent * (1 - dir / OP.lev) });
+const fmt = r => { const p = r.pos, ent = live[4], n = niveles(p.dir, ent);
   const top = r.rk <= 10 ? '🏆⭐⭐⭐ <b>TOP 10</b> ⭐⭐⭐🏆' : r.rk <= 20 ? '⭐ <b>TOP 20</b> ⭐' : '';
   return [...(top ? [top] : []), `<b>Puesto ${r.rk} · ${e(r.st.name)}</b>`,
-    `<b>${p.dir === 1 ? '🟢 COMPRA' : '🔴 VENTA'} · ⚡ x${r.lev} ⚡</b>`,
+    `<b>${p.dir === 1 ? '🟢 COMPRA' : '🔴 VENTA'} · ⚡ x${OP.lev} ⚡</b>`,
     `Autor: ${e(r.st.au || 'sin autor conocido')}`,
     `<b>Acierto: ${r.wr.toFixed(0)}%</b> (${r.w} aciertos · ${r.f} fallos)`,
     `Peor racha: ${r.ls} ${r.ls === 1 ? 'fallo seguido' : 'fallos seguidos'}`,
-    `Entrada: ${usd(p.e)}`,
-    `Stop loss: ${usd(p.sl)} · Objetivo: ${usd(p.tp)}`,
-    `Liquidación aprox.: ${usd(liq)}`,
-    `Inicio: ${hora(p.et)} · Fin (a más tardar): ${hora(p.until)}`].join('\n'); };
+    `Entrada: ${usd(ent)} (precio de ahora)`,
+    `<b>Stop loss: ${usd(n.sl)}</b> (−US$10 con US$100)`,
+    `<b>Objetivo: ${usd(n.tp)}</b> (+US$20 con US$100)`,
+    `Liquidación aprox.: ${usd(n.liq)}`,
+    `Inicio: ${hora(Date.now())} · Fin (a más tardar): ${hora(Date.now() + OP.horas * 36e5)}`].join('\n'); };
 for (const r of res) {
   const key = r.pos ? r.pos.dir + ':' + r.pos.et : '0'; cur[r.st.name] = key;
   if (!st.cal.n.includes(r.st.name) || prev[r.st.name] === undefined || prev[r.st.name] === key || !r.pos) continue;
-  haMsgs.push(fmt(r)); (st.seg ||= []).push({ n: r.st.name, et: r.pos.et, dir: r.pos.dir, e: r.pos.e, lev: r.lev, sent: Date.now(), upd: false, hit: false });
+  haMsgs.push(fmt(r)); const n = niveles(r.pos.dir, live[4]);
+  (st.seg ||= []).push({ n: r.st.name, m: 'fx', et: r.pos.et, dir: r.pos.dir, e: live[4], sl: n.sl, tp: n.tp, lev: OP.lev, sent: Date.now(), upd: false });
 }
 if (nuevaLista && st.pos) {
   const linea = r => `• Puesto ${r.rk} · ${e(r.st.name)} (${r.wr.toFixed(0)}%)${r.st.au ? ' · ' + e(r.st.au) : ''}`;
   haMsgs.unshift([`📋 <b>Estrategias que avisan hoy (${hoy})</b>: ${lista.length} de ${S.length}`,
-    `Con ${CFG.minWr}% de acierto o más, al menos ${CFG.mt} operaciones y ganancia en el historial (velas de ${CFG.tf}, stop ${CFG.sl} ATR, objetivo ${CFG.tp} ATR).`,
+    `Con ${CFG.minWr}% de acierto o más, al menos ${CFG.mt} operaciones y ganancia en el historial (velas de ${CFG.tf}, stop ${CFG.sl} ATR, objetivo ${CFG.tp} ATR). Cada aviso se opera con x${OP.lev}, stop −US$10 y objetivo +US$20 sobre US$100.`,
     st.cal.entran.length ? `Entran: ${st.cal.entran.map(e).join(', ')}` : '', st.cal.salen.length ? `Salen: ${st.cal.salen.map(e).join(', ')}` : ''].filter(Boolean).join('\n'));
 }
-if (nuevos.length) { const resumen = lista.map(r => `• Puesto ${r.rk} · ${r.st.name} (${r.wr.toFixed(0)}%): ${r.pos ? (r.pos.dir === 1 ? '🟢 COMPRAR x' : '🔴 VENDER x') + r.lev + ' desde ' + usd(r.pos.e) : '⚪ en espera'}`).join('\n');
+if (nuevos.length) { const resumen = lista.map(r => `• Puesto ${r.rk} · ${r.st.name} (${r.wr.toFixed(0)}%): ${r.pos ? (r.pos.dir === 1 ? '🟢 COMPRAR x' : '🔴 VENDER x') + OP.lev + ' desde ' + usd(r.pos.e) : '⚪ en espera'}`).join('\n');
   for (const id of nuevos) await tg('sendMessage', { chat_id: id, text: `Estrategias que avisan hoy (${lista.length}) · BTC ${usd(live[4])}\n\n${resumen}\n\nDesde ahora te aviso cada vez que alguna abra una operación. Simulación, no es consejo financiero.` }); }
-// Seguimiento de las señales avisadas: a los ~30 min, al llegar a ±US$10 (con el apalancamiento sugerido) y al cerrar
+// Seguimiento de las señales avisadas: a los ~30 min y el resultado final (las viejas, de antes del 17/12, siguen con la regla anterior)
 for (const g of st.seg || []) {
   if (g.done) continue;
+  if (g.m === 'fx') { // x5 fijo: termina al tocar el stop (−2%) o el objetivo (+4%), o a las 48 h
+    const pl = px => Math.max(-100, (g.dir * (px - g.e) / g.e * 100 - FEE_) * g.lev), cab = `${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} con x${g.lev}`;
+    let fin = null;
+    for (const k of rows.filter(k => k[0] > g.sent)) { const hs = g.dir === 1 ? k[3] <= g.sl : k[2] >= g.sl, ht = g.dir === 1 ? k[2] >= g.tp : k[3] <= g.tp;
+      if (hs) { fin = ['tocó el stop', g.sl]; break; } if (ht) { fin = ['llegó al objetivo', g.tp]; break; } }
+    if (!fin) { const hs = g.dir === 1 ? live[4] <= g.sl : live[4] >= g.sl, ht = g.dir === 1 ? live[4] >= g.tp : live[4] <= g.tp;
+      if (hs) fin = ['tocó el stop', g.sl]; else if (ht) fin = ['llegó al objetivo', g.tp]; else if (Date.now() - g.sent >= OP.horas * 36e5) fin = ['se cumplieron las 48 h', live[4]]; }
+    if (fin) { const v = pl(fin[1]); msgs.push(`🏁 RESULTADO FINAL · ${g.n}\n${cab} · ${fin[0]} (${usd(fin[1])})\nCon US$100: ${v >= 0 ? '✅ ganó' : '❌ perdió'} ${d100(v)}`); g.done = true; continue; }
+    if (!g.upd && Date.now() - g.sent >= 25 * 60e3) { g.upd = true; const m = Math.round((Date.now() - g.sent) / 60e3);
+      msgs.push(`⏱ SEGUIMIENTO (${m} min después del aviso) · ${g.n}\n${cab} · ahora ${usd(live[4])}\nCon US$100 va ${d100(pl(live[4]))} (stop ${usd(g.sl)} · objetivo ${usd(g.tp)})`); }
+    continue;
+  }
   const r = res.find(x => x.st.name === g.n), lev = g.lev, pl = px => Math.max(-100, (g.dir * (px - g.e) / g.e * 100 - FEE_) * lev);
   if (!r || !r.pos || r.pos.et !== g.et) { const t = r && r.trades.find(x => x.et === g.et);
     if (t) msgs.push(`🏁 RESULTADO FINAL · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} · cerró por ${t.why.toLowerCase()}\nCon US$100: ${d100(t.p)} sin apalancar · ${d100(Math.max(-100, t.p * lev))} con x${lev}`);
@@ -105,7 +123,7 @@ for (const g of st.seg || []) {
   if (!g.upd && Date.now() - g.sent >= 25 * 60e3) { g.upd = true; const m = Math.round((Date.now() - g.sent) / 60e3);
     msgs.push(`⏱ SEGUIMIENTO (${m} min después del aviso) · ${g.n}\n${g.dir === 1 ? 'COMPRA' : 'VENTA'} desde ${usd(g.e)} · ahora ${usd(live[4])}\nCon US$100: ${d100(g.dir * (live[4] - g.e) / g.e * 100 - FEE_)} sin apalancar · ${d100(pl(live[4]))} con x${lev}`); }
 }
-st.seg = (st.seg || []).filter(g => !g.done && Date.now() - g.sent < 3 * 864e5);
+st.seg = (st.seg || []).filter(g => !g.done && Date.now() - g.sent < 4 * 864e5);
 // 5) Consenso en velas de 15 min: diferencia entre estrategias comprando y vendiendo
 try {
   const u = e => `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=1000${e ? '&endTime=' + e : ''}`;
