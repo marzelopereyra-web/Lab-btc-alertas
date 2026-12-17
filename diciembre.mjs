@@ -5,7 +5,7 @@ const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const a = html.indexOf('// ---------- indicadores'), b = html.indexOf('// ---------- datos');
 const { S, indicators, run } = new Function(html.slice(a, b) + '\nreturn {S,indicators,run};')();
 const getJ = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
-const DESDE = Date.UTC(2026, 11, 1, 3), out = { desde: DESDE, ahora: Date.now(), n: S.length, cfg: {}, st: [] };
+const DESDE = process.env.DESDE === 'hoy' ? (() => { const a = new Date(Date.now() - 3 * 36e5); return Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate(), 3); })() : Date.UTC(2026, 11, 1, 3), out = { desde: DESDE, ahora: Date.now(), n: S.length, cfg: {}, st: [] };
 const tf = process.env.T && process.env.T !== '1h' ? process.env.T : '1h', MS = { '15m': 9e5, '1h': 36e5, '4h': 144e5 }[tf];
 const cfg = { sl: 4, tp: 1, mx: 48, mt: 8, dir: 'both', tf: false }; out.cfg = { tf, ...cfg };
 const u = e => `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=${tf}&limit=1000${e ? '&endTime=' + e : ''}`;
