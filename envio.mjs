@@ -8,17 +8,18 @@ while (t < Date.now()) { const k = await getJ(`https://data-api.binance.vision/a
 const now = m.at(-1)[4], out = [];
 for (const a of A) {
   const i0 = m.findIndex(k => k[0] >= Math.floor(a.sent / 6e4) * 6e4); const e2 = m[i0][1];
-  let res = null;
+  let res = null, mae = 0;
   const fin = a.xt ? a.xt : a.et + 49 * 36e5;
   // si al llegar el mensaje el precio ya pasó el stop o el objetivo, igual se entra (se cuenta lo que pasa desde ahí)
   for (let i = i0; i < m.length; i++) {
     const [ts, o, h, l, c] = m[i];
+    mae = Math.max(mae, a.dir === 1 ? (e2 - l) / e2 * 100 : (h - e2) / e2 * 100);
     if (a.xt && a.why !== 'Take-profit' && a.why !== 'Stop-loss' && ts + 6e4 >= a.xt) { res = [a.why, a.x, ts]; break; }
     const hs = a.dir === 1 ? l <= a.sl : h >= a.sl, ht = a.dir === 1 ? h >= a.tp : l <= a.tp;
     if (hs) { res = ['Stop-loss', a.sl, ts]; break; } if (ht) { res = ['Take-profit', a.tp, ts]; break; }
     if (!a.xt && ts >= fin) { res = ['Tiempo máximo', c, ts]; break; }
   }
   const p2 = res ? a.dir * (res[1] - e2) / e2 * 100 - FEE : null;
-  out.push({ ...a, e2, why2: res ? res[0] : 'abierta', x2: res ? res[1] : null, p2, now });
+  out.push({ ...a, e2, why2: res ? res[0] : 'abierta', x2: res ? res[1] : null, p2, now, mae });
 }
 console.log('ENVIO_JSON ' + JSON.stringify(out));
