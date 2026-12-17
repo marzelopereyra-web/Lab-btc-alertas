@@ -61,7 +61,7 @@
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "-1:1797454800000",
+  "80-20 de Linda Raschke": "1:1797501600000",
   "The Anti de Linda Raschke": "-1:1797498000000",
   "Connors RSI": "-1:1797472800000",
   "Double 7s de Connors": "-1:1797454800000",
@@ -101,13 +101,13 @@
   "Gann HiLo Activator": "-1:1797498000000",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
-  "Pocket pivot de Morales y Kacher": "0",
+  "Pocket pivot de Morales y Kacher": "1:1797501600000",
   "Dual Thrust de Michael Chalek": "-1:1797498000000",
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -6,
+ "cons": 1,
+ "consDf": 17,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -184,6 +184,16 @@
    "lev": 5,
    "sent": 1797498562521,
    "upd": true,
+   "hit": false
+  },
+  {
+   "n": "Pocket pivot de Morales y Kacher",
+   "et": 1797501600000,
+   "dir": 1,
+   "e": 44961.31,
+   "lev": 5,
+   "sent": 1797503262735,
+   "upd": false,
    "hit": false
   }
  ],
