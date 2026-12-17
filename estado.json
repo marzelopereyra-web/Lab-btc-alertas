@@ -62,7 +62,7 @@
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "-1:1797454800000",
-  "The Anti de Linda Raschke": "0",
+  "The Anti de Linda Raschke": "1:1797487200000",
   "Connors RSI": "-1:1797472800000",
   "Double 7s de Connors": "-1:1797454800000",
   "RSI acumulado de Connors": "-1:1797451200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 0,
- "consDf": 0,
+ "consDf": 1,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
