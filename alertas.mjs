@@ -65,7 +65,8 @@ const lista = res.filter(r => st.cal.n.includes(r.st.name)).sort((x, y) => y.wr 
 const prev = st.pos || {}, cur = {}, msgs = [], haMsgs = [], resHA = [];
 const e = t => String(t).replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
 const fmt = r => { const p = r.pos, liq = p.e * (1 - p.dir / r.lev);
-  return [`${r.wr >= 85 ? '⭐⭐⭐ ' : ''}<b>Puesto ${r.rk} · ${e(r.st.name)}</b>`,
+  const top = r.rk <= 10 ? '🏆⭐⭐⭐ <b>TOP 10</b> ⭐⭐⭐🏆' : r.rk <= 20 ? '⭐ <b>TOP 20</b> ⭐' : '';
+  return [...(top ? [top] : []), `<b>Puesto ${r.rk} · ${e(r.st.name)}</b>`,
     `<b>${p.dir === 1 ? '🟢 COMPRA' : '🔴 VENTA'} · ⚡ x${r.lev} ⚡</b>`,
     `Autor: ${e(r.st.au || 'sin autor conocido')}`,
     `<b>Acierto: ${r.wr.toFixed(0)}%</b> (${r.w} aciertos · ${r.f} fallos)`,
