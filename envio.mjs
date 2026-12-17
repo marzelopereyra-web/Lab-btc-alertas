@@ -23,3 +23,14 @@ for (const a of A) {
   out.push({ ...a, e2, why2: res ? res[0] : 'abierta', x2: res ? res[1] : null, p2, now, mae });
 }
 console.log('ENVIO_JSON ' + JSON.stringify(out));
+// Variante: stop y objetivo fijos en ±FIJO% del precio de entrada (hora del mensaje), sin cierre por señal contraria ni tiempo.
+if (process.env.FIJO) {
+  const F = +process.env.FIJO, o2 = [];
+  for (const a of A) {
+    const i0 = m.findIndex(k => k[0] >= Math.floor(a.sent / 6e4) * 6e4), e2 = m[i0][1], tp = e2 * (1 + a.dir * F / 100), sl = e2 * (1 - a.dir * F / 100);
+    let r = null;
+    for (let i = i0; i < m.length; i++) { const [ts, , h, l] = m[i]; const hs = a.dir === 1 ? l <= sl : h >= sl, ht = a.dir === 1 ? h >= tp : l <= tp; if (hs) { r = ['Stop', ts]; break; } if (ht) { r = ['Objetivo', ts]; break; } }
+    o2.push({ n: a.n, et: a.et, sent: a.sent, dir: a.dir, e2, r: r ? r[0] : 'abierta', xt: r ? r[1] : null, now, pnow: a.dir * (now - e2) / e2 * 100 });
+  }
+  console.log('FIJO_JSON ' + JSON.stringify(o2));
+}
