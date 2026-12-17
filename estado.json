@@ -2,7 +2,7 @@
  "chats": [
   6104605167
  ],
- "offset": 145296286,
+ "offset": 145296287,
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Cruce EMA 20/50": "0",
@@ -38,7 +38,7 @@
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "0",
-  "Harami con RSI extremo": "-1:1797512400000",
+  "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "-1:1797476400000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "1:1797519600000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -5,
+ "cons": 0,
+ "consDf": -2,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -166,7 +166,7 @@
    "tp": 47265.930400000005,
    "lev": 5,
    "sent": 1797520871495,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Ruptura con volumen",
@@ -178,7 +178,7 @@
    "tp": 47265.930400000005,
    "lev": 5,
    "sent": 1797520871495,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -190,7 +190,7 @@
    "tp": 47265.930400000005,
    "lev": 5,
    "sent": 1797520871495,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
