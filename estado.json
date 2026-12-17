@@ -19,7 +19,7 @@
   "Ruptura del canal de Keltner": "1:1797519600000",
   "Tortugas 20 velas (Donchian)": "1:1797519600000",
   "Tortugas 55 velas (Donchian)": "0",
-  "Parabolic SAR": "1:1797523200000",
+  "Parabolic SAR": "0",
   "CCI ±100": "-1:1797498000000",
   "Williams %R": "-1:1797476400000",
   "Chaikin Money Flow": "0",
@@ -74,7 +74,7 @@
   "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "1:1797519600000",
-  "Índice de fuerza de Elder": "1:1797523200000",
+  "Índice de fuerza de Elder": "0",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "1:1797519600000"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": 0,
+ "cons": 1,
+ "consDf": 11,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
