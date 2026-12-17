@@ -48,7 +48,7 @@
   "🅻 Retroceso de Fibonacci 61,8%": "-1:1797476400000",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "-1:1797454800000",
-  "🅻 IBS con SMA 200": "0",
+  "🅻 IBS con SMA 200": "-1:1797480000000",
   "🅻 Ruptura de 50 velas con ADX": "0",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "-1:1797476400000",
@@ -91,7 +91,7 @@
   "Spring y upthrust de Wyckoff": "0",
   "Canal de Keltner original (1960)": "0",
   "Tendencia de Andreas Clenow": "0",
-  "TD Sequential (setup 9) de DeMark": "0",
+  "TD Sequential (setup 9) de DeMark": "-1:1797480000000",
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "-1:1797469200000",
   "Chandelier de Chuck LeBeau": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -3,
+ "cons": -1,
+ "consDf": -6,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -154,6 +154,16 @@
    "lev": 5,
    "sent": 1797476429808,
    "upd": true,
+   "hit": false
+  },
+  {
+   "n": "🅻 IBS con SMA 200",
+   "et": 1797480000000,
+   "dir": -1,
+   "e": 45107.17,
+   "lev": 5,
+   "sent": 1797481117937,
+   "upd": false,
    "hit": false
   }
  ],
