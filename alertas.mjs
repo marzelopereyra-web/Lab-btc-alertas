@@ -118,7 +118,7 @@ try {
     msgs.unshift(`${est === 1 ? '🟢🟢 CONSENSO DE COMPRA' : '🔴🔴 CONSENSO DE VENTA'} (velas de 15 min)\n${nb} estrategias comprando y ${ns} vendiendo: diferencia ${df > 0 ? '+' : ''}${df}.\nEn la prueba con datos reales, entrar con diferencia de 5 o más acertó 37,5%. Señal extra, no garantía.`);
   st.cons = est; st.consDf = df;
 } catch (e) { console.log('Consenso no disponible:', e.message); }
-st.pos = cur; st.last = new Date().toISOString(); st.src = src;
+st.pos = cur; st.src = src; delete st.last; // sin fecha: así sólo se guarda (commit) cuando cambia algo de verdad
 if (process.env.PRUEBA === 'si') { const r = lista.find(r => r.pos) || res.find(r => r.pos); if (r) haMsgs.push('🧪 MENSAJE DE PRUEBA (formato nuevo)\n\n' + fmt(r)); }
 for (const t of haMsgs) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · simulación, no es consejo financiero\n\n` + t, parse_mode: 'HTML' });
 if (msgs.length) for (const id of st.chats) await tg('sendMessage', { chat_id: id, text: `BTC ${usd(live[4])} · seguimiento (simulación, no es consejo financiero)\n\n` + msgs.join('\n\n') });

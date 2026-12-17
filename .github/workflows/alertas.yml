@@ -1,14 +1,15 @@
 name: Alertas Telegram
 on:
   schedule:
-    - cron: '3 * * * *'    # cada hora, apenas cierra la vela de 1 h
-    - cron: '33 * * * *'   # refuerzo: GitHub a veces atrasa o saltea corridas
+    - cron: '*/5 * * * *'  # cada 5 minutos (repo público: minutos gratis). GitHub igual puede atrasar alguna corrida
   workflow_dispatch:
     inputs:
       prueba: { description: 'si = manda un mensaje de prueba', default: 'no' }
 permissions:
   contents: write
-concurrency: alertas
+concurrency:
+  group: alertas
+  cancel-in-progress: false
 jobs:
   alertas:
     runs-on: ubuntu-latest
