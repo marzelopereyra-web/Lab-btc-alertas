@@ -51,6 +51,8 @@ const FEE_ = 0.05, d100 = v => (v >= 0 ? '+' : '−') + 'US$' + Math.abs(v).toLo
 const usd = x => '$' + Math.round(x).toLocaleString('es-AR');
 const hora = ms => new Date(ms).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
 const hoy = new Date().toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' });
+// Puesto por % de acierto entre las 100 (igual que el cuadradito del tablero con «Igual que Telegram»)
+[...res].sort((x, y) => { const qa = x.trades.length >= CFG.mt, qb = y.trades.length >= CFG.mt; if (qa !== qb) return qb - qa; return y.wr - x.wr || y.pnl - x.pnl; }).forEach((r, i) => r.rk = i + 1);
 const califica = r => r.trades.length >= CFG.mt && r.wr >= CFG.minWr && (!CFG.needPnl || r.pnl > 0);
 // Lista del día: se arma con la primera corrida de cada día y queda fija hasta el día siguiente
 const clave = `${CFG.tf}|${CFG.sl}|${CFG.tp}|${CFG.minWr}|${CFG.needPnl}|${S.length}`;
@@ -63,12 +65,11 @@ const lista = res.filter(r => st.cal.n.includes(r.st.name)).sort((x, y) => y.wr 
 const prev = st.pos || {}, cur = {}, msgs = [], haMsgs = [], resHA = [];
 const e = t => String(t).replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
 const fmt = r => { const p = r.pos, liq = p.e * (1 - p.dir / r.lev);
-  return [`${r.wr >= 85 ? '⭐⭐⭐ ' : ''}<b>${p.dir === 1 ? '🟢 COMPRA' : '🔴 VENTA'}</b>`,
-    `<b>Estrategia: ${e(r.st.name)}</b>`,
+  return [`${r.wr >= 85 ? '⭐⭐⭐ ' : ''}<b>Puesto ${r.rk} · ${e(r.st.name)}</b>`,
+    `<b>${p.dir === 1 ? '🟢 COMPRA' : '🔴 VENTA'} · ⚡ x${r.lev} ⚡</b>`,
     `Autor: ${e(r.st.au || 'sin autor conocido')}`,
     `<b>Acierto: ${r.wr.toFixed(0)}%</b> (${r.w} aciertos · ${r.f} fallos)`,
     `Peor racha: ${r.ls} ${r.ls === 1 ? 'fallo seguido' : 'fallos seguidos'}`,
-    `Apalancamiento recomendado: x${r.lev}`,
     `Entrada: ${usd(p.e)}`,
     `Stop loss: ${usd(p.sl)} · Objetivo: ${usd(p.tp)}`,
     `Liquidación aprox.: ${usd(liq)}`,
@@ -79,12 +80,12 @@ for (const r of res) {
   haMsgs.push(fmt(r)); (st.seg ||= []).push({ n: r.st.name, et: r.pos.et, dir: r.pos.dir, e: r.pos.e, lev: r.lev, sent: Date.now(), upd: false, hit: false });
 }
 if (nuevaLista && st.pos) {
-  const linea = r => `• ${e(r.st.name)} (${r.wr.toFixed(0)}%)${r.st.au ? ' · ' + e(r.st.au) : ''}`;
+  const linea = r => `• Puesto ${r.rk} · ${e(r.st.name)} (${r.wr.toFixed(0)}%)${r.st.au ? ' · ' + e(r.st.au) : ''}`;
   haMsgs.unshift([`📋 <b>Estrategias que avisan hoy (${hoy})</b>: ${lista.length} de ${S.length}`,
     `Con ${CFG.minWr}% de acierto o más, al menos ${CFG.mt} operaciones y ganancia en el historial (velas de ${CFG.tf}, stop ${CFG.sl} ATR, objetivo ${CFG.tp} ATR).`,
     st.cal.entran.length ? `Entran: ${st.cal.entran.map(e).join(', ')}` : '', st.cal.salen.length ? `Salen: ${st.cal.salen.map(e).join(', ')}` : ''].filter(Boolean).join('\n'));
 }
-if (nuevos.length) { const resumen = lista.map(r => `• ${r.st.name} (${r.wr.toFixed(0)}%): ${r.pos ? (r.pos.dir === 1 ? '🟢 COMPRAR x' : '🔴 VENDER x') + r.lev + ' desde ' + usd(r.pos.e) : '⚪ en espera'}`).join('\n');
+if (nuevos.length) { const resumen = lista.map(r => `• Puesto ${r.rk} · ${r.st.name} (${r.wr.toFixed(0)}%): ${r.pos ? (r.pos.dir === 1 ? '🟢 COMPRAR x' : '🔴 VENDER x') + r.lev + ' desde ' + usd(r.pos.e) : '⚪ en espera'}`).join('\n');
   for (const id of nuevos) await tg('sendMessage', { chat_id: id, text: `Estrategias que avisan hoy (${lista.length}) · BTC ${usd(live[4])}\n\n${resumen}\n\nDesde ahora te aviso cada vez que alguna abra una operación. Simulación, no es consejo financiero.` }); }
 // Seguimiento de las señales avisadas: a los ~30 min, al llegar a ±US$10 (con el apalancamiento sugerido) y al cerrar
 for (const g of st.seg || []) {
