@@ -5,7 +5,7 @@
  "offset": 145296286,
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
-  "Cruce EMA 20/50": "0",
+  "Cruce EMA 20/50": "1:1797512400000",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "-1:1797483600000",
@@ -38,7 +38,7 @@
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "0",
-  "Harami con RSI extremo": "0",
+  "Harami con RSI extremo": "-1:1797512400000",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "-1:1797476400000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 28,
+ "consDf": 8,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
