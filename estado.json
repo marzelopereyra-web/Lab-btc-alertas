@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 39,
+ "consDf": 33,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -164,7 +164,7 @@
    "lev": 5,
    "sent": 1797498562521,
    "upd": true,
-   "hit": false
+   "hit": true
   },
   {
    "n": "Ruptura del canal de Keltner",
@@ -173,7 +173,7 @@
    "e": 45428.95,
    "lev": 10,
    "sent": 1797505658149,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -183,7 +183,7 @@
    "e": 45428.95,
    "lev": 5,
    "sent": 1797505658150,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -193,7 +193,7 @@
    "e": 45428.95,
    "lev": 10,
    "sent": 1797505658150,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -203,7 +203,7 @@
    "e": 45428.95,
    "lev": 10,
    "sent": 1797505658150,
-   "upd": false,
+   "upd": true,
    "hit": false
   },
   {
@@ -213,7 +213,7 @@
    "e": 45428.95,
    "lev": 5,
    "sent": 1797505658150,
-   "upd": false,
+   "upd": true,
    "hit": false
   }
  ],
