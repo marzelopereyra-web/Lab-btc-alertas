@@ -64,7 +64,7 @@
   "80-20 de Linda Raschke": "0",
   "The Anti de Linda Raschke": "-1:1797498000000",
   "Connors RSI": "-1:1797472800000",
-  "Double 7s de Connors": "0",
+  "Double 7s de Connors": "-1:1797530400000",
   "RSI acumulado de Connors": "0",
   "Método de 3 velas de Connors": "0",
   "R3 de Connors": "0",
@@ -102,12 +102,12 @@
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
   "Pocket pivot de Morales y Kacher": "1:1797519600000",
-  "Dual Thrust de Michael Chalek": "-1:1797523200000",
+  "Dual Thrust de Michael Chalek": "1:1797530400000",
   "Bow Tie de Dave Landry": "1:1797519600000"
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 27,
+ "consDf": 29,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -191,6 +191,18 @@
    "lev": 5,
    "sent": 1797520871495,
    "upd": true
+  },
+  {
+   "n": "Double 7s de Connors",
+   "m": "fx",
+   "et": 1797530400000,
+   "dir": -1,
+   "e": 46460.3,
+   "sl": 47389.506,
+   "tp": 44601.888,
+   "lev": 5,
+   "sent": 1797531306939,
+   "upd": false
   }
  ],
  "cal": {
