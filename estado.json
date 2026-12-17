@@ -13,7 +13,7 @@
   "RSI-2 de Connors": "-1:1797458400000",
   "RSI estocástico": "-1:1797465600000",
   "Estocástico 14,3,3": "0",
-  "Rebote en Bandas de Bollinger": "0",
+  "Rebote en Bandas de Bollinger": "-1:1797476400000",
   "Ruptura de Bandas de Bollinger": "1:1797472800000",
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "1:1797472800000",
@@ -21,9 +21,9 @@
   "Tortugas 55 velas (Donchian)": "0",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
-  "Williams %R": "0",
+  "Williams %R": "-1:1797476400000",
   "Chaikin Money Flow": "-1:1797462000000",
-  "Awesome Oscillator": "0",
+  "Awesome Oscillator": "1:1797476400000",
   "TRIX": "0",
   "Aroon 25": "1:1797472800000",
   "Vortex 14": "0",
@@ -41,17 +41,17 @@
   "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "-1:1797476400000",
   "Ruptura NR7": "0",
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
-  "🅻 Retroceso de Fibonacci 61,8%": "0",
+  "🅻 Retroceso de Fibonacci 61,8%": "-1:1797476400000",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "-1:1797454800000",
   "🅻 IBS con SMA 200": "0",
   "🅻 Ruptura de 50 velas con ADX": "0",
   "🅻 MACD + EMA 200": "0",
-  "🅻 Retroceso de RSI en tendencia": "0",
+  "🅻 Retroceso de RSI en tendencia": "-1:1797476400000",
   "🅻 Inside bar a favor de tendencia": "0",
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 8,
+ "cons": -1,
+ "consDf": -5,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -143,15 +143,24 @@
    "e": 45042.04,
    "lev": 5,
    "sent": 1797474396472,
+   "upd": true,
+   "hit": false
+  },
+  {
+   "n": "🅻 Retroceso de Fibonacci 61,8%",
+   "et": 1797476400000,
+   "dir": -1,
+   "e": 44770.42,
+   "lev": 5,
+   "sent": 1797476429808,
    "upd": false,
    "hit": false
   }
  ],
  "cal": {
-  "dia": "16/12/2026",
+  "dia": "17/12/2026",
   "clave": "1h|4|1|75|true|100",
   "n": [
-   "Cruce EMA 20/50",
    "Retroceso a EMA 20 con tendencia EMA 200",
    "Ruptura del canal de Keltner",
    "Ruptura con volumen",
@@ -172,14 +181,13 @@
    "Método II de Bollinger (%b + MFI)",
    "Doji en las bandas (Nison)",
    "Segunda entrada H2/L2 de Al Brooks",
-   "Stochastic Pop de Jake Bernstein",
    "Barra de retroceso de Rob Hoffman",
    "Pocket pivot de Morales y Kacher"
   ],
-  "entran": [
-   "🅻 Inside bar a favor de tendencia",
-   "Holy Grail de Linda Raschke"
-  ],
-  "salen": []
+  "entran": [],
+  "salen": [
+   "Cruce EMA 20/50",
+   "Stochastic Pop de Jake Bernstein"
+  ]
  }
 }
