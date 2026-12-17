@@ -37,7 +37,7 @@ async function candles() {
 const DRY = process.env.DRY === 'si';
 // Telegram a veces no responde desde GitHub: se reintenta 3 veces antes de fallar
 const tg = async (m, body) => { if (DRY) return { result: [] };
-  for (let k = 1; ; k++) { try { return await fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(20000) }).then(r => r.json()); }
+  for (let k = 1; ; k++) { try { return await fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(20000) }).then(r => r.json()).then(j => { if (j && j.ok === false) console.log('Telegram rechazó', m, j.error_code, j.description); else if (m === 'sendMessage') console.log('Telegram OK: mensaje enviado'); return j; }); }
     catch (e) { if (k >= 3) throw e; console.log('Telegram no respondió, reintento', k, e.message); await new Promise(r => setTimeout(r, 5000 * k)); } } };
 const STATE = new URL('./estado.json', import.meta.url);
 const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {};
