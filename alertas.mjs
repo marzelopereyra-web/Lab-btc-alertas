@@ -32,7 +32,10 @@ async function candles() {
 
 // 3) Telegram: el chat se detecta solo (la persona que le escribió al bot)
 const DRY = process.env.DRY === 'si';
-const tg = (m, body) => DRY ? Promise.resolve({ result: [] }) : fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
+// Telegram a veces no responde desde GitHub: se reintenta 3 veces antes de fallar
+const tg = async (m, body) => { if (DRY) return { result: [] };
+  for (let k = 1; ; k++) { try { return await fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(20000) }).then(r => r.json()); }
+    catch (e) { if (k >= 3) throw e; console.log('Telegram no respondió, reintento', k, e.message); await new Promise(r => setTimeout(r, 5000 * k)); } } };
 const STATE = new URL('./estado.json', import.meta.url);
 const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {};
 if (!st.chats) st.chats = [];
