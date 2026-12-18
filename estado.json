@@ -20,7 +20,7 @@
   "Tortugas 20 velas (Donchian)": "1:1797519600000",
   "Tortugas 55 velas (Donchian)": "0",
   "Parabolic SAR": "-1:1797552000000",
-  "CCI ±100": "0",
+  "CCI ±100": "1:1797577200000",
   "Williams %R": "1:1797555600000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "-1:1797566400000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 26,
+ "consDf": 14,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
