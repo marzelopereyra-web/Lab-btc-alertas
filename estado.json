@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "1:1797519600000"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -3,
+ "cons": 1,
+ "consDf": 22,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -168,7 +168,7 @@
    "tp": 43342.7616,
    "lev": 5,
    "sent": 1797552546257,
-   "upd": false
+   "upd": true
   },
   {
    "n": "RSI 50 + EMA 200",
@@ -180,7 +180,7 @@
    "tp": 43342.7616,
    "lev": 5,
    "sent": 1797552546257,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Holy Grail de Linda Raschke",
@@ -192,7 +192,7 @@
    "tp": 43342.7616,
    "lev": 5,
    "sent": 1797552546257,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -204,7 +204,7 @@
    "tp": 43342.7616,
    "lev": 5,
    "sent": 1797552546257,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
