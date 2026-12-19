@@ -1,6 +1,6 @@
 // Historial largo de las coincidencias con datos reales (velas de 15 min). Se corre con «consulta» → diagnostico
 import fs from 'node:fs';
-import { CO, historial, resumen } from './coincidencia.mjs';
+import { CO, historial, resumen, orden, decidir } from './coincidencia.mjs';
 const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const a = html.indexOf('// ---------- indicadores'), b = html.indexOf('// ---------- datos');
 const { S, indicators, run } = new Function(html.slice(a, b) + '\nreturn {S,indicators,run};')();
@@ -15,3 +15,10 @@ const s = r => `${r.n} casos ${r.w}W/${r.f}L ${(100 * r.w / r.n).toFixed(0)}% to
 for (const n of [3, 2, 1]) for (const dm of [0, 1, 2, 3]) console.log('HIST nivel exacto', n, 'demora', dm * 15, 'min | ATR x5:', s(resumen(ev.filter(x => x.nivel === n), I, OP, n, false, dm)), '| 2%/4%:', s(resumen(ev.filter(x => x.nivel === n), I, OP, n, true, dm)), `| ${(ev.filter(x => x.nivel === n).length / dias).toFixed(2)} por día`);
 const az = []; for (let i = 2000; i < I.n; i += 7) for (const dir of [1, -1]) az.push({ i, dir, nivel: 1 });
 console.log('HIST al azar | ATR:', s(resumen(az, I, OP, 1, false)), '| 2/4:', s(resumen(az, I, OP, 1, true)));
+
+// Cuántos mensajes llegarían por día con la regla anti-repetición, si el robot mira cada 45 min
+{ let vistos = []; const cont = { 1: 0, 2: 0, 3: 0 }, porDia = {}; const cur = res.map(r => ({ r, j: 0, a: 0, w: 0, p: 0 }));
+  for (let i = 2000; i < I.n; i += 3) { const T = I.t[i] + I.ms, T0 = T - 2000 * I.ms, top = cur.map(x => { const tr = x.r.trades; while (x.j < tr.length && tr[x.j].xt <= T) { x.p += tr[x.j].p; if (tr[x.j].p > 0) x.w++; x.j++; } while (x.a < x.j && tr[x.a].et < T0) { x.p -= tr[x.a].p; if (tr[x.a].p > 0) x.w--; x.a++; }
+      const n = x.j - x.a, y = tr[x.j] || x.r.pos, ab = y && y.et <= T; return { id: x.r.st.name, n, wr: n ? 100 * x.w / n : 0, pnl: x.p, dir: ab ? y.dir : 0, et: ab ? y.et : 0 }; }).sort(orden(CO.mt)).slice(0, 5);
+    vistos = vistos.filter(v => T - v.t < 3 * 864e5); for (const v of decidir(vistos, top, T)) { vistos.push(v); cont[v.nivel]++; const k = Math.floor(T / 864e5); porDia[k] = (porDia[k] || 0) + 1; } }
+  console.log('HIST mensajes por día: nivel 3', (cont[3] / dias).toFixed(2), '· nivel 2', (cont[2] / dias).toFixed(2), '· nivel 1', (cont[1] / dias).toFixed(2), '· día más cargado', Math.max(...Object.values(porDia))); }

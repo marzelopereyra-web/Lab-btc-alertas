@@ -8,3 +8,4 @@ Modo simulación: nada de esto opera dinero real ni es consejo financiero.
 - `estado.json`: lo escribe el robot para recordar las señales anteriores y el chat de Telegram.
 
 El token del bot va como secreto `TELEGRAM_TOKEN` en Settings → Secrets and variables → Actions. Para recibir alertas en otro chat, escribile al bot desde ese chat.
+- `coincidencia.mjs`: avisa cuando coinciden en la misma dirección las 3 mejores, 2 de las 3 mejores o 2 o más de las 5 mejores (velas de 15 min, stop 4 ATR, objetivo 1 ATR). No repite el aviso de las mismas operaciones.

@@ -38,3 +38,18 @@ export function resumen(ev, I, op, min, fijo, demora = 0) {
   const v = ev.filter(x => x.nivel >= min).map(x => resultado(I, x.i, x.dir, op, fijo, demora)).filter(x => x !== null), w = v.filter(x => x > 0).length;
   return { n: v.length, w, f: v.length - w, total: v.reduce((a, x) => a + x, 0) };
 }
+// ¿Corresponde avisar? Una vez por grupo: no repite si ya avisó de esas mismas operaciones con igual o mayor nivel,
+// y no avisa si la señal más nueva del grupo tiene más de 2 horas (sería llegar tarde).
+export function decidir(vistos, top, ahora) {
+  const out = [];
+  for (const dir of [1, -1]) {
+    const v = nivel(top, dir); if (!v.nivel) continue;
+    const g = top.filter(x => x.dir === dir), keys = g.map(x => x.id + '|' + x.et), nueva = Math.max(...g.map(x => x.et));
+    if (ahora - nueva > 72e5 || vistos.some(x => x.dir === dir && x.nivel >= v.nivel && keys.every(k => x.keys.includes(k)))) continue;
+    out.push({ ...v, dir, keys, t: ahora });
+  }
+  return out;
+}
+// Medido el 18/12/2026 con 167 días de velas reales de 15 min: entrar 30 min después (demora habitual del robot),
+// US$100 con x5, stop 2% y objetivo 4%. Para recalcular: Actions → Consulta de estrategia → diagnostico
+export const MEDIDO = { dias: 167, 3: { n: 22, w: 7, total: -69 }, 2: { n: 136, w: 51, total: -209 }, 1: { n: 279, w: 127, total: 24 } };
