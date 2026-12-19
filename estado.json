@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 0,
- "consDf": 2,
+ "consDf": 4,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -160,7 +160,7 @@
    "tp": 44818.5408,
    "lev": 5,
    "sent": 1797649417133,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 IBS con SMA 200",
@@ -172,7 +172,7 @@
    "tp": 48553.419200000004,
    "lev": 5,
    "sent": 1797649417133,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
