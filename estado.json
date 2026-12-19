@@ -77,7 +77,7 @@
   "Índice de fuerza de Elder": "1:1797670800000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "1:1797678000000",
-  "Rango de apertura de Toby Crabel": "0",
+  "Rango de apertura de Toby Crabel": "1:1797688800000",
   "Formación 1-2-3 de Joe Ross": "0",
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 25,
+ "consDf": 19,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
