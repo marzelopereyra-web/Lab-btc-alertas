@@ -1,19 +1,17 @@
-// Qué mostraba el tablero con distintos ajustes en un momento dado. Uso: MOMENTOS="ISO,ISO" node diagnostico.mjs
+// Historial largo de las coincidencias con datos reales (velas de 15 min). Se corre con «consulta» → diagnostico
 import fs from 'node:fs';
+import { CO, historial, resumen } from './coincidencia.mjs';
 const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const a = html.indexOf('// ---------- indicadores'), b = html.indexOf('// ---------- datos');
 const { S, indicators, run } = new Function(html.slice(a, b) + '\nreturn {S,indicators,run};')();
-const getJ = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); };
-const H = ms => new Date(ms - 108e5).toISOString().slice(5, 16);
-for (const T of (process.env.MOMENTOS || '2026-12-18T22:07:00Z,2026-12-18T22:50:00Z').split(',').map(Date.parse))
-  for (const [tf, ms] of [['15m', 9e5], ['1h', 36e5], ['4h', 144e5]]) {
-    const u = e => `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=${tf}&limit=1000&endTime=${e}`;
-    const x = await getJ(u(T)), y = await getJ(u(x[0][0] - 1)), rows = y.concat(x).map(k => k.slice(0, 6).map(Number)).filter(k => k[0] + ms <= T);
-    const d = { t: [], o: [], h: [], l: [], c: [], v: [] }; for (const k of rows) { d.t.push(k[0]); d.o.push(k[1]); d.h.push(k[2]); d.l.push(k[3]); d.c.push(k[4]); d.v.push(k[5]); }
-    const I = indicators(d); I.t = d.t; I.ms = ms;
-    for (const [sl, tp, slp] of [[1.5, 3, 0], [4, 1, 0], [1.5, 3, 2], [4, 1, 2]]) for (const mt of [8]) {
-      const R = S.map(s => run(s, I, { sl, tp, slp, mx: 48, mt, dir: 'both', tf: false }, null)).sort((p, q) => (q.trades.length >= mt) - (p.trades.length >= mt) || q.wr - p.wr || q.pnl - p.pnl);
-      const ult = Math.max(...R.map(r => r.pos?.et || 0));
-      console.log(`${H(T)} ${tf} sl${sl} tp${tp} slp${slp} | abiertas ${R.filter(r => r.pos).length}, arrancaron ${H(ult)}: ${R.filter(r => r.pos?.et === ult).length} | ` + R.slice(0, 5).map((r, i) => `${i + 1}:${r.st.name} ${r.wr.toFixed(0)}%/${r.trades.length} ${r.pos ? (r.pos.dir > 0 ? 'C' : 'V') + H(r.pos.et) : '-'}`).join(' ; '));
-    }
-  }
+let rows = [], e = '';
+for (let p = 0; p < 18; p++) { const r = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=1000${e}`); const j = (await r.json()).map(k => k.slice(0, 6).map(Number)); if (!j.length) break; rows = j.concat(rows); e = '&endTime=' + (j[0][0] - 1); }
+rows = rows.filter(k => k[0] + CO.ms <= Date.now());
+const d = { t: [], o: [], h: [], l: [], c: [], v: [] }; for (const k of rows) { d.t.push(k[0]); d.o.push(k[1]); d.h.push(k[2]); d.l.push(k[3]); d.c.push(k[4]); d.v.push(k[5]); }
+const I = indicators(d); I.t = d.t; I.ms = CO.ms;
+const res = S.map(s => run(s, I, { ...CO, tf: false }, null)), ev = historial(res, I, 2000), OP = { lev: 5, slPct: 2, tpPct: 4, horas: 48 };
+const dias = (I.n - 2000) / 96; console.log('HIST', I.n, 'velas,', dias.toFixed(0), 'días evaluados; ATR medio %', (I.atr.slice(100).reduce((s, x, i) => s + x / I.c[i + 100], 0) / (I.n - 100) * 100).toFixed(3));
+const s = r => `${r.n} casos ${r.w}W/${r.f}L ${(100 * r.w / r.n).toFixed(0)}% total US$${r.total.toFixed(0)} prom ${(r.total / r.n).toFixed(2)}`;
+for (const n of [3, 2, 1]) for (const dm of [0, 1, 2, 3]) console.log('HIST nivel exacto', n, 'demora', dm * 15, 'min | ATR x5:', s(resumen(ev.filter(x => x.nivel === n), I, OP, n, false, dm)), '| 2%/4%:', s(resumen(ev.filter(x => x.nivel === n), I, OP, n, true, dm)), `| ${(ev.filter(x => x.nivel === n).length / dias).toFixed(2)} por día`);
+const az = []; for (let i = 2000; i < I.n; i += 7) for (const dir of [1, -1]) az.push({ i, dir, nivel: 1 });
+console.log('HIST al azar | ATR:', s(resumen(az, I, OP, 1, false)), '| 2/4:', s(resumen(az, I, OP, 1, true)));
