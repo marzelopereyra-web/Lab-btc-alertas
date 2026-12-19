@@ -54,7 +54,7 @@
   "🅻 Retroceso de RSI en tendencia": "-1:1797627600000",
   "🅻 Inside bar a favor de tendencia": "1:1797667200000",
   "🅻 Rebote en la SMA 200": "0",
-  "🅻 VWAP diario en tendencia": "0",
+  "🅻 VWAP diario en tendencia": "1:1797710400000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
   "Ruptura de volatilidad de Larry Williams": "-1:1797703200000",
   "Oops! de Larry Williams": "0",
@@ -70,7 +70,7 @@
   "R3 de Connors": "1:1797703200000",
   "RSI 25/75 de Connors": "1:1797703200000",
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
-  "Regla 5/20 de Donchian": "0",
+  "Regla 5/20 de Donchian": "-1:1797710400000",
   "Caja de Darvas": "-1:1797703200000",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "-1:1797703200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 40,
+ "consDf": 30,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -245,6 +245,18 @@
    "lev": 5,
    "sent": 1797708328326,
    "upd": true
+  },
+  {
+   "n": "🅻 VWAP diario en tendencia",
+   "m": "fx",
+   "et": 1797710400000,
+   "dir": 1,
+   "e": 46944.21,
+   "sl": 46005.3258,
+   "tp": 48821.9784,
+   "lev": 5,
+   "sent": 1797711268467,
+   "upd": false
   }
  ],
  "cal": {
