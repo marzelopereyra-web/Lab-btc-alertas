@@ -6,7 +6,7 @@
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Cruce EMA 20/50": "0",
-  "Retroceso a EMA 20 con tendencia EMA 200": "0",
+  "Retroceso a EMA 20 con tendencia EMA 200": "1:1797706800000",
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "-1:1797627600000",
   "RSI 30/70": "-1:1797649200000",
@@ -24,9 +24,9 @@
   "Williams %R": "-1:1797613200000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
-  "TRIX": "0",
+  "TRIX": "-1:1797706800000",
   "Aroon 25": "0",
-  "Vortex 14": "0",
+  "Vortex 14": "-1:1797706800000",
   "Ruptura de inside bar": "1:1797667200000",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "-1:1797649200000",
@@ -93,7 +93,7 @@
   "Tendencia de Andreas Clenow": "0",
   "TD Sequential (setup 9) de DeMark": "-1:1797670800000",
   "Segunda entrada H2/L2 de Al Brooks": "0",
-  "2B de Victor Sperandeo": "-1:1797634800000",
+  "2B de Victor Sperandeo": "1:1797706800000",
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "-1:1797660000000",
   "Stochastic Pop de Jake Bernstein": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 10,
+ "consDf": 28,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -233,6 +233,18 @@
    "lev": 5,
    "sent": 1797704222918,
    "upd": true
+  },
+  {
+   "n": "Retroceso a EMA 20 con tendencia EMA 200",
+   "m": "fx",
+   "et": 1797706800000,
+   "dir": 1,
+   "e": 47015.14,
+   "sl": 46074.8372,
+   "tp": 48895.7456,
+   "lev": 5,
+   "sent": 1797708328326,
+   "upd": false
   }
  ],
  "cal": {
