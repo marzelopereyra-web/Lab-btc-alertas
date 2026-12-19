@@ -14,11 +14,11 @@
   "RSI estocástico": "-1:1797624000000",
   "Estocástico 14,3,3": "-1:1797634800000",
   "Rebote en Bandas de Bollinger": "-1:1797624000000",
-  "Ruptura de Bandas de Bollinger": "0",
+  "Ruptura de Bandas de Bollinger": "1:1797645600000",
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "0",
-  "Tortugas 20 velas (Donchian)": "0",
-  "Tortugas 55 velas (Donchian)": "0",
+  "Tortugas 20 velas (Donchian)": "1:1797645600000",
+  "Tortugas 55 velas (Donchian)": "1:1797645600000",
   "Parabolic SAR": "0",
   "CCI ±100": "-1:1797638400000",
   "Williams %R": "-1:1797613200000",
@@ -49,14 +49,14 @@
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "0",
   "🅻 IBS con SMA 200": "-1:1797609600000",
-  "🅻 Ruptura de 50 velas con ADX": "0",
+  "🅻 Ruptura de 50 velas con ADX": "1:1797645600000",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "-1:1797627600000",
   "🅻 Inside bar a favor de tendencia": "0",
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "0",
+  "Ruptura de volatilidad de Larry Williams": "1:1797645600000",
   "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
@@ -97,17 +97,17 @@
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
-  "Bandas de aceleración de Price Headley": "0",
+  "Bandas de aceleración de Price Headley": "1:1797645600000",
   "Gann HiLo Activator": "0",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
-  "Pocket pivot de Morales y Kacher": "0",
-  "Dual Thrust de Michael Chalek": "0",
+  "Pocket pivot de Morales y Kacher": "1:1797645600000",
+  "Dual Thrust de Michael Chalek": "1:1797645600000",
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 13,
+ "consDf": 11,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -137,6 +137,18 @@
    "lev": 5,
    "sent": 1797632370564,
    "upd": true
+  },
+  {
+   "n": "Pocket pivot de Morales y Kacher",
+   "m": "fx",
+   "et": 1797645600000,
+   "dir": 1,
+   "e": 47031.17,
+   "sl": 46090.546599999994,
+   "tp": 48912.4168,
+   "lev": 5,
+   "sent": 1797645896464,
+   "upd": false
   }
  ],
  "cal": {
@@ -168,5 +180,6 @@
   ],
   "entran": [],
   "salen": []
- }
+ },
+ "co": []
 }
