@@ -57,7 +57,7 @@
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
   "Ruptura de volatilidad de Larry Williams": "1:1797645600000",
-  "Oops! de Larry Williams": "-1:1797656400000",
+  "Oops! de Larry Williams": "1:1797660000000",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
@@ -95,7 +95,7 @@
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "-1:1797634800000",
   "Chandelier de Chuck LeBeau": "0",
-  "Curva de Coppock": "0",
+  "Curva de Coppock": "-1:1797660000000",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "1:1797645600000",
   "Gann HiLo Activator": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -4,
+ "cons": 1,
+ "consDf": 9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
