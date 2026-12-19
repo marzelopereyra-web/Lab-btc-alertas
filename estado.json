@@ -9,7 +9,7 @@
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "-1:1797627600000",
-  "RSI 30/70": "0",
+  "RSI 30/70": "-1:1797649200000",
   "RSI-2 de Connors": "-1:1797609600000",
   "RSI estocástico": "-1:1797624000000",
   "Estocástico 14,3,3": "-1:1797634800000",
@@ -29,7 +29,7 @@
   "Vortex 14": "0",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
-  "Reversión a la media (z-score 50)": "0",
+  "Reversión a la media (z-score 50)": "-1:1797649200000",
   "Pivotes clásicos R1/S1": "0",
   "Transformada de Fisher": "-1:1797642000000",
   "Triple pantalla de Elder": "0",
@@ -38,17 +38,17 @@
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "-1:1797634800000",
-  "Harami con RSI extremo": "0",
+  "Harami con RSI extremo": "-1:1797649200000",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "-1:1797649200000",
   "Ruptura NR7": "0",
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "0",
-  "🅻 IBS con SMA 200": "-1:1797609600000",
+  "🅻 IBS con SMA 200": "1:1797649200000",
   "🅻 Ruptura de 50 velas con ADX": "1:1797645600000",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "-1:1797627600000",
@@ -62,14 +62,14 @@
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "0",
-  "The Anti de Linda Raschke": "0",
+  "The Anti de Linda Raschke": "1:1797649200000",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "-1:1797609600000",
   "Método de 3 velas de Connors": "0",
   "R3 de Connors": "-1:1797613200000",
   "RSI 25/75 de Connors": "-1:1797609600000",
-  "Tendencia de Ed Seykota (EMA 15/150)": "0",
+  "Tendencia de Ed Seykota (EMA 15/150)": "1:1797649200000",
   "Regla 5/20 de Donchian": "0",
   "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 12,
+ "cons": 0,
+ "consDf": 2,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -148,13 +148,38 @@
    "tp": 48912.4168,
    "lev": 5,
    "sent": 1797645896464,
+   "upd": true
+  },
+  {
+   "n": "Reversión a la media (z-score 50)",
+   "m": "fx",
+   "et": 1797649200000,
+   "dir": -1,
+   "e": 46685.98,
+   "sl": 47619.69960000001,
+   "tp": 44818.5408,
+   "lev": 5,
+   "sent": 1797649417133,
+   "upd": false
+  },
+  {
+   "n": "🅻 IBS con SMA 200",
+   "m": "fx",
+   "et": 1797649200000,
+   "dir": 1,
+   "e": 46685.98,
+   "sl": 45752.2604,
+   "tp": 48553.419200000004,
+   "lev": 5,
+   "sent": 1797649417133,
    "upd": false
   }
  ],
  "cal": {
-  "dia": "18/12/2026",
+  "dia": "19/12/2026",
   "clave": "1h|4|1|75|true|100",
   "n": [
+   "Cruce EMA 20/50",
    "Retroceso a EMA 20 con tendencia EMA 200",
    "Ruptura del canal de Keltner",
    "Ruptura con volumen",
@@ -170,7 +195,6 @@
    "🅻 Rebote en la SMA 200",
    "🅻 VWAP diario en tendencia",
    "Holy Grail de Linda Raschke",
-   "Double 7s de Connors",
    "Caja de Darvas",
    "Método II de Bollinger (%b + MFI)",
    "Doji en las bandas (Nison)",
@@ -178,8 +202,12 @@
    "Barra de retroceso de Rob Hoffman",
    "Pocket pivot de Morales y Kacher"
   ],
-  "entran": [],
-  "salen": []
+  "entran": [
+   "Cruce EMA 20/50"
+  ],
+  "salen": [
+   "Double 7s de Connors"
+  ]
  },
  "co": []
 }
