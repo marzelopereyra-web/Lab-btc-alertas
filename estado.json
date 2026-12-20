@@ -26,7 +26,7 @@
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "0",
-  "Vortex 14": "0",
+  "Vortex 14": "1:1797789600000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
@@ -61,7 +61,7 @@
   "Smash Day de Larry Williams": "-1:1797778800000",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "0",
+  "80-20 de Linda Raschke": "-1:1797789600000",
   "The Anti de Linda Raschke": "0",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "-1:1797778800000",
   "RSI Laguerre de Ehlers": "1:1797717600000",
-  "Índice de vigor relativo de Ehlers": "0",
+  "Índice de vigor relativo de Ehlers": "-1:1797789600000",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "1:1797775200000",
   "Etapa 2 de Stan Weinstein": "-1:1797778800000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 18,
+ "consDf": 14,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -304,7 +304,7 @@
    "tp": 48634.7056,
    "lev": 5,
    "sent": 1797787295284,
-   "upd": false
+   "upd": true
   },
   {
    "n": "RSI 50 + EMA 200",
@@ -316,7 +316,7 @@
    "tp": 48634.7056,
    "lev": 5,
    "sent": 1797787295284,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 VWAP diario en tendencia",
@@ -328,7 +328,7 @@
    "tp": 48634.7056,
    "lev": 5,
    "sent": 1797787295284,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
