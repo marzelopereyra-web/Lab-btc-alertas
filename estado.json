@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -28,
+ "consDf": -23,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -232,7 +232,7 @@
    "tp": 44332.8096,
    "lev": 5,
    "sent": 1797779147155,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pivotes clásicos R1/S1",
@@ -244,7 +244,7 @@
    "tp": 44332.8096,
    "lev": 5,
    "sent": 1797779147156,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Supertrend + EMA 200",
@@ -256,7 +256,7 @@
    "tp": 44332.8096,
    "lev": 5,
    "sent": 1797779147156,
-   "upd": false
+   "upd": true
   },
   {
    "n": "RSI 50 + EMA 200",
@@ -268,7 +268,7 @@
    "tp": 44332.8096,
    "lev": 5,
    "sent": 1797779147156,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 VWAP diario en tendencia",
@@ -280,7 +280,7 @@
    "tp": 44332.8096,
    "lev": 5,
    "sent": 1797779147157,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -292,7 +292,7 @@
    "tp": 44332.8096,
    "lev": 5,
    "sent": 1797779147157,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
