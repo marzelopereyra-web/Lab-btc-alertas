@@ -6,7 +6,7 @@
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Cruce EMA 20/50": "0",
-  "Retroceso a EMA 20 con tendencia EMA 200": "0",
+  "Retroceso a EMA 20 con tendencia EMA 200": "1:1797732000000",
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "1:1797717600000",
   "RSI 30/70": "-1:1797649200000",
@@ -62,7 +62,7 @@
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "0",
-  "The Anti de Linda Raschke": "1:1797721200000",
+  "The Anti de Linda Raschke": "-1:1797732000000",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -5,
+ "consDf": -8,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -257,6 +257,18 @@
    "lev": 5,
    "sent": 1797711268467,
    "upd": true
+  },
+  {
+   "n": "Retroceso a EMA 20 con tendencia EMA 200",
+   "m": "fx",
+   "et": 1797732000000,
+   "dir": 1,
+   "e": 46946.72,
+   "sl": 46007.7856,
+   "tp": 48824.588800000005,
+   "lev": 5,
+   "sent": 1797732109731,
+   "upd": false
   }
  ],
  "cal": {
