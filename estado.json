@@ -36,7 +36,7 @@
   "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "0",
-  "Estrella de la mañana / de la tarde": "-1:1797724800000",
+  "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "-1:1797634800000",
   "Harami con RSI extremo": "-1:1797649200000",
   "KST (Know Sure Thing)": "-1:1797703200000",
@@ -62,7 +62,7 @@
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "0",
-  "The Anti de Linda Raschke": "-1:1797732000000",
+  "The Anti de Linda Raschke": "0",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -8,
+ "consDf": -33,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -268,7 +268,7 @@
    "tp": 48824.588800000005,
    "lev": 5,
    "sent": 1797732109731,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
