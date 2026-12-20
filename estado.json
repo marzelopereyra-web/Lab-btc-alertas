@@ -79,7 +79,7 @@
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
   "Formación 1-2-3 de Joe Ross": "-1:1797739200000",
-  "Alligator de Bill Williams": "0",
+  "Alligator de Bill Williams": "-1:1797764400000",
   "Fractales de Bill Williams": "-1:1797739200000",
   "RSI Laguerre de Ehlers": "1:1797717600000",
   "Índice de vigor relativo de Ehlers": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -8,
+ "consDf": -9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
