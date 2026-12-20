@@ -26,7 +26,7 @@
   "Awesome Oscillator": "0",
   "TRIX": "-1:1797706800000",
   "Aroon 25": "0",
-  "Vortex 14": "-1:1797706800000",
+  "Vortex 14": "1:1797724800000",
   "Ruptura de inside bar": "1:1797667200000",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "-1:1797649200000",
@@ -36,7 +36,7 @@
   "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "0",
-  "Estrella de la mañana / de la tarde": "0",
+  "Estrella de la mañana / de la tarde": "-1:1797724800000",
   "Pauta penetrante / nube oscura": "-1:1797634800000",
   "Harami con RSI extremo": "-1:1797649200000",
   "KST (Know Sure Thing)": "-1:1797703200000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 22,
+ "cons": -1,
+ "consDf": -15,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
