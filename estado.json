@@ -41,7 +41,7 @@
   "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "1:1797750000000",
   "Ruptura NR7": "0",
   "Donchian con filtro Choppiness": "-1:1797739200000",
   "🅻 Estocástico + EMA 50": "1:1797746400000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 35,
+ "consDf": 7,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -301,6 +301,15 @@
     "Retroceso a EMA 20 con tendencia EMA 200|1797684300000"
    ],
    "t": 1797685484906
+  },
+  {
+   "dir": -1,
+   "nivel": 1,
+   "keys": [
+    "Holy Grail de Linda Raschke|1797750000000",
+    "Bandas de aceleración de Price Headley|1797736500000"
+   ],
+   "t": 1797752192891
   }
  ]
 }
