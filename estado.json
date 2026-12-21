@@ -64,7 +64,7 @@
   "80-20 de Linda Raschke": "1:1797818400000",
   "The Anti de Linda Raschke": "1:1797868800000",
   "Connors RSI": "0",
-  "Double 7s de Connors": "-1:1797872400000",
+  "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
   "Método de 3 velas de Connors": "0",
   "R3 de Connors": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -3,
+ "cons": -1,
+ "consDf": -12,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -388,7 +388,7 @@
    "tp": 43240.57919999999,
    "lev": 5,
    "sent": 1797873646796,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
