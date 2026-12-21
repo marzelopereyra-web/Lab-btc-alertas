@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: if [ "$E" = "variantes" ]; then node variantes.mjs; elif [ "$E" = "consenso" ]; then node consenso.mjs; elif [ "$E" = "balance" ]; then node balance.mjs; elif [ "$E" = "libertex" ]; then node libertex.mjs; elif [ "$E" = "calificar" ]; then node calificar.mjs; elif [ "$E" = "busqueda" ]; then node busqueda.mjs; elif [ "$E" = "diagnostico" ]; then node diagnostico.mjs; elif [ "$E" = "telegram" ]; then DRY=si TELEGRAM_TOKEN=x node alertas.mjs; else node consulta.mjs "$E" "$T"; fi
+      - run: if [ "$E" = "variantes" ]; then node variantes.mjs; elif [ "$E" = "consenso" ]; then node consenso.mjs; elif [ "$E" = "balance" ]; then node balance.mjs; elif [ "$E" = "libertex" ]; then node libertex.mjs; elif [ "$E" = "calificar" ]; then node calificar.mjs; elif [ "$E" = "busqueda" ]; then node busqueda.mjs; elif [ "$E" = "diagnostico" ]; then node diagnostico.mjs; elif [ "$E" = "hoy21" ]; then node hoy21.mjs; elif [ "$E" = "telegram" ]; then DRY=si TELEGRAM_TOKEN=x node alertas.mjs; else node consulta.mjs "$E" "$T"; fi
         env:
           E: ${{ inputs.estrategia }}
           T: ${{ inputs.temporalidad }}
