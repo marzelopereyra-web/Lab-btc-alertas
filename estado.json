@@ -62,7 +62,7 @@
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "1:1797818400000",
-  "The Anti de Linda Raschke": "-1:1797847200000",
+  "The Anti de Linda Raschke": "0",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -24,
+ "consDf": -21,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -328,7 +328,7 @@
    "tp": 43304.5728,
    "lev": 5,
    "sent": 1797851760145,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -340,7 +340,7 @@
    "tp": 43304.5728,
    "lev": 5,
    "sent": 1797851760145,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -352,7 +352,7 @@
    "tp": 43304.5728,
    "lev": 5,
    "sent": 1797851760146,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
