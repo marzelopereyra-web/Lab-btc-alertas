@@ -79,7 +79,7 @@
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "-1:1797822000000",
   "Formación 1-2-3 de Joe Ross": "0",
-  "Alligator de Bill Williams": "1:1797811200000",
+  "Alligator de Bill Williams": "-1:1797825600000",
   "Fractales de Bill Williams": "-1:1797822000000",
   "RSI Laguerre de Ehlers": "0",
   "Índice de vigor relativo de Ehlers": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -19,
+ "consDf": -25,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -256,7 +256,7 @@
    "tp": 43812.096,
    "lev": 5,
    "sent": 1797824227265,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Ruptura del canal de Keltner",
@@ -268,7 +268,7 @@
    "tp": 43812.096,
    "lev": 5,
    "sent": 1797824227265,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Ruptura del máximo/mínimo de ayer",
@@ -280,7 +280,7 @@
    "tp": 43812.096,
    "lev": 5,
    "sent": 1797824227265,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -292,7 +292,7 @@
    "tp": 43812.096,
    "lev": 5,
    "sent": 1797824227265,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Barra de retroceso de Rob Hoffman",
@@ -304,7 +304,7 @@
    "tp": 43812.096,
    "lev": 5,
    "sent": 1797824227266,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -316,7 +316,7 @@
    "tp": 43812.096,
    "lev": 5,
    "sent": 1797824227266,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
