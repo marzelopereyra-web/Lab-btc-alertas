@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 0,
- "consDf": 3,
+ "consDf": 1,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -364,7 +364,7 @@
    "tp": 43404.2112,
    "lev": 5,
    "sent": 1797866182741,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -376,7 +376,7 @@
    "tp": 43404.2112,
    "lev": 5,
    "sent": 1797866182741,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
