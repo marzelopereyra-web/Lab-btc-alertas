@@ -95,7 +95,7 @@
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "1:1797832800000",
   "Chandelier de Chuck LeBeau": "0",
-  "Curva de Coppock": "0",
+  "Curva de Coppock": "1:1797858000000",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
   "Gann HiLo Activator": "-1:1797843600000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -22,
+ "consDf": -14,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
