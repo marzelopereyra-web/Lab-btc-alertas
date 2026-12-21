@@ -10,7 +10,7 @@
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "1:1797811200000",
   "RSI 30/70": "0",
-  "RSI-2 de Connors": "1:1797804000000",
+  "RSI-2 de Connors": "0",
   "RSI estocástico": "1:1797832800000",
   "Estocástico 14,3,3": "1:1797832800000",
   "Rebote en Bandas de Bollinger": "1:1797811200000",
@@ -48,7 +48,7 @@
   "🅻 Retroceso de Fibonacci 61,8%": "1:1797811200000",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "0",
-  "🅻 IBS con SMA 200": "0",
+  "🅻 IBS con SMA 200": "-1:1797861600000",
   "🅻 Ruptura de 50 velas con ADX": "-1:1797850800000",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "1:1797811200000",
@@ -56,7 +56,7 @@
   "🅻 Rebote en la SMA 200": "1:1797811200000",
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "-1:1797850800000",
+  "Ruptura de volatilidad de Larry Williams": "1:1797861600000",
   "Oops! de Larry Williams": "1:1797829200000",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
@@ -74,7 +74,7 @@
   "Caja de Darvas": "-1:1797850800000",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "-1:1797843600000",
-  "Índice de fuerza de Elder": "0",
+  "Índice de fuerza de Elder": "-1:1797861600000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "-1:1797850800000",
   "Rango de apertura de Toby Crabel": "0",
@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "0",
-  "Índice de vigor relativo de Ehlers": "-1:1797850800000",
+  "Índice de vigor relativo de Ehlers": "1:1797861600000",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "0",
   "Etapa 2 de Stan Weinstein": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -14,
+ "consDf": -12,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -126,18 +126,6 @@
   "🅻 Rebote en la SMA 200": "0"
  },
  "seg": [
-  {
-   "n": "Caja de Darvas",
-   "m": "fx",
-   "et": 1797703200000,
-   "dir": -1,
-   "e": 46749.52,
-   "sl": 47684.5104,
-   "tp": 44879.53919999999,
-   "lev": 5,
-   "sent": 1797704222918,
-   "upd": true
-  },
   {
    "n": "Retroceso a EMA 20 con tendencia EMA 200",
    "m": "fx",
@@ -353,6 +341,18 @@
    "lev": 5,
    "sent": 1797851760146,
    "upd": true
+  },
+  {
+   "n": "🅻 IBS con SMA 200",
+   "m": "fx",
+   "et": 1797861600000,
+   "dir": -1,
+   "e": 45022.54,
+   "sl": 45922.9908,
+   "tp": 43221.638399999996,
+   "lev": 5,
+   "sent": 1797863400308,
+   "upd": false
   }
  ],
  "cal": {
