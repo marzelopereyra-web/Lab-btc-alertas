@@ -11,8 +11,8 @@
   "Giro del histograma MACD": "1:1797811200000",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "1:1797804000000",
-  "RSI estocástico": "0",
-  "Estocástico 14,3,3": "0",
+  "RSI estocástico": "1:1797832800000",
+  "Estocástico 14,3,3": "1:1797832800000",
   "Rebote en Bandas de Bollinger": "1:1797811200000",
   "Ruptura de Bandas de Bollinger": "-1:1797822000000",
   "Squeeze de Bollinger/Keltner": "-1:1797822000000",
@@ -93,7 +93,7 @@
   "Tendencia de Andreas Clenow": "0",
   "TD Sequential (setup 9) de DeMark": "1:1797829200000",
   "Segunda entrada H2/L2 de Al Brooks": "0",
-  "2B de Victor Sperandeo": "0",
+  "2B de Victor Sperandeo": "1:1797832800000",
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -21,
+ "cons": 0,
+ "consDf": 3,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -328,7 +328,7 @@
    "tp": 47381.256,
    "lev": 5,
    "sent": 1797831308660,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 IBS con SMA 200",
@@ -340,7 +340,7 @@
    "tp": 43736.544,
    "lev": 5,
    "sent": 1797831308660,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
