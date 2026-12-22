@@ -48,7 +48,7 @@
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "0",
-  "🅻 IBS con SMA 200": "0",
+  "🅻 IBS con SMA 200": "-1:1797926400000",
   "🅻 Ruptura de 50 velas con ADX": "0",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -15,
+ "consDf": -14,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -425,6 +425,18 @@
    "lev": 5,
    "sent": 1797920496642,
    "upd": true
+  },
+  {
+   "n": "🅻 IBS con SMA 200",
+   "m": "fx",
+   "et": 1797926400000,
+   "dir": -1,
+   "e": 45192.49,
+   "sl": 46096.3398,
+   "tp": 43384.7904,
+   "lev": 5,
+   "sent": 1797928121712,
+   "upd": false
   }
  ],
  "cal": {
