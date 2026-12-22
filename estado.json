@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "-1:1797933600000",
   "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "0",
-  "Índice de vigor relativo de Ehlers": "1:1797937200000",
+  "Índice de vigor relativo de Ehlers": "-1:1797944400000",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "0",
   "Etapa 2 de Stan Weinstein": "-1:1797919200000",
@@ -98,7 +98,7 @@
   "Curva de Coppock": "-1:1797919200000",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
-  "Gann HiLo Activator": "1:1797930000000",
+  "Gann HiLo Activator": "-1:1797944400000",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
   "Pocket pivot de Morales y Kacher": "-1:1797919200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -20,
+ "consDf": -36,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -473,15 +473,6 @@
   ]
  },
  "co": [
-  {
-   "dir": 1,
-   "nivel": 1,
-   "keys": [
-    "Holy Grail de Linda Raschke|1797678000000",
-    "Retroceso a EMA 20 con tendencia EMA 200|1797684300000"
-   ],
-   "t": 1797685484906
-  },
   {
    "dir": -1,
    "nivel": 1,
