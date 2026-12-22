@@ -22,7 +22,7 @@
   "Parabolic SAR": "-1:1797883200000",
   "CCI ±100": "1:1797868800000",
   "Williams %R": "1:1797890400000",
-  "Chaikin Money Flow": "-1:1797883200000",
+  "Chaikin Money Flow": "1:1797897600000",
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "0",
@@ -94,7 +94,7 @@
   "TD Sequential (setup 9) de DeMark": "1:1797829200000",
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "1:1797832800000",
-  "Chandelier de Chuck LeBeau": "0",
+  "Chandelier de Chuck LeBeau": "-1:1797897600000",
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -10,
+ "cons": 0,
+ "consDf": 0,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
