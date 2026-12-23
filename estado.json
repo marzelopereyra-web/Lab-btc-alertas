@@ -8,7 +8,7 @@
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "1:1798048800000",
   "MACD cruce de señal": "0",
-  "Giro del histograma MACD": "1:1798045200000",
+  "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "1:1798034400000",
   "RSI estocástico": "1:1798034400000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 23,
+ "consDf": 32,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
