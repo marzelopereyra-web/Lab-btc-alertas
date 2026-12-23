@@ -61,7 +61,7 @@
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "0",
+  "80-20 de Linda Raschke": "1:1798002000000",
   "The Anti de Linda Raschke": "-1:1797991200000",
   "Connors RSI": "0",
   "Double 7s de Connors": "1:1797998400000",
@@ -81,7 +81,7 @@
   "Formación 1-2-3 de Joe Ross": "0",
   "Alligator de Bill Williams": "1:1797991200000",
   "Fractales de Bill Williams": "0",
-  "RSI Laguerre de Ehlers": "0",
+  "RSI Laguerre de Ehlers": "-1:1798002000000",
   "Índice de vigor relativo de Ehlers": "-1:1797991200000",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 13,
+ "consDf": 12,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -160,7 +160,7 @@
    "tp": 49088,
    "lev": 5,
    "sent": 1798000253039,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
