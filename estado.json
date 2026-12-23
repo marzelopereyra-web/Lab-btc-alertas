@@ -25,7 +25,7 @@
   "Chaikin Money Flow": "-1:1798048800000",
   "Awesome Oscillator": "0",
   "TRIX": "0",
-  "Aroon 25": "0",
+  "Aroon 25": "-1:1798066800000",
   "Vortex 14": "-1:1798063200000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 25,
+ "consDf": 16,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
