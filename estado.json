@@ -17,8 +17,8 @@
   "Ruptura de Bandas de Bollinger": "0",
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "0",
-  "Tortugas 20 velas (Donchian)": "1:1797980400000",
-  "Tortugas 55 velas (Donchian)": "1:1797980400000",
+  "Tortugas 20 velas (Donchian)": "0",
+  "Tortugas 55 velas (Donchian)": "0",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
   "Williams %R": "1:1798030800000",
@@ -28,7 +28,7 @@
   "Aroon 25": "0",
   "Vortex 14": "0",
   "Ruptura de inside bar": "0",
-  "Ruptura con volumen": "1:1797980400000",
+  "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
   "Pivotes clásicos R1/S1": "0",
   "Transformada de Fisher": "0",
@@ -43,7 +43,7 @@
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "0",
   "Ruptura NR7": "1:1798009200000",
-  "Donchian con filtro Choppiness": "1:1797980400000",
+  "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "1:1798038000000",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
@@ -69,7 +69,7 @@
   "Método de 3 velas de Connors": "1:1797987600000",
   "R3 de Connors": "0",
   "RSI 25/75 de Connors": "1:1798034400000",
-  "Tendencia de Ed Seykota (EMA 15/150)": "1:1797980400000",
+  "Tendencia de Ed Seykota (EMA 15/150)": "0",
   "Regla 5/20 de Donchian": "0",
   "Caja de Darvas": "-1:1798038000000",
   "Sistema de volatilidad de Wilder": "0",
@@ -101,13 +101,13 @@
   "Gann HiLo Activator": "0",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
-  "Pocket pivot de Morales y Kacher": "1:1797980400000",
+  "Pocket pivot de Morales y Kacher": "0",
   "Dual Thrust de Michael Chalek": "-1:1798038000000",
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -4,
+ "cons": 1,
+ "consDf": 9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -151,18 +151,6 @@
    "upd": true
   },
   {
-   "n": "Double 7s de Connors",
-   "m": "fx",
-   "et": 1797998400000,
-   "dir": 1,
-   "e": 47200,
-   "sl": 46256,
-   "tp": 49088,
-   "lev": 5,
-   "sent": 1798000253039,
-   "upd": true
-  },
-  {
    "n": "Caja de Darvas",
    "m": "fx",
    "et": 1798038000000,
@@ -172,7 +160,7 @@
    "tp": 44750.6784,
    "lev": 5,
    "sent": 1798038684354,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
