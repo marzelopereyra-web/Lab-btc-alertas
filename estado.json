@@ -56,7 +56,7 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "1:1797994800000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "0",
+  "Ruptura de volatilidad de Larry Williams": "-1:1797998400000",
   "Oops! de Larry Williams": "1:1797994800000",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
@@ -64,7 +64,7 @@
   "80-20 de Linda Raschke": "0",
   "The Anti de Linda Raschke": "-1:1797991200000",
   "Connors RSI": "0",
-  "Double 7s de Connors": "0",
+  "Double 7s de Connors": "1:1797998400000",
   "RSI acumulado de Connors": "0",
   "Método de 3 velas de Connors": "1:1797987600000",
   "R3 de Connors": "0",
@@ -77,7 +77,7 @@
   "Índice de fuerza de Elder": "1:1797984000000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
-  "Rango de apertura de Toby Crabel": "0",
+  "Rango de apertura de Toby Crabel": "-1:1797998400000",
   "Formación 1-2-3 de Joe Ross": "0",
   "Alligator de Bill Williams": "1:1797991200000",
   "Fractales de Bill Williams": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 8,
+ "consDf": 13,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -149,6 +149,18 @@
    "lev": 5,
    "sent": 1797992080198,
    "upd": true
+  },
+  {
+   "n": "Double 7s de Connors",
+   "m": "fx",
+   "et": 1797998400000,
+   "dir": 1,
+   "e": 47200,
+   "sl": 46256,
+   "tp": 49088,
+   "lev": 5,
+   "sent": 1798000253039,
+   "upd": false
   }
  ],
  "cal": {
