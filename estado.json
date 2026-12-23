@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 22,
+ "consDf": 36,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -196,15 +196,6 @@
   "salen": []
  },
  "co": [
-  {
-   "dir": -1,
-   "nivel": 1,
-   "keys": [
-    "Holy Grail de Linda Raschke|1797750000000",
-    "Bandas de aceleración de Price Headley|1797736500000"
-   ],
-   "t": 1797752192891
-  },
   {
    "dir": -1,
    "nivel": 1,
