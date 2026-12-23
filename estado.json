@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "1:1797991200000",
   "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "1:1798020000000",
-  "Índice de vigor relativo de Ehlers": "-1:1798041600000",
+  "Índice de vigor relativo de Ehlers": "1:1798052400000",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "-1:1798038000000",
   "Etapa 2 de Stan Weinstein": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 21,
+ "consDf": 23,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -172,7 +172,7 @@
    "tp": 48824.1416,
    "lev": 5,
    "sent": 1798051250919,
-   "upd": false
+   "upd": true
   },
   {
    "n": "RSI 50 + EMA 200",
@@ -184,7 +184,7 @@
    "tp": 48824.1416,
    "lev": 5,
    "sent": 1798051250919,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
