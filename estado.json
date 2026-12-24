@@ -70,7 +70,7 @@
   "R3 de Connors": "0",
   "RSI 25/75 de Connors": "0",
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
-  "Regla 5/20 de Donchian": "-1:1798077600000",
+  "Regla 5/20 de Donchian": "1:1798081200000",
   "Caja de Darvas": "-1:1798038000000",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "1:1798056000000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 38,
+ "consDf": 35,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -188,7 +188,7 @@
   }
  ],
  "cal": {
-  "dia": "23/12/2026",
+  "dia": "24/12/2026",
   "clave": "1h|4|1|75|true|100",
   "n": [
    "Cruce EMA 20/50",
@@ -214,9 +214,7 @@
    "Barra de retroceso de Rob Hoffman",
    "Pocket pivot de Morales y Kacher"
   ],
-  "entran": [
-   "Ruptura de Bandas de Bollinger"
-  ],
+  "entran": [],
   "salen": []
  },
  "co": [
