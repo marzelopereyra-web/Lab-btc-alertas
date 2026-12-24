@@ -11,7 +11,7 @@
   "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
-  "RSI estocástico": "0",
+  "RSI estocástico": "-1:1798128000000",
   "Estocástico 14,3,3": "-1:1798128000000",
   "Rebote en Bandas de Bollinger": "0",
   "Ruptura de Bandas de Bollinger": "0",
@@ -101,13 +101,13 @@
   "Gann HiLo Activator": "0",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
-  "Pocket pivot de Morales y Kacher": "0",
+  "Pocket pivot de Morales y Kacher": "1:1798131600000",
   "Dual Thrust de Michael Chalek": "0",
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
  "cons": 0,
- "consDf": -4,
+ "consDf": -3,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -257,6 +257,18 @@
    "lev": 5,
    "sent": 1798124492190,
    "upd": true
+  },
+  {
+   "n": "Pocket pivot de Morales y Kacher",
+   "m": "fx",
+   "et": 1798131600000,
+   "dir": 1,
+   "e": 49768.61,
+   "sl": 48773.2378,
+   "tp": 51759.354400000004,
+   "lev": 5,
+   "sent": 1798132286472,
+   "upd": false
   }
  ],
  "cal": {
