@@ -8,16 +8,16 @@
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "0",
-  "Giro del histograma MACD": "-1:1798120800000",
+  "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
   "RSI estocástico": "-1:1798095600000",
   "Estocástico 14,3,3": "-1:1798095600000",
   "Rebote en Bandas de Bollinger": "-1:1798110000000",
-  "Ruptura de Bandas de Bollinger": "0",
+  "Ruptura de Bandas de Bollinger": "1:1798124400000",
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "0",
-  "Tortugas 20 velas (Donchian)": "1:1798117200000",
+  "Tortugas 20 velas (Donchian)": "1:1798124400000",
   "Tortugas 55 velas (Donchian)": "0",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
@@ -28,10 +28,10 @@
   "Aroon 25": "0",
   "Vortex 14": "0",
   "Ruptura de inside bar": "0",
-  "Ruptura con volumen": "0",
+  "Ruptura con volumen": "1:1798124400000",
   "Reversión a la media (z-score 50)": "0",
   "Pivotes clásicos R1/S1": "0",
-  "Transformada de Fisher": "0",
+  "Transformada de Fisher": "-1:1798124400000",
   "Triple pantalla de Elder": "0",
   "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "0",
@@ -56,8 +56,8 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "0",
-  "Oops! de Larry Williams": "-1:1798095600000",
+  "Ruptura de volatilidad de Larry Williams": "1:1798124400000",
+  "Oops! de Larry Williams": "1:1798124400000",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
@@ -73,7 +73,7 @@
   "Regla 5/20 de Donchian": "0",
   "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "0",
-  "Sistema Impulse de Elder": "0",
+  "Sistema Impulse de Elder": "1:1798124400000",
   "Índice de fuerza de Elder": "0",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
@@ -99,15 +99,15 @@
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
   "Gann HiLo Activator": "0",
-  "Barra de retroceso de Rob Hoffman": "0",
+  "Barra de retroceso de Rob Hoffman": "1:1798124400000",
   "Media de 200 de Paul Tudor Jones": "0",
-  "Pocket pivot de Morales y Kacher": "1:1798120800000",
-  "Dual Thrust de Michael Chalek": "0",
-  "Bow Tie de Dave Landry": "1:1798117200000"
+  "Pocket pivot de Morales y Kacher": "1:1798124400000",
+  "Dual Thrust de Michael Chalek": "1:1798124400000",
+  "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 6,
+ "consDf": 25,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -126,42 +126,6 @@
   "🅻 Rebote en la SMA 200": "0"
  },
  "seg": [
-  {
-   "n": "Retroceso a EMA 20 con tendencia EMA 200",
-   "m": "fx",
-   "et": 1798048800000,
-   "dir": 1,
-   "e": 46946.29,
-   "sl": 46007.3642,
-   "tp": 48824.1416,
-   "lev": 5,
-   "sent": 1798051250919,
-   "upd": true
-  },
-  {
-   "n": "RSI 50 + EMA 200",
-   "m": "fx",
-   "et": 1798048800000,
-   "dir": 1,
-   "e": 46946.29,
-   "sl": 46007.3642,
-   "tp": 48824.1416,
-   "lev": 5,
-   "sent": 1798051250919,
-   "upd": true
-  },
-  {
-   "n": "Stochastic Pop de Jake Bernstein",
-   "m": "fx",
-   "et": 1798084800000,
-   "dir": 1,
-   "e": 47236.96,
-   "sl": 46292.220799999996,
-   "tp": 49126.4384,
-   "lev": 5,
-   "sent": 1798085863265,
-   "upd": true
-  },
   {
    "n": "Ruptura de Bandas de Bollinger",
    "m": "fx",
@@ -304,6 +268,54 @@
    "tp": 50552.840000000004,
    "lev": 5,
    "sent": 1798121836485,
+   "upd": true
+  },
+  {
+   "n": "Ruptura de Bandas de Bollinger",
+   "m": "fx",
+   "et": 1798124400000,
+   "dir": 1,
+   "e": 49038.76,
+   "sl": 48057.9848,
+   "tp": 51000.3104,
+   "lev": 5,
+   "sent": 1798124492189,
+   "upd": false
+  },
+  {
+   "n": "Ruptura con volumen",
+   "m": "fx",
+   "et": 1798124400000,
+   "dir": 1,
+   "e": 49038.76,
+   "sl": 48057.9848,
+   "tp": 51000.3104,
+   "lev": 5,
+   "sent": 1798124492189,
+   "upd": false
+  },
+  {
+   "n": "Barra de retroceso de Rob Hoffman",
+   "m": "fx",
+   "et": 1798124400000,
+   "dir": 1,
+   "e": 49038.76,
+   "sl": 48057.9848,
+   "tp": 51000.3104,
+   "lev": 5,
+   "sent": 1798124492190,
+   "upd": false
+  },
+  {
+   "n": "Pocket pivot de Morales y Kacher",
+   "m": "fx",
+   "et": 1798124400000,
+   "dir": 1,
+   "e": 49038.76,
+   "sl": 48057.9848,
+   "tp": 51000.3104,
+   "lev": 5,
+   "sent": 1798124492190,
    "upd": false
   }
  ],
@@ -346,6 +358,16 @@
     "Holy Grail de Linda Raschke|1797864300000"
    ],
    "t": 1797866183301
+  },
+  {
+   "dir": 1,
+   "nivel": 2,
+   "keys": [
+    "Holy Grail de Linda Raschke|1798124400000",
+    "Tendencia de Andreas Clenow|1798124400000",
+    "Bandas de aceleración de Price Headley|1798124400000"
+   ],
+   "t": 1798124492698
   }
  ]
 }
