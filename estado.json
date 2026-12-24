@@ -26,7 +26,7 @@
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "-1:1798066800000",
-  "Vortex 14": "-1:1798063200000",
+  "Vortex 14": "1:1798084800000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
@@ -96,7 +96,7 @@
   "2B de Victor Sperandeo": "0",
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "1:1798056000000",
-  "Stochastic Pop de Jake Bernstein": "0",
+  "Stochastic Pop de Jake Bernstein": "1:1798084800000",
   "Bandas de aceleración de Price Headley": "0",
   "Gann HiLo Activator": "1:1798056000000",
   "Barra de retroceso de Rob Hoffman": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 35,
+ "consDf": 28,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -185,6 +185,18 @@
    "lev": 5,
    "sent": 1798051250919,
    "upd": true
+  },
+  {
+   "n": "Stochastic Pop de Jake Bernstein",
+   "m": "fx",
+   "et": 1798084800000,
+   "dir": 1,
+   "e": 47236.96,
+   "sl": 46292.220799999996,
+   "tp": 49126.4384,
+   "lev": 5,
+   "sent": 1798085863265,
+   "upd": false
   }
  ],
  "cal": {
