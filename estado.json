@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -3,
+ "cons": -1,
+ "consDf": -6,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -268,7 +268,7 @@
    "tp": 51759.354400000004,
    "lev": 5,
    "sent": 1798132286472,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
@@ -311,6 +311,15 @@
     "Bandas de aceleración de Price Headley|1798124400000"
    ],
    "t": 1798124492698
+  },
+  {
+   "dir": 1,
+   "nivel": 1,
+   "keys": [
+    "Bandas de aceleración de Price Headley|1798128900000",
+    "Donchian con filtro Choppiness|1798125300000"
+   ],
+   "t": 1798134448668
   }
  ]
 }
