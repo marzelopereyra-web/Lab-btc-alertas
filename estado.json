@@ -23,7 +23,7 @@
   "CCI ±100": "1:1798048800000",
   "Williams %R": "1:1798030800000",
   "Chaikin Money Flow": "-1:1798048800000",
-  "Awesome Oscillator": "0",
+  "Awesome Oscillator": "-1:1798088400000",
   "TRIX": "0",
   "Aroon 25": "-1:1798066800000",
   "Vortex 14": "1:1798084800000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 28,
+ "consDf": 29,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -196,7 +196,7 @@
    "tp": 49126.4384,
    "lev": 5,
    "sent": 1798085863265,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
