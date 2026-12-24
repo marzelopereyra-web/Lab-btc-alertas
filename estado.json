@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 7,
+ "consDf": 6,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -292,7 +292,7 @@
    "tp": 50507.0904,
    "lev": 5,
    "sent": 1798146021720,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Retroceso a la media de Bollinger",
@@ -304,7 +304,7 @@
    "tp": 50507.0904,
    "lev": 5,
    "sent": 1798146021721,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
