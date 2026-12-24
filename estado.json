@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 16,
+ "consDf": 11,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -268,7 +268,7 @@
    "tp": 50194.61200000001,
    "lev": 5,
    "sent": 1798107242310,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Ruptura del máximo/mínimo de ayer",
@@ -280,7 +280,7 @@
    "tp": 50194.61200000001,
    "lev": 5,
    "sent": 1798107242310,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
