@@ -8,7 +8,7 @@
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "1:1798164000000",
-  "Giro del histograma MACD": "0",
+  "Giro del histograma MACD": "-1:1798167600000",
   "RSI 30/70": "-1:1798138800000",
   "RSI-2 de Connors": "0",
   "RSI estocástico": "0",
@@ -48,7 +48,7 @@
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "0",
-  "🅻 IBS con SMA 200": "0",
+  "🅻 IBS con SMA 200": "1:1798167600000",
   "🅻 Ruptura de 50 velas con ADX": "0",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "0",
@@ -56,12 +56,12 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "1:1798164000000",
+  "Ruptura de volatilidad de Larry Williams": "-1:1798167600000",
   "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "0",
+  "80-20 de Linda Raschke": "-1:1798167600000",
   "The Anti de Linda Raschke": "0",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
@@ -74,7 +74,7 @@
   "Caja de Darvas": "-1:1798142400000",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "0",
-  "Índice de fuerza de Elder": "0",
+  "Índice de fuerza de Elder": "1:1798167600000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -93,7 +93,7 @@
   "Tendencia de Andreas Clenow": "0",
   "TD Sequential (setup 9) de DeMark": "0",
   "Segunda entrada H2/L2 de Al Brooks": "0",
-  "2B de Victor Sperandeo": "0",
+  "2B de Victor Sperandeo": "-1:1798167600000",
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "-1:1798138800000",
   "Stochastic Pop de Jake Bernstein": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 11,
+ "cons": 0,
+ "consDf": 2,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -305,10 +305,22 @@
    "lev": 5,
    "sent": 1798162476008,
    "upd": true
+  },
+  {
+   "n": "🅻 IBS con SMA 200",
+   "m": "fx",
+   "et": 1798167600000,
+   "dir": 1,
+   "e": 49245.21,
+   "sl": 48260.305799999995,
+   "tp": 51215.0184,
+   "lev": 5,
+   "sent": 1798168292412,
+   "upd": false
   }
  ],
  "cal": {
-  "dia": "24/12/2026",
+  "dia": "25/12/2026",
   "clave": "1h|4|1|75|true|100",
   "n": [
    "Cruce EMA 20/50",
@@ -323,6 +335,7 @@
    "Donchian con filtro Choppiness",
    "🅻 Retroceso a la media de Bollinger",
    "🅻 IBS con SMA 200",
+   "🅻 Inside bar a favor de tendencia",
    "🅻 Ruptura del máximo/mínimo de ayer",
    "Holy Grail de Linda Raschke",
    "Double 7s de Connors",
@@ -334,7 +347,9 @@
    "Barra de retroceso de Rob Hoffman",
    "Pocket pivot de Morales y Kacher"
   ],
-  "entran": [],
+  "entran": [
+   "🅻 Inside bar a favor de tendencia"
+  ],
   "salen": []
  },
  "co": [
