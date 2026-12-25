@@ -7,7 +7,7 @@
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
-  "MACD cruce de señal": "-1:1798171200000",
+  "MACD cruce de señal": "1:1798182000000",
   "Giro del histograma MACD": "1:1798178400000",
   "RSI 30/70": "-1:1798138800000",
   "RSI-2 de Connors": "0",
@@ -91,7 +91,7 @@
   "Spring y upthrust de Wyckoff": "0",
   "Canal de Keltner original (1960)": "1:1798178400000",
   "Tendencia de Andreas Clenow": "0",
-  "TD Sequential (setup 9) de DeMark": "0",
+  "TD Sequential (setup 9) de DeMark": "-1:1798182000000",
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "-1:1798167600000",
   "Chandelier de Chuck LeBeau": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 45,
+ "consDf": 6,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -328,7 +328,7 @@
    "tp": 51730.952000000005,
    "lev": 5,
    "sent": 1798179916223,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Inside bar a favor de tendencia",
@@ -340,7 +340,7 @@
    "tp": 51730.952000000005,
    "lev": 5,
    "sent": 1798179916223,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
