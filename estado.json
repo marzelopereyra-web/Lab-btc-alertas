@@ -13,7 +13,7 @@
   "RSI-2 de Connors": "0",
   "RSI estocástico": "0",
   "Estocástico 14,3,3": "0",
-  "Rebote en Bandas de Bollinger": "0",
+  "Rebote en Bandas de Bollinger": "-1:1798196400000",
   "Ruptura de Bandas de Bollinger": "1:1798192800000",
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "0",
@@ -62,7 +62,7 @@
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "-1:1798185600000",
   "80-20 de Linda Raschke": "-1:1798167600000",
-  "The Anti de Linda Raschke": "0",
+  "The Anti de Linda Raschke": "1:1798196400000",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "0",
-  "Índice de vigor relativo de Ehlers": "0",
+  "Índice de vigor relativo de Ehlers": "-1:1798196400000",
   "Oscilador de momentum de Chande": "-1:1798138800000",
   "Punto pivote de Livermore": "0",
   "Etapa 2 de Stan Weinstein": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 14,
+ "cons": 0,
+ "consDf": 3,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -268,7 +268,7 @@
    "tp": 52546.9672,
    "lev": 5,
    "sent": 1798194626531,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Inside bar a favor de tendencia",
@@ -280,7 +280,7 @@
    "tp": 52546.9672,
    "lev": 5,
    "sent": 1798194626531,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Método II de Bollinger (%b + MFI)",
@@ -292,7 +292,7 @@
    "tp": 52546.9672,
    "lev": 5,
    "sent": 1798194626532,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -304,7 +304,7 @@
    "tp": 52546.9672,
    "lev": 5,
    "sent": 1798194626532,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
