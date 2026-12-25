@@ -19,14 +19,14 @@
   "Ruptura del canal de Keltner": "0",
   "Tortugas 20 velas (Donchian)": "1:1798192800000",
   "Tortugas 55 velas (Donchian)": "1:1798192800000",
-  "Parabolic SAR": "0",
+  "Parabolic SAR": "1:1798239600000",
   "CCI ±100": "-1:1798138800000",
   "Williams %R": "0",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
   "TRIX": "-1:1798214400000",
   "Aroon 25": "0",
-  "Vortex 14": "-1:1798228800000",
+  "Vortex 14": "1:1798239600000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
@@ -46,7 +46,7 @@
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
-  "🅻 Retroceso a la media de Bollinger": "0",
+  "🅻 Retroceso a la media de Bollinger": "1:1798239600000",
   "🅻 Tres velas en contra en tendencia": "0",
   "🅻 IBS con SMA 200": "0",
   "🅻 Ruptura de 50 velas con ADX": "1:1798192800000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -6,
+ "cons": 0,
+ "consDf": -2,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -281,6 +281,18 @@
    "lev": 5,
    "sent": 1798207215600,
    "upd": true
+  },
+  {
+   "n": "🅻 Retroceso a la media de Bollinger",
+   "m": "fx",
+   "et": 1798239600000,
+   "dir": 1,
+   "e": 49870.8,
+   "sl": 48873.384000000005,
+   "tp": 51865.632000000005,
+   "lev": 5,
+   "sent": 1798241101636,
+   "upd": false
   }
  ],
  "cal": {
