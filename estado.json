@@ -10,7 +10,7 @@
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "0",
   "RSI 30/70": "-1:1798138800000",
-  "RSI-2 de Connors": "1:1798207200000",
+  "RSI-2 de Connors": "0",
   "RSI estocástico": "0",
   "Estocástico 14,3,3": "0",
   "Rebote en Bandas de Bollinger": "0",
@@ -47,7 +47,7 @@
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
-  "🅻 Tres velas en contra en tendencia": "1:1798207200000",
+  "🅻 Tres velas en contra en tendencia": "0",
   "🅻 IBS con SMA 200": "0",
   "🅻 Ruptura de 50 velas con ADX": "1:1798192800000",
   "🅻 MACD + EMA 200": "0",
@@ -56,15 +56,15 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "-1:1798221600000",
+  "Ruptura de volatilidad de Larry Williams": "0",
   "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "-1:1798167600000",
   "The Anti de Linda Raschke": "0",
-  "Connors RSI": "1:1798207200000",
-  "Double 7s de Connors": "1:1798207200000",
+  "Connors RSI": "0",
+  "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
   "Método de 3 velas de Connors": "0",
   "R3 de Connors": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 24,
+ "consDf": 15,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -344,6 +344,15 @@
     "Bandas de aceleración de Price Headley|1798205400000"
    ],
    "t": 1798207216038
+  },
+  {
+   "dir": 1,
+   "nivel": 1,
+   "keys": [
+    "🅻 Ruptura del máximo/mínimo de ayer|1798236900000",
+    "Bandas de aceleración de Price Headley|1798236900000"
+   ],
+   "t": 1798237578983
   }
  ]
 }
