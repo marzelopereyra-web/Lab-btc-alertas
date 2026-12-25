@@ -60,7 +60,7 @@
   "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
-  "Turtle Soup de Raschke y Connors": "-1:1798185600000",
+  "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "-1:1798167600000",
   "The Anti de Linda Raschke": "0",
   "Connors RSI": "1:1798207200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -11,
+ "consDf": -7,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -268,7 +268,7 @@
    "tp": 51781.797600000005,
    "lev": 5,
    "sent": 1798207215600,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -280,7 +280,7 @@
    "tp": 47798.5824,
    "lev": 5,
    "sent": 1798207215600,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
