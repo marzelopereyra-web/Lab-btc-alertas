@@ -7,7 +7,7 @@
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "1:1798282800000",
-  "MACD cruce de señal": "0",
+  "MACD cruce de señal": "1:1798304400000",
   "Giro del histograma MACD": "1:1798272000000",
   "RSI 30/70": "-1:1798138800000",
   "RSI-2 de Connors": "0",
@@ -33,7 +33,7 @@
   "Pivotes clásicos R1/S1": "0",
   "Transformada de Fisher": "-1:1798138800000",
   "Triple pantalla de Elder": "1:1798272000000",
-  "MACD + filtro RSI": "0",
+  "MACD + filtro RSI": "1:1798304400000",
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "1:1798282800000",
   "Estrella de la mañana / de la tarde": "0",
@@ -46,11 +46,11 @@
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "1:1798282800000",
-  "🅻 Retroceso a la media de Bollinger": "1:1798239600000",
+  "🅻 Retroceso a la media de Bollinger": "-1:1798304400000",
   "🅻 Tres velas en contra en tendencia": "0",
   "🅻 IBS con SMA 200": "1:1798254000000",
   "🅻 Ruptura de 50 velas con ADX": "1:1798192800000",
-  "🅻 MACD + EMA 200": "0",
+  "🅻 MACD + EMA 200": "1:1798304400000",
   "🅻 Retroceso de RSI en tendencia": "1:1798272000000",
   "🅻 Inside bar a favor de tendencia": "1:1798192800000",
   "🅻 Rebote en la SMA 200": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798279200000"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -1,
+ "cons": 1,
+ "consDf": 12,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -257,6 +257,18 @@
    "lev": 5,
    "sent": 1798283027187,
    "upd": true
+  },
+  {
+   "n": "🅻 Retroceso a la media de Bollinger",
+   "m": "fx",
+   "et": 1798304400000,
+   "dir": -1,
+   "e": 49413.01,
+   "sl": 50401.270200000006,
+   "tp": 47436.4896,
+   "lev": 5,
+   "sent": 1798305449507,
+   "upd": false
   }
  ],
  "cal": {
