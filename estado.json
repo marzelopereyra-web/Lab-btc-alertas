@@ -74,7 +74,7 @@
   "Caja de Darvas": "-1:1798257600000",
   "Sistema de volatilidad de Wilder": "-1:1798264800000",
   "Sistema Impulse de Elder": "1:1798282800000",
-  "Índice de fuerza de Elder": "0",
+  "Índice de fuerza de Elder": "1:1798297200000",
   "Método II de Bollinger (%b + MFI)": "1:1798192800000",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 24,
+ "consDf": 17,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -126,54 +126,6 @@
   "🅻 Rebote en la SMA 200": "0"
  },
  "seg": [
-  {
-   "n": "Ruptura de Bandas de Bollinger",
-   "m": "fx",
-   "et": 1798124400000,
-   "dir": 1,
-   "e": 49038.76,
-   "sl": 48057.9848,
-   "tp": 51000.3104,
-   "lev": 5,
-   "sent": 1798124492189,
-   "upd": true
-  },
-  {
-   "n": "Ruptura con volumen",
-   "m": "fx",
-   "et": 1798124400000,
-   "dir": 1,
-   "e": 49038.76,
-   "sl": 48057.9848,
-   "tp": 51000.3104,
-   "lev": 5,
-   "sent": 1798124492189,
-   "upd": true
-  },
-  {
-   "n": "Barra de retroceso de Rob Hoffman",
-   "m": "fx",
-   "et": 1798124400000,
-   "dir": 1,
-   "e": 49038.76,
-   "sl": 48057.9848,
-   "tp": 51000.3104,
-   "lev": 5,
-   "sent": 1798124492190,
-   "upd": true
-  },
-  {
-   "n": "Pocket pivot de Morales y Kacher",
-   "m": "fx",
-   "et": 1798124400000,
-   "dir": 1,
-   "e": 49038.76,
-   "sl": 48057.9848,
-   "tp": 51000.3104,
-   "lev": 5,
-   "sent": 1798124492190,
-   "upd": true
-  },
   {
    "n": "Ruptura del canal de Keltner",
    "m": "fx",
