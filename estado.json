@@ -61,7 +61,7 @@
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "0",
+  "80-20 de Linda Raschke": "-1:1798275600000",
   "The Anti de Linda Raschke": "0",
   "Connors RSI": "0",
   "Double 7s de Connors": "1:1798257600000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": 2,
+ "cons": -1,
+ "consDf": -9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
