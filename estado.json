@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -25,
+ "consDf": -21,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -199,42 +199,6 @@
    "upd": true
   },
   {
-   "n": "Ruptura del canal de Keltner",
-   "m": "fx",
-   "et": 1798178400000,
-   "dir": 1,
-   "e": 49741.3,
-   "sl": 48746.474,
-   "tp": 51730.952000000005,
-   "lev": 5,
-   "sent": 1798179916223,
-   "upd": true
-  },
-  {
-   "n": "🅻 Inside bar a favor de tendencia",
-   "m": "fx",
-   "et": 1798178400000,
-   "dir": 1,
-   "e": 49741.3,
-   "sl": 48746.474,
-   "tp": 51730.952000000005,
-   "lev": 5,
-   "sent": 1798179916223,
-   "upd": true
-  },
-  {
-   "n": "Double 7s de Connors",
-   "m": "fx",
-   "et": 1798207200000,
-   "dir": 1,
-   "e": 49790.19,
-   "sl": 48794.3862,
-   "tp": 51781.797600000005,
-   "lev": 5,
-   "sent": 1798207215600,
-   "upd": true
-  },
-  {
    "n": "Caja de Darvas",
    "m": "fx",
    "et": 1798207200000,
@@ -268,7 +232,7 @@
    "tp": 46988.457599999994,
    "lev": 5,
    "sent": 1798258458916,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Double 7s de Connors",
@@ -280,7 +244,7 @@
    "tp": 50904.1624,
    "lev": 5,
    "sent": 1798258458917,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -292,7 +256,7 @@
    "tp": 46988.457599999994,
    "lev": 5,
    "sent": 1798258458917,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -304,7 +268,7 @@
    "tp": 46988.457599999994,
    "lev": 5,
    "sent": 1798258458917,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
