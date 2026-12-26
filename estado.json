@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 32,
+ "consDf": 25,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -280,7 +280,7 @@
    "tp": 51344.6336,
    "lev": 5,
    "sent": 1798283027187,
-   "upd": false
+   "upd": true
   },
   {
    "n": "RSI 50 + EMA 200",
@@ -292,7 +292,7 @@
    "tp": 51344.6336,
    "lev": 5,
    "sent": 1798283027187,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 VWAP diario en tendencia",
@@ -304,7 +304,7 @@
    "tp": 51344.6336,
    "lev": 5,
    "sent": 1798283027187,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
