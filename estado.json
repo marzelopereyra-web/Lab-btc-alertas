@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 22,
+ "consDf": 21,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -280,7 +280,7 @@
    "tp": 51470.068,
    "lev": 5,
    "sent": 1798313099697,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Barra de retroceso de Rob Hoffman",
@@ -292,7 +292,7 @@
    "tp": 51470.068,
    "lev": 5,
    "sent": 1798313099697,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -304,7 +304,7 @@
    "tp": 51470.068,
    "lev": 5,
    "sent": 1798313099697,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
