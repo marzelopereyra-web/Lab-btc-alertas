@@ -22,7 +22,7 @@
   "Parabolic SAR": "1:1798311600000",
   "CCI ±100": "0",
   "Williams %R": "0",
-  "Chaikin Money Flow": "-1:1798308000000",
+  "Chaikin Money Flow": "0",
   "Awesome Oscillator": "-1:1798264800000",
   "TRIX": "0",
   "Aroon 25": "0",
@@ -46,7 +46,7 @@
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "1:1798282800000",
-  "🅻 Retroceso a la media de Bollinger": "-1:1798304400000",
+  "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "1:1798322400000",
   "🅻 IBS con SMA 200": "1:1798254000000",
   "🅻 Ruptura de 50 velas con ADX": "1:1798192800000",
@@ -79,7 +79,7 @@
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
   "Formación 1-2-3 de Joe Ross": "1:1798311600000",
-  "Alligator de Bill Williams": "-1:1798282800000",
+  "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "-1:1798322400000",
   "RSI Laguerre de Ehlers": "-1:1798322400000",
   "Índice de vigor relativo de Ehlers": "-1:1798322400000",
@@ -93,7 +93,7 @@
   "Tendencia de Andreas Clenow": "1:1798192800000",
   "TD Sequential (setup 9) de DeMark": "0",
   "Segunda entrada H2/L2 de Al Brooks": "0",
-  "2B de Victor Sperandeo": "-1:1798293600000",
+  "2B de Victor Sperandeo": "0",
   "Chandelier de Chuck LeBeau": "-1:1798257600000",
   "Curva de Coppock": "-1:1798322400000",
   "Stochastic Pop de Jake Bernstein": "1:1798311600000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -24,
+ "consDf": -8,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -328,7 +328,7 @@
    "tp": 51238.959200000005,
    "lev": 5,
    "sent": 1798323276116,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
