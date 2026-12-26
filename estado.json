@@ -26,7 +26,7 @@
   "Awesome Oscillator": "0",
   "TRIX": "-1:1798214400000",
   "Aroon 25": "0",
-  "Vortex 14": "1:1798239600000",
+  "Vortex 14": "-1:1798243200000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "0",
-  "Índice de vigor relativo de Ehlers": "0",
+  "Índice de vigor relativo de Ehlers": "1:1798243200000",
   "Oscilador de momentum de Chande": "-1:1798138800000",
   "Punto pivote de Livermore": "0",
   "Etapa 2 de Stan Weinstein": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": 1,
+ "cons": -1,
+ "consDf": -8,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
