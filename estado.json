@@ -61,7 +61,7 @@
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "-1:1798333200000",
+  "80-20 de Linda Raschke": "0",
   "The Anti de Linda Raschke": "0",
   "Connors RSI": "0",
   "Double 7s de Connors": "1:1798405200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -27,
+ "consDf": -16,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -316,18 +316,6 @@
    "tp": 51865.8296,
    "lev": 5,
    "sent": 1798374006876,
-   "upd": true
-  },
-  {
-   "n": "🅻 VWAP diario en tendencia",
-   "m": "fx",
-   "et": 1798383600000,
-   "dir": 1,
-   "e": 49917.85,
-   "sl": 48919.492999999995,
-   "tp": 51914.564,
-   "lev": 5,
-   "sent": 1798384744637,
    "upd": true
   },
   {
