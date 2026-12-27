@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 11,
+ "consDf": 5,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -151,18 +151,6 @@
    "upd": true
   },
   {
-   "n": "🅻 Ruptura del máximo/mínimo de ayer",
-   "m": "fx",
-   "et": 1798257600000,
-   "dir": -1,
-   "e": 48946.31,
-   "sl": 49925.2362,
-   "tp": 46988.457599999994,
-   "lev": 5,
-   "sent": 1798258458916,
-   "upd": true
-  },
-  {
    "n": "Double 7s de Connors",
    "m": "fx",
    "et": 1798257600000,
@@ -170,30 +158,6 @@
    "e": 48946.31,
    "sl": 47967.383799999996,
    "tp": 50904.1624,
-   "lev": 5,
-   "sent": 1798258458917,
-   "upd": true
-  },
-  {
-   "n": "Caja de Darvas",
-   "m": "fx",
-   "et": 1798257600000,
-   "dir": -1,
-   "e": 48946.31,
-   "sl": 49925.2362,
-   "tp": 46988.457599999994,
-   "lev": 5,
-   "sent": 1798258458917,
-   "upd": true
-  },
-  {
-   "n": "Pocket pivot de Morales y Kacher",
-   "m": "fx",
-   "et": 1798257600000,
-   "dir": -1,
-   "e": 48946.31,
-   "sl": 49925.2362,
-   "tp": 46988.457599999994,
    "lev": 5,
    "sent": 1798258458917,
    "upd": true
@@ -340,7 +304,7 @@
    "tp": 51716.1008,
    "lev": 5,
    "sent": 1798362033316,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -352,7 +316,7 @@
    "tp": 51716.1008,
    "lev": 5,
    "sent": 1798362033317,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
