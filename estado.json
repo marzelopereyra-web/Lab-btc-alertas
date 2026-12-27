@@ -54,7 +54,7 @@
   "🅻 Retroceso de RSI en tendencia": "0",
   "🅻 Inside bar a favor de tendencia": "0",
   "🅻 Rebote en la SMA 200": "0",
-  "🅻 VWAP diario en tendencia": "0",
+  "🅻 VWAP diario en tendencia": "1:1798383600000",
   "🅻 Ruptura del máximo/mínimo de ayer": "-1:1798257600000",
   "Ruptura de volatilidad de Larry Williams": "-1:1798380000000",
   "Oops! de Larry Williams": "0",
@@ -353,6 +353,18 @@
    "lev": 5,
    "sent": 1798374006876,
    "upd": true
+  },
+  {
+   "n": "🅻 VWAP diario en tendencia",
+   "m": "fx",
+   "et": 1798383600000,
+   "dir": 1,
+   "e": 49917.85,
+   "sl": 48919.492999999995,
+   "tp": 51914.564,
+   "lev": 5,
+   "sent": 1798384744637,
+   "upd": false
   }
  ],
  "cal": {
@@ -392,16 +404,6 @@
   "salen": []
  },
  "co": [
-  {
-   "dir": 1,
-   "nivel": 2,
-   "keys": [
-    "Holy Grail de Linda Raschke|1798124400000",
-    "Tendencia de Andreas Clenow|1798124400000",
-    "Bandas de aceleración de Price Headley|1798124400000"
-   ],
-   "t": 1798124492698
-  },
   {
    "dir": 1,
    "nivel": 1,
