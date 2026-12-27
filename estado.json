@@ -8,11 +8,11 @@
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "0",
-  "Giro del histograma MACD": "0",
+  "Giro del histograma MACD": "-1:1798376400000",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
-  "RSI estocástico": "-1:1798372800000",
-  "Estocástico 14,3,3": "-1:1798372800000",
+  "RSI estocástico": "0",
+  "Estocástico 14,3,3": "0",
   "Rebote en Bandas de Bollinger": "-1:1798365600000",
   "Ruptura de Bandas de Bollinger": "0",
   "Squeeze de Bollinger/Keltner": "1:1798372800000",
@@ -37,11 +37,11 @@
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
-  "Pauta penetrante / nube oscura": "0",
+  "Pauta penetrante / nube oscura": "-1:1798376400000",
   "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "-1:1798376400000",
   "Ruptura NR7": "0",
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
@@ -74,7 +74,7 @@
   "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "0",
-  "Índice de fuerza de Elder": "-1:1798329600000",
+  "Índice de fuerza de Elder": "1:1798376400000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -83,7 +83,7 @@
   "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "0",
   "Índice de vigor relativo de Ehlers": "0",
-  "Oscilador de momentum de Chande": "0",
+  "Oscilador de momentum de Chande": "-1:1798376400000",
   "Punto pivote de Livermore": "0",
   "Etapa 2 de Stan Weinstein": "0",
   "Doji en las bandas (Nison)": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "1:1798372800000"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 21,
+ "cons": -1,
+ "consDf": -6,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -340,7 +340,7 @@
    "tp": 51865.8296,
    "lev": 5,
    "sent": 1798374006875,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -352,7 +352,7 @@
    "tp": 51865.8296,
    "lev": 5,
    "sent": 1798374006876,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Bow Tie de Dave Landry",
@@ -364,7 +364,7 @@
    "tp": 51865.8296,
    "lev": 5,
    "sent": 1798374006876,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
