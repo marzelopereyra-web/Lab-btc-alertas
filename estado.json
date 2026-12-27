@@ -8,7 +8,7 @@
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "0",
-  "Giro del histograma MACD": "-1:1798390800000",
+  "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "1:1798405200000",
   "RSI estocástico": "0",
@@ -57,7 +57,7 @@
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "1:1798394400000",
   "Ruptura de volatilidad de Larry Williams": "-1:1798405200000",
-  "Oops! de Larry Williams": "-1:1798390800000",
+  "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -15,
+ "consDf": -8,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -376,7 +376,7 @@
    "tp": 51653.58640000001,
    "lev": 5,
    "sent": 1798406570732,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Double 7s de Connors",
@@ -388,7 +388,7 @@
    "tp": 51653.58640000001,
    "lev": 5,
    "sent": 1798406570733,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -400,7 +400,7 @@
    "tp": 47680.2336,
    "lev": 5,
    "sent": 1798406570733,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
