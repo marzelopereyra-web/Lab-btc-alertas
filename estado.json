@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 7,
+ "consDf": 16,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -404,15 +404,6 @@
   "salen": []
  },
  "co": [
-  {
-   "dir": 1,
-   "nivel": 1,
-   "keys": [
-    "Bandas de aceleración de Price Headley|1798128900000",
-    "Donchian con filtro Choppiness|1798125300000"
-   ],
-   "t": 1798134448668
-  },
   {
    "dir": -1,
    "nivel": 1,
