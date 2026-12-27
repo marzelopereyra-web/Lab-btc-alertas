@@ -25,7 +25,7 @@
   "Chaikin Money Flow": "1:1798326000000",
   "Awesome Oscillator": "-1:1798264800000",
   "TRIX": "-1:1798336800000",
-  "Aroon 25": "0",
+  "Aroon 25": "1:1798347600000",
   "Vortex 14": "-1:1798344000000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798279200000"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": 4,
+ "cons": -1,
+ "consDf": -16,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
