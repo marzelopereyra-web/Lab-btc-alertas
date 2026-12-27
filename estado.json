@@ -11,19 +11,19 @@
   "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
-  "RSI estocástico": "0",
-  "Estocástico 14,3,3": "0",
+  "RSI estocástico": "-1:1798372800000",
+  "Estocástico 14,3,3": "-1:1798372800000",
   "Rebote en Bandas de Bollinger": "-1:1798365600000",
-  "Ruptura de Bandas de Bollinger": "1:1798369200000",
-  "Squeeze de Bollinger/Keltner": "0",
-  "Ruptura del canal de Keltner": "0",
-  "Tortugas 20 velas (Donchian)": "1:1798362000000",
+  "Ruptura de Bandas de Bollinger": "0",
+  "Squeeze de Bollinger/Keltner": "1:1798372800000",
+  "Ruptura del canal de Keltner": "1:1798372800000",
+  "Tortugas 20 velas (Donchian)": "1:1798372800000",
   "Tortugas 55 velas (Donchian)": "0",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
   "Williams %R": "-1:1798365600000",
-  "Chaikin Money Flow": "1:1798369200000",
-  "Awesome Oscillator": "1:1798362000000",
+  "Chaikin Money Flow": "0",
+  "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "0",
   "Vortex 14": "0",
@@ -56,8 +56,8 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "0",
   "🅻 Ruptura del máximo/mínimo de ayer": "-1:1798257600000",
-  "Ruptura de volatilidad de Larry Williams": "0",
-  "Oops! de Larry Williams": "1:1798369200000",
+  "Ruptura de volatilidad de Larry Williams": "1:1798372800000",
+  "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
@@ -70,8 +70,8 @@
   "R3 de Connors": "0",
   "RSI 25/75 de Connors": "0",
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
-  "Regla 5/20 de Donchian": "1:1798362000000",
-  "Caja de Darvas": "1:1798362000000",
+  "Regla 5/20 de Donchian": "0",
+  "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "0",
   "Índice de fuerza de Elder": "-1:1798329600000",
@@ -94,20 +94,20 @@
   "TD Sequential (setup 9) de DeMark": "0",
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "0",
-  "Chandelier de Chuck LeBeau": "0",
+  "Chandelier de Chuck LeBeau": "1:1798372800000",
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
   "Gann HiLo Activator": "0",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
-  "Pocket pivot de Morales y Kacher": "1:1798362000000",
+  "Pocket pivot de Morales y Kacher": "1:1798372800000",
   "Dual Thrust de Michael Chalek": "0",
-  "Bow Tie de Dave Landry": "-1:1798279200000"
+  "Bow Tie de Dave Landry": "1:1798372800000"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -1,
+ "cons": 1,
+ "consDf": 21,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -329,6 +329,42 @@
    "lev": 5,
    "sent": 1798370238135,
    "upd": true
+  },
+  {
+   "n": "Ruptura del canal de Keltner",
+   "m": "fx",
+   "et": 1798372800000,
+   "dir": 1,
+   "e": 49870.99,
+   "sl": 48873.570199999995,
+   "tp": 51865.8296,
+   "lev": 5,
+   "sent": 1798374006875,
+   "upd": false
+  },
+  {
+   "n": "Pocket pivot de Morales y Kacher",
+   "m": "fx",
+   "et": 1798372800000,
+   "dir": 1,
+   "e": 49870.99,
+   "sl": 48873.570199999995,
+   "tp": 51865.8296,
+   "lev": 5,
+   "sent": 1798374006876,
+   "upd": false
+  },
+  {
+   "n": "Bow Tie de Dave Landry",
+   "m": "fx",
+   "et": 1798372800000,
+   "dir": 1,
+   "e": 49870.99,
+   "sl": 48873.570199999995,
+   "tp": 51865.8296,
+   "lev": 5,
+   "sent": 1798374006876,
+   "upd": false
   }
  ],
  "cal": {
@@ -423,6 +459,15 @@
     "🅻 Ruptura del máximo/mínimo de ayer|1798257600000"
    ],
    "t": 1798258459419
+  },
+  {
+   "dir": 1,
+   "nivel": 2,
+   "keys": [
+    "Cruce dorado / de la muerte (SMA 50/200)|1798373700000",
+    "Tendencia de Andreas Clenow|1798372800000"
+   ],
+   "t": 1798374007351
   }
  ]
 }
