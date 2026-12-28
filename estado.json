@@ -11,7 +11,7 @@
   "Giro del histograma MACD": "1:1798437600000",
   "RSI 30/70": "1:1798430400000",
   "RSI-2 de Connors": "1:1798434000000",
-  "RSI estocástico": "1:1798430400000",
+  "RSI estocástico": "1:1798448400000",
   "Estocástico 14,3,3": "1:1798437600000",
   "Rebote en Bandas de Bollinger": "1:1798437600000",
   "Ruptura de Bandas de Bollinger": "0",
@@ -21,7 +21,7 @@
   "Tortugas 55 velas (Donchian)": "-1:1798444800000",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
-  "Williams %R": "0",
+  "Williams %R": "1:1798448400000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
   "TRIX": "0",
@@ -37,11 +37,11 @@
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
-  "Pauta penetrante / nube oscura": "0",
+  "Pauta penetrante / nube oscura": "1:1798448400000",
   "Harami con RSI extremo": "1:1798430400000",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "1:1798448400000",
   "Ruptura NR7": "0",
   "Donchian con filtro Choppiness": "-1:1798444800000",
   "🅻 Estocástico + EMA 50": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -9,
+ "cons": 1,
+ "consDf": 14,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -328,7 +328,7 @@
    "tp": 46071.44639999999,
    "lev": 5,
    "sent": 1798445383953,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Donchian con filtro Choppiness",
@@ -340,7 +340,7 @@
    "tp": 46071.44639999999,
    "lev": 5,
    "sent": 1798445383953,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -352,7 +352,7 @@
    "tp": 46071.44639999999,
    "lev": 5,
    "sent": 1798445383953,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Barra de retroceso de Rob Hoffman",
@@ -364,7 +364,7 @@
    "tp": 46071.44639999999,
    "lev": 5,
    "sent": 1798445383953,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -376,7 +376,7 @@
    "tp": 46071.44639999999,
    "lev": 5,
    "sent": 1798445383954,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Bow Tie de Dave Landry",
@@ -388,7 +388,7 @@
    "tp": 46071.44639999999,
    "lev": 5,
    "sent": 1798445383954,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
