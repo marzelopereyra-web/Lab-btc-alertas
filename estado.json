@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": 3,
+ "cons": 1,
+ "consDf": 25,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -352,7 +352,7 @@
    "tp": 50749.6704,
    "lev": 5,
    "sent": 1798492821821,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
