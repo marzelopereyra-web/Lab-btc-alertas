@@ -83,7 +83,7 @@
   "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "0",
   "Índice de vigor relativo de Ehlers": "0",
-  "Oscilador de momentum de Chande": "0",
+  "Oscilador de momentum de Chande": "1:1798462800000",
   "Punto pivote de Livermore": "0",
   "Etapa 2 de Stan Weinstein": "0",
   "Doji en las bandas (Nison)": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -10,
+ "cons": 0,
+ "consDf": -3,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
