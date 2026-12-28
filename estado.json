@@ -18,7 +18,7 @@
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "-1:1798423200000",
   "Tortugas 20 velas (Donchian)": "-1:1798423200000",
-  "Tortugas 55 velas (Donchian)": "0",
+  "Tortugas 55 velas (Donchian)": "-1:1798426800000",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
   "Williams %R": "0",
@@ -43,13 +43,13 @@
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "0",
   "Ruptura NR7": "0",
-  "Donchian con filtro Choppiness": "0",
+  "Donchian con filtro Choppiness": "-1:1798426800000",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "1:1798408800000",
   "🅻 IBS con SMA 200": "1:1798405200000",
-  "🅻 Ruptura de 50 velas con ADX": "0",
+  "🅻 Ruptura de 50 velas con ADX": "-1:1798426800000",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "0",
   "🅻 Inside bar a favor de tendencia": "-1:1798423200000",
@@ -72,12 +72,12 @@
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
   "Regla 5/20 de Donchian": "0",
   "Caja de Darvas": "-1:1798423200000",
-  "Sistema de volatilidad de Wilder": "0",
+  "Sistema de volatilidad de Wilder": "-1:1798426800000",
   "Sistema Impulse de Elder": "0",
   "Índice de fuerza de Elder": "0",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "-1:1798423200000",
-  "Rango de apertura de Toby Crabel": "0",
+  "Rango de apertura de Toby Crabel": "-1:1798426800000",
   "Formación 1-2-3 de Joe Ross": "0",
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "0",
@@ -97,7 +97,7 @@
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
-  "Bandas de aceleración de Price Headley": "0",
+  "Bandas de aceleración de Price Headley": "-1:1798426800000",
   "Gann HiLo Activator": "0",
   "Barra de retroceso de Rob Hoffman": "-1:1798423200000",
   "Media de 200 de Paul Tudor Jones": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -27,
+ "consDf": -18,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -126,18 +126,6 @@
   "🅻 Rebote en la SMA 200": "0"
  },
  "seg": [
-  {
-   "n": "🅻 IBS con SMA 200",
-   "m": "fx",
-   "et": 1798254000000,
-   "dir": 1,
-   "e": 49431.85,
-   "sl": 48443.212999999996,
-   "tp": 51409.124,
-   "lev": 5,
-   "sent": 1798255740355,
-   "upd": true
-  },
   {
    "n": "Double 7s de Connors",
    "m": "fx",
@@ -184,42 +172,6 @@
    "tp": 51344.6336,
    "lev": 5,
    "sent": 1798283027187,
-   "upd": true
-  },
-  {
-   "n": "Stochastic Pop de Jake Bernstein",
-   "m": "fx",
-   "et": 1798311600000,
-   "dir": 1,
-   "e": 49490.45,
-   "sl": 48500.640999999996,
-   "tp": 51470.068,
-   "lev": 5,
-   "sent": 1798313099697,
-   "upd": true
-  },
-  {
-   "n": "Barra de retroceso de Rob Hoffman",
-   "m": "fx",
-   "et": 1798311600000,
-   "dir": 1,
-   "e": 49490.45,
-   "sl": 48500.640999999996,
-   "tp": 51470.068,
-   "lev": 5,
-   "sent": 1798313099697,
-   "upd": true
-  },
-  {
-   "n": "Pocket pivot de Morales y Kacher",
-   "m": "fx",
-   "et": 1798311600000,
-   "dir": 1,
-   "e": 49490.45,
-   "sl": 48500.640999999996,
-   "tp": 51470.068,
-   "lev": 5,
-   "sent": 1798313099697,
    "upd": true
   },
   {
@@ -280,7 +232,7 @@
    "tp": 46712.6784,
    "lev": 5,
    "sent": 1798424486310,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Ruptura del canal de Keltner",
@@ -292,7 +244,7 @@
    "tp": 46712.6784,
    "lev": 5,
    "sent": 1798424486311,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Inside bar a favor de tendencia",
@@ -304,7 +256,7 @@
    "tp": 46712.6784,
    "lev": 5,
    "sent": 1798424486311,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Ruptura del máximo/mínimo de ayer",
@@ -316,7 +268,7 @@
    "tp": 46712.6784,
    "lev": 5,
    "sent": 1798424486312,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -328,7 +280,7 @@
    "tp": 46712.6784,
    "lev": 5,
    "sent": 1798424486313,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Barra de retroceso de Rob Hoffman",
@@ -340,7 +292,7 @@
    "tp": 46712.6784,
    "lev": 5,
    "sent": 1798424486313,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -352,11 +304,23 @@
    "tp": 46712.6784,
    "lev": 5,
    "sent": 1798424486314,
+   "upd": true
+  },
+  {
+   "n": "Donchian con filtro Choppiness",
+   "m": "fx",
+   "et": 1798426800000,
+   "dir": -1,
+   "e": 48509.18,
+   "sl": 49479.363600000004,
+   "tp": 46568.8128,
+   "lev": 5,
+   "sent": 1798427414111,
    "upd": false
   }
  ],
  "cal": {
-  "dia": "27/12/2026",
+  "dia": "28/12/2026",
   "clave": "1h|4|1|75|true|100",
   "n": [
    "Cruce EMA 20/50",
@@ -373,7 +337,6 @@
    "🅻 IBS con SMA 200",
    "🅻 Inside bar a favor de tendencia",
    "🅻 VWAP diario en tendencia",
-   "🅻 Ruptura del máximo/mínimo de ayer",
    "Holy Grail de Linda Raschke",
    "Double 7s de Connors",
    "Método de 3 velas de Connors",
@@ -385,11 +348,10 @@
    "Pocket pivot de Morales y Kacher",
    "Bow Tie de Dave Landry"
   ],
-  "entran": [
-   "Método de 3 velas de Connors",
-   "Bow Tie de Dave Landry"
-  ],
-  "salen": []
+  "entran": [],
+  "salen": [
+   "🅻 Ruptura del máximo/mínimo de ayer"
+  ]
  },
  "co": [
   {
@@ -437,6 +399,15 @@
     "Tendencia de Andreas Clenow|1798372800000"
    ],
    "t": 1798374007351
+  },
+  {
+   "dir": -1,
+   "nivel": 1,
+   "keys": [
+    "Tendencia de Andreas Clenow|1798426800000",
+    "Bandas de aceleración de Price Headley|1798426800000"
+   ],
+   "t": 1798427414689
   }
  ]
 }
