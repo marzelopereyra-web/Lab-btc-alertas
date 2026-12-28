@@ -24,7 +24,7 @@
   "Williams %R": "0",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
-  "TRIX": "0",
+  "TRIX": "1:1798488000000",
   "Aroon 25": "0",
   "Vortex 14": "1:1798480800000",
   "Ruptura de inside bar": "1:1798466400000",
@@ -73,7 +73,7 @@
   "Regla 5/20 de Donchian": "1:1798480800000",
   "Caja de Darvas": "-1:1798444800000",
   "Sistema de volatilidad de Wilder": "0",
-  "Sistema Impulse de Elder": "-1:1798484400000",
+  "Sistema Impulse de Elder": "1:1798488000000",
   "Índice de fuerza de Elder": "-1:1798452000000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -14,
+ "cons": 0,
+ "consDf": -4,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
