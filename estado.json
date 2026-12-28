@@ -23,8 +23,8 @@
   "CCI ±100": "0",
   "Williams %R": "0",
   "Chaikin Money Flow": "0",
-  "Awesome Oscillator": "0",
-  "TRIX": "0",
+  "Awesome Oscillator": "-1:1798419600000",
+  "TRIX": "-1:1798419600000",
   "Aroon 25": "-1:1798416000000",
   "Vortex 14": "0",
   "Ruptura de inside bar": "0",
@@ -39,7 +39,7 @@
   "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "0",
   "Harami con RSI extremo": "0",
-  "KST (Know Sure Thing)": "0",
+  "KST (Know Sure Thing)": "-1:1798419600000",
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "0",
   "Ruptura NR7": "0",
@@ -80,7 +80,7 @@
   "Rango de apertura de Toby Crabel": "0",
   "Formación 1-2-3 de Joe Ross": "0",
   "Alligator de Bill Williams": "0",
-  "Fractales de Bill Williams": "1:1798394400000",
+  "Fractales de Bill Williams": "-1:1798419600000",
   "RSI Laguerre de Ehlers": "0",
   "Índice de vigor relativo de Ehlers": "0",
   "Oscilador de momentum de Chande": "0",
@@ -94,7 +94,7 @@
   "TD Sequential (setup 9) de DeMark": "0",
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "1:1798416000000",
-  "Chandelier de Chuck LeBeau": "1:1798394400000",
+  "Chandelier de Chuck LeBeau": "-1:1798419600000",
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -13,
+ "consDf": -6,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -364,7 +364,7 @@
    "tp": 47225.6928,
    "lev": 5,
    "sent": 1798417031268,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -376,7 +376,7 @@
    "tp": 47225.6928,
    "lev": 5,
    "sent": 1798417031269,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
