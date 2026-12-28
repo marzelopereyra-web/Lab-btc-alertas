@@ -16,7 +16,7 @@
   "Rebote en Bandas de Bollinger": "1:1798437600000",
   "Ruptura de Bandas de Bollinger": "0",
   "Squeeze de Bollinger/Keltner": "0",
-  "Ruptura del canal de Keltner": "0",
+  "Ruptura del canal de Keltner": "-1:1798455600000",
   "Tortugas 20 velas (Donchian)": "-1:1798444800000",
   "Tortugas 55 velas (Donchian)": "-1:1798444800000",
   "Parabolic SAR": "0",
@@ -95,7 +95,7 @@
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "0",
   "Chandelier de Chuck LeBeau": "0",
-  "Curva de Coppock": "0",
+  "Curva de Coppock": "1:1798455600000",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "-1:1798444800000",
   "Gann HiLo Activator": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -5,
+ "cons": 0,
+ "consDf": 1,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -389,6 +389,18 @@
    "lev": 5,
    "sent": 1798445383954,
    "upd": true
+  },
+  {
+   "n": "Ruptura del canal de Keltner",
+   "m": "fx",
+   "et": 1798455600000,
+   "dir": -1,
+   "e": 48376.43,
+   "sl": 49343.9586,
+   "tp": 46441.3728,
+   "lev": 5,
+   "sent": 1798457469598,
+   "upd": false
   }
  ],
  "cal": {
