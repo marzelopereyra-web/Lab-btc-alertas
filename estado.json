@@ -6,7 +6,7 @@
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Cruce EMA 20/50": "0",
-  "Retroceso a EMA 20 con tendencia EMA 200": "0",
+  "Retroceso a EMA 20 con tendencia EMA 200": "1:1798491600000",
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "-1:1798484400000",
   "RSI 30/70": "1:1798430400000",
@@ -22,7 +22,7 @@
   "Parabolic SAR": "0",
   "CCI ±100": "0",
   "Williams %R": "0",
-  "Chaikin Money Flow": "0",
+  "Chaikin Money Flow": "-1:1798491600000",
   "Awesome Oscillator": "0",
   "TRIX": "1:1798488000000",
   "Aroon 25": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 0,
- "consDf": 4,
+ "consDf": 3,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -341,6 +341,18 @@
    "lev": 5,
    "sent": 1798467849509,
    "upd": true
+  },
+  {
+   "n": "Retroceso a EMA 20 con tendencia EMA 200",
+   "m": "fx",
+   "et": 1798491600000,
+   "dir": 1,
+   "e": 48797.76,
+   "sl": 47821.8048,
+   "tp": 50749.6704,
+   "lev": 5,
+   "sent": 1798492821821,
+   "upd": false
   }
  ],
  "cal": {
