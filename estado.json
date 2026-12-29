@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 13,
+ "cons": 0,
+ "consDf": -3,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -388,7 +388,7 @@
    "tp": 46251.763199999994,
    "lev": 5,
    "sent": 1798582635923,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Método de 3 velas de Connors",
@@ -400,7 +400,7 @@
    "tp": 46251.763199999994,
    "lev": 5,
    "sent": 1798582635923,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
