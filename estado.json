@@ -25,7 +25,7 @@
   "Chaikin Money Flow": "1:1798502400000",
   "Awesome Oscillator": "0",
   "TRIX": "0",
-  "Aroon 25": "0",
+  "Aroon 25": "1:1798516800000",
   "Vortex 14": "0",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "-1:1798444800000",
@@ -54,7 +54,7 @@
   "🅻 Retroceso de RSI en tendencia": "0",
   "🅻 Inside bar a favor de tendencia": "0",
   "🅻 Rebote en la SMA 200": "0",
-  "🅻 VWAP diario en tendencia": "0",
+  "🅻 VWAP diario en tendencia": "1:1798516800000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
   "Ruptura de volatilidad de Larry Williams": "1:1798502400000",
   "Oops! de Larry Williams": "1:1798509600000",
@@ -72,9 +72,9 @@
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
   "Regla 5/20 de Donchian": "0",
   "Caja de Darvas": "1:1798502400000",
-  "Sistema de volatilidad de Wilder": "0",
-  "Sistema Impulse de Elder": "0",
-  "Índice de fuerza de Elder": "-1:1798452000000",
+  "Sistema de volatilidad de Wilder": "1:1798516800000",
+  "Sistema Impulse de Elder": "1:1798516800000",
+  "Índice de fuerza de Elder": "0",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -83,7 +83,7 @@
   "Fractales de Bill Williams": "1:1798502400000",
   "RSI Laguerre de Ehlers": "0",
   "Índice de vigor relativo de Ehlers": "-1:1798506000000",
-  "Oscilador de momentum de Chande": "0",
+  "Oscilador de momentum de Chande": "-1:1798513200000",
   "Punto pivote de Livermore": "1:1798502400000",
   "Etapa 2 de Stan Weinstein": "0",
   "Doji en las bandas (Nison)": "0",
@@ -91,7 +91,7 @@
   "Spring y upthrust de Wyckoff": "0",
   "Canal de Keltner original (1960)": "1:1798502400000",
   "Tendencia de Andreas Clenow": "0",
-  "TD Sequential (setup 9) de DeMark": "0",
+  "TD Sequential (setup 9) de DeMark": "-1:1798516800000",
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "-1:1798506000000",
   "Chandelier de Chuck LeBeau": "1:1798502400000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -37,
+ "cons": 1,
+ "consDf": 14,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -244,18 +244,6 @@
    "tp": 46568.8128,
    "lev": 5,
    "sent": 1798427414111,
-   "upd": true
-  },
-  {
-   "n": "Cruce EMA 20/50",
-   "m": "fx",
-   "et": 1798430400000,
-   "dir": -1,
-   "e": 48333.25,
-   "sl": 49299.915,
-   "tp": 46399.92,
-   "lev": 5,
-   "sent": 1798433952339,
    "upd": true
   },
   {
@@ -412,11 +400,23 @@
    "tp": 50772.436,
    "lev": 5,
    "sent": 1798511022625,
+   "upd": true
+  },
+  {
+   "n": "🅻 VWAP diario en tendencia",
+   "m": "fx",
+   "et": 1798516800000,
+   "dir": 1,
+   "e": 49192.95,
+   "sl": 48209.09099999999,
+   "tp": 51160.668,
+   "lev": 5,
+   "sent": 1798518437546,
    "upd": false
   }
  ],
  "cal": {
-  "dia": "28/12/2026",
+  "dia": "29/12/2026",
   "clave": "1h|4|1|75|true|100",
   "n": [
    "Cruce EMA 20/50",
@@ -445,20 +445,9 @@
    "Bow Tie de Dave Landry"
   ],
   "entran": [],
-  "salen": [
-   "🅻 Ruptura del máximo/mínimo de ayer"
-  ]
+  "salen": []
  },
  "co": [
-  {
-   "dir": -1,
-   "nivel": 1,
-   "keys": [
-    "Bandas de aceleración de Price Headley|1798257600000",
-    "🅻 Ruptura del máximo/mínimo de ayer|1798257600000"
-   ],
-   "t": 1798258459419
-  },
   {
    "dir": 1,
    "nivel": 2,
