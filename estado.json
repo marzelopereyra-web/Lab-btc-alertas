@@ -7,7 +7,7 @@
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "1:1798502400000",
-  "MACD cruce de señal": "-1:1798538400000",
+  "MACD cruce de señal": "0",
   "Giro del histograma MACD": "-1:1798484400000",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "1:1798531200000",
@@ -26,14 +26,14 @@
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "1:1798516800000",
-  "Vortex 14": "0",
+  "Vortex 14": "-1:1798542000000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "-1:1798444800000",
   "Reversión a la media (z-score 50)": "0",
   "Pivotes clásicos R1/S1": "0",
   "Transformada de Fisher": "0",
   "Triple pantalla de Elder": "0",
-  "MACD + filtro RSI": "-1:1798538400000",
+  "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "1:1798502400000",
   "Estrella de la mañana / de la tarde": "0",
@@ -46,7 +46,7 @@
   "Donchian con filtro Choppiness": "-1:1798444800000",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
-  "🅻 Retroceso a la media de Bollinger": "-1:1798538400000",
+  "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "0",
   "🅻 IBS con SMA 200": "1:1798506000000",
   "🅻 Ruptura de 50 velas con ADX": "-1:1798444800000",
@@ -70,11 +70,11 @@
   "R3 de Connors": "1:1798531200000",
   "RSI 25/75 de Connors": "1:1798531200000",
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
-  "Regla 5/20 de Donchian": "-1:1798538400000",
+  "Regla 5/20 de Donchian": "0",
   "Caja de Darvas": "-1:1798531200000",
   "Sistema de volatilidad de Wilder": "1:1798516800000",
   "Sistema Impulse de Elder": "-1:1798531200000",
-  "Índice de fuerza de Elder": "-1:1798534800000",
+  "Índice de fuerza de Elder": "0",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "-1:1798531200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -12,
+ "consDf": -11,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -403,18 +403,6 @@
    "upd": true
   },
   {
-   "n": "🅻 VWAP diario en tendencia",
-   "m": "fx",
-   "et": 1798516800000,
-   "dir": 1,
-   "e": 49192.95,
-   "sl": 48209.09099999999,
-   "tp": 51160.668,
-   "lev": 5,
-   "sent": 1798518437546,
-   "upd": true
-  },
-  {
    "n": "Stochastic Pop de Jake Bernstein",
    "m": "fx",
    "et": 1798520400000,
@@ -525,6 +513,15 @@
     "Bandas de aceleración de Price Headley|1798426800000"
    ],
    "t": 1798427414689
+  },
+  {
+   "dir": -1,
+   "nivel": 1,
+   "keys": [
+    "Tendencia de Andreas Clenow|1798542900000",
+    "Bandas de aceleración de Price Headley|1798542900000"
+   ],
+   "t": 1798543815967
   }
  ]
 }
