@@ -21,7 +21,7 @@
   "Tortugas 55 velas (Donchian)": "-1:1798444800000",
   "Parabolic SAR": "-1:1798531200000",
   "CCI ±100": "0",
-  "Williams %R": "0",
+  "Williams %R": "1:1798534800000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
   "TRIX": "0",
@@ -61,7 +61,7 @@
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "0",
+  "80-20 de Linda Raschke": "1:1798534800000",
   "The Anti de Linda Raschke": "0",
   "Connors RSI": "1:1798531200000",
   "Double 7s de Connors": "1:1798531200000",
@@ -74,7 +74,7 @@
   "Caja de Darvas": "-1:1798531200000",
   "Sistema de volatilidad de Wilder": "1:1798516800000",
   "Sistema Impulse de Elder": "-1:1798531200000",
-  "Índice de fuerza de Elder": "1:1798524000000",
+  "Índice de fuerza de Elder": "-1:1798534800000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "-1:1798531200000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -6,
+ "cons": 1,
+ "consDf": 11,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -448,7 +448,7 @@
    "tp": 50540.4536,
    "lev": 5,
    "sent": 1798532460402,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -460,7 +460,7 @@
    "tp": 46652.72639999999,
    "lev": 5,
    "sent": 1798532460402,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
