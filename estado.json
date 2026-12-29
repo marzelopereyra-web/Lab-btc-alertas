@@ -74,7 +74,7 @@
   "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "-1:1798567200000",
   "Sistema Impulse de Elder": "0",
-  "Índice de fuerza de Elder": "0",
+  "Índice de fuerza de Elder": "-1:1798578000000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "-1:1798574400000",
   "RSI Laguerre de Ehlers": "0",
-  "Índice de vigor relativo de Ehlers": "1:1798567200000",
+  "Índice de vigor relativo de Ehlers": "-1:1798578000000",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "1:1798502400000",
   "Etapa 2 de Stan Weinstein": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -20,
+ "consDf": -13,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -376,7 +376,7 @@
    "tp": 46027.488,
    "lev": 5,
    "sent": 1798576050752,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
