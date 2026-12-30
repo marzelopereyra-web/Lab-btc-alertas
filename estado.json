@@ -4,10 +4,10 @@
  ],
  "offset": 145296287,
  "pos": {
-  "Cruce dorado / de la muerte (SMA 50/200)": "0",
-  "Cruce EMA 20/50": "1:1798646400000",
+  "Cruce dorado / de la muerte (SMA 50/200)": "-1:1798657200000",
+  "Cruce EMA 20/50": "-1:1798657200000",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
-  "MACD cruce de señal": "0",
+  "MACD cruce de señal": "-1:1798657200000",
   "Giro del histograma MACD": "-1:1798603200000",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
@@ -33,7 +33,7 @@
   "Pivotes clásicos R1/S1": "0",
   "Transformada de Fisher": "0",
   "Triple pantalla de Elder": "0",
-  "MACD + filtro RSI": "0",
+  "MACD + filtro RSI": "-1:1798657200000",
   "Supertrend + EMA 200": "1:1798642800000",
   "RSI 50 + EMA 200": "1:1798502400000",
   "Estrella de la mañana / de la tarde": "0",
@@ -50,7 +50,7 @@
   "🅻 Tres velas en contra en tendencia": "0",
   "🅻 IBS con SMA 200": "0",
   "🅻 Ruptura de 50 velas con ADX": "0",
-  "🅻 MACD + EMA 200": "0",
+  "🅻 MACD + EMA 200": "-1:1798657200000",
   "🅻 Retroceso de RSI en tendencia": "0",
   "🅻 Inside bar a favor de tendencia": "0",
   "🅻 Rebote en la SMA 200": "-1:1798603200000",
@@ -89,7 +89,7 @@
   "Doji en las bandas (Nison)": "0",
   "Teoría de Dow": "0",
   "Spring y upthrust de Wyckoff": "0",
-  "Canal de Keltner original (1960)": "1:1798642800000",
+  "Canal de Keltner original (1960)": "-1:1798657200000",
   "Tendencia de Andreas Clenow": "0",
   "TD Sequential (setup 9) de DeMark": "0",
   "Segunda entrada H2/L2 de Al Brooks": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -28,
+ "consDf": -32,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -365,6 +365,18 @@
    "lev": 5,
    "sent": 1798653739733,
    "upd": true
+  },
+  {
+   "n": "Cruce EMA 20/50",
+   "m": "fx",
+   "et": 1798657200000,
+   "dir": -1,
+   "e": 48279.26,
+   "sl": 49244.8452,
+   "tp": 46348.0896,
+   "lev": 5,
+   "sent": 1798659326048,
+   "upd": false
   }
  ],
  "cal": {
