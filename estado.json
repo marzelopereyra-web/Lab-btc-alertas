@@ -24,7 +24,7 @@
   "Williams %R": "1:1798534800000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
-  "TRIX": "0",
+  "TRIX": "1:1798614000000",
   "Aroon 25": "0",
   "Vortex 14": "1:1798610400000",
   "Ruptura de inside bar": "0",
@@ -57,12 +57,12 @@
   "🅻 VWAP diario en tendencia": "1:1798610400000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
   "Ruptura de volatilidad de Larry Williams": "1:1798610400000",
-  "Oops! de Larry Williams": "0",
+  "Oops! de Larry Williams": "-1:1798614000000",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
-  "80-20 de Linda Raschke": "0",
-  "The Anti de Linda Raschke": "0",
+  "80-20 de Linda Raschke": "-1:1798614000000",
+  "The Anti de Linda Raschke": "1:1798614000000",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 32,
+ "consDf": 21,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -316,7 +316,7 @@
    "tp": 50730.784,
    "lev": 5,
    "sent": 1798611899689,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Retroceso de Fibonacci 61,8%",
@@ -328,7 +328,7 @@
    "tp": 50730.784,
    "lev": 5,
    "sent": 1798611899689,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 VWAP diario en tendencia",
@@ -340,7 +340,7 @@
    "tp": 50730.784,
    "lev": 5,
    "sent": 1798611899689,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -352,7 +352,7 @@
    "tp": 50730.784,
    "lev": 5,
    "sent": 1798611899690,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
