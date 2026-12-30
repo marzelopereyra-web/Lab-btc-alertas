@@ -82,7 +82,7 @@
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "1:1798642800000",
   "RSI Laguerre de Ehlers": "-1:1798603200000",
-  "Índice de vigor relativo de Ehlers": "0",
+  "Índice de vigor relativo de Ehlers": "-1:1798650000000",
   "Oscilador de momentum de Chande": "0",
   "Punto pivote de Livermore": "1:1798502400000",
   "Etapa 2 de Stan Weinstein": "0",
@@ -95,7 +95,7 @@
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "-1:1798624800000",
   "Chandelier de Chuck LeBeau": "0",
-  "Curva de Coppock": "0",
+  "Curva de Coppock": "-1:1798650000000",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "0",
   "Gann HiLo Activator": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "1:1798642800000"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 8,
+ "cons": 0,
+ "consDf": 1,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
