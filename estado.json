@@ -70,7 +70,7 @@
   "R3 de Connors": "0",
   "RSI 25/75 de Connors": "0",
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
-  "Regla 5/20 de Donchian": "0",
+  "Regla 5/20 de Donchian": "-1:1798664400000",
   "Caja de Darvas": "-1:1798653600000",
   "Sistema de volatilidad de Wilder": "1:1798642800000",
   "Sistema Impulse de Elder": "-1:1798653600000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "1:1798642800000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -27,
+ "cons": 1,
+ "consDf": 28,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
