@@ -26,7 +26,7 @@
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "0",
-  "Vortex 14": "0",
+  "Vortex 14": "-1:1798660800000",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
@@ -77,7 +77,7 @@
   "Índice de fuerza de Elder": "1:1798646400000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
-  "Rango de apertura de Toby Crabel": "0",
+  "Rango de apertura de Toby Crabel": "1:1798660800000",
   "Formación 1-2-3 de Joe Ross": "1:1798502400000",
   "Alligator de Bill Williams": "0",
   "Fractales de Bill Williams": "-1:1798653600000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -32,
+ "consDf": -20,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -376,7 +376,7 @@
    "tp": 46348.0896,
    "lev": 5,
    "sent": 1798659326048,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
