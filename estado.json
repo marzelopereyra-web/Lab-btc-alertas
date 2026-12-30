@@ -5,7 +5,7 @@
  "offset": 145296287,
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
-  "Cruce EMA 20/50": "0",
+  "Cruce EMA 20/50": "1:1798646400000",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "0",
   "Giro del histograma MACD": "-1:1798603200000",
@@ -31,17 +31,17 @@
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
   "Pivotes clásicos R1/S1": "0",
-  "Transformada de Fisher": "-1:1798642800000",
+  "Transformada de Fisher": "0",
   "Triple pantalla de Elder": "0",
   "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "1:1798642800000",
   "RSI 50 + EMA 200": "1:1798502400000",
   "Estrella de la mañana / de la tarde": "0",
-  "Pauta penetrante / nube oscura": "0",
+  "Pauta penetrante / nube oscura": "-1:1798646400000",
   "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "-1:1798606800000",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "-1:1798646400000",
   "Ruptura NR7": "0",
   "Donchian con filtro Choppiness": "1:1798642800000",
   "🅻 Estocástico + EMA 50": "0",
@@ -74,7 +74,7 @@
   "Caja de Darvas": "1:1798642800000",
   "Sistema de volatilidad de Wilder": "1:1798642800000",
   "Sistema Impulse de Elder": "1:1798642800000",
-  "Índice de fuerza de Elder": "0",
+  "Índice de fuerza de Elder": "1:1798646400000",
   "Método II de Bollinger (%b + MFI)": "0",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 17,
+ "consDf": 11,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -268,7 +268,7 @@
    "tp": 50856.0624,
    "lev": 5,
    "sent": 1798643832325,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Transformada de Fisher",
@@ -280,7 +280,7 @@
    "tp": 46944.05759999999,
    "lev": 5,
    "sent": 1798643832325,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Supertrend + EMA 200",
@@ -292,7 +292,7 @@
    "tp": 50856.0624,
    "lev": 5,
    "sent": 1798643832325,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Donchian con filtro Choppiness",
@@ -304,7 +304,7 @@
    "tp": 50856.0624,
    "lev": 5,
    "sent": 1798643832326,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -316,7 +316,7 @@
    "tp": 50856.0624,
    "lev": 5,
    "sent": 1798643832326,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -328,7 +328,7 @@
    "tp": 50856.0624,
    "lev": 5,
    "sent": 1798643832326,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Bow Tie de Dave Landry",
@@ -340,6 +340,18 @@
    "tp": 50856.0624,
    "lev": 5,
    "sent": 1798643832327,
+   "upd": true
+  },
+  {
+   "n": "Cruce EMA 20/50",
+   "m": "fx",
+   "et": 1798646400000,
+   "dir": 1,
+   "e": 48870.84,
+   "sl": 47893.4232,
+   "tp": 50825.673599999995,
+   "lev": 5,
+   "sent": 1798646427181,
    "upd": false
   }
  ],
