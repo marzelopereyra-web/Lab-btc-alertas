@@ -1,12 +1,14 @@
-// Prueba de fuentes de datos para otros mercados (oro, petróleo, índices, acciones, divisas).
-const H={'user-agent':'Mozilla/5.0',origin:'null'};
-async function g(n,u,f){try{const r=await fetch(u,{headers:H,signal:AbortSignal.timeout(20000)});const t=await r.text();let x;try{x=f(JSON.parse(t))}catch(e){x=t.slice(0,150)}console.log('##',n,r.status,'CORS',r.headers.get('access-control-allow-origin'),x)}catch(e){console.log('##',n,'ERR',e.message)}}
-const nc=/^(XA|XPT|XPD|CL|BZ|NG|NATGAS|COPPER|HG|SPX|SPY|QQQ|NDX|NAS|US|DAX|GER|EWG|JP|EUR|GBP|JPY|TSLA|NVDA|AAPL|MSFT|META|AMZN|GOOG|WTI|BRENT|USO|DJ|DIA|IWM|CORN|WHEAT|SOY|COFFEE|COCOA|SUGAR|HK|KR|CORE)/;
-await g('fapi info','https://fapi.binance.com/fapi/v1/exchangeInfo',j=>j.symbols.filter(s=>s.contractType!=='PERPETUAL'||s.underlyingType!=='COIN').map(s=>[s.symbol,s.underlyingType,s.status,new Date(s.onboardDate).toISOString().slice(0,10)].join(':')).join(' '));
-await g('fapi XAU','https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1h&limit=2',j=>JSON.stringify(j));
-await g('spot PAXG','https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=2',j=>JSON.stringify(j).slice(0,200));
-await g('okx','https://www.okx.com/api/v5/public/instruments?instType=SWAP',j=>j.data.filter(s=>nc.test(s.instId)||(s.instCategory&&s.instCategory!=='1')).map(s=>s.instId+':'+s.instCategory+':'+new Date(+s.listTime).toISOString().slice(0,10)).join(' '));
-await g('okx XAU','https://www.okx.com/api/v5/market/candles?instId=XAU-USDT-SWAP&bar=1H&limit=2',j=>JSON.stringify(j));
-await g('bybit','https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000',j=>j.result.list.filter(s=>nc.test(s.symbol)).map(s=>s.symbol+':'+new Date(+s.launchTime).toISOString().slice(0,10)).join(' '));
-await g('bybit XAU','https://api.bybit.com/v5/market/kline?category=linear&symbol=XAUUSDT&interval=60&limit=2',j=>JSON.stringify(j));
-for(const s of ['GC=F','SI=F','CL=F','ES=F','NQ=F','^GDAXI','EURUSD=X','ZW=F','ZS=F','CT=F','KC=F','NG=F','HG=F','ZB=F','YM=F','JPY=X','NVDA','BTC-USD'])await g('yahoo '+s,`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1h&range=730d`,j=>{const r=j.chart.result[0];return r.timestamp.length+' velas desde '+new Date(r.timestamp[0]*1e3).toISOString()});
+// Qué fuentes de precios de otros mercados se pueden leer desde un navegador (CORS) y qué ofrecen.
+import {execFileSync} from 'node:child_process';
+function c(n,u,body,f){try{const a=['-sS','-m','20','-D','-','-o','/tmp/b','-H','Origin: null','-H','User-Agent: Mozilla/5.0',...(body?['-X','POST','-H','Content-Type: application/json','-d',JSON.stringify(body)]:[]),u];const h=execFileSync('curl',a).toString();const t=execFileSync('cat',['/tmp/b'],{maxBuffer:1e9}).toString();let x;try{x=f(JSON.parse(t))}catch(e){x=t.slice(0,120)}console.log('##',n,(h.match(/HTTP\S* \d+/g)||[]).at(-1),'CORS',(h.match(/access-control-allow-origin: .*/i)||['no'])[0].trim(),x)}catch(e){console.log('##',n,'ERR',e.message.slice(0,100))}}
+const n=j=>JSON.stringify(j).slice(0,160);
+c('okx','https://www.okx.com/api/v5/market/candles?instId=XAU-USDT-SWAP&bar=1H&limit=2',null,n);
+c('kraken xStocks','https://api.kraken.com/0/public/AssetPairs?aclass_base=tokenized_asset',null,j=>Object.keys(j.result).filter(x=>/SPY|QQQ|NVDA|GLD|TSLA|USO/.test(x)).join(' '));
+c('kraken fx','https://api.kraken.com/0/public/OHLC?pair=EURUSD&interval=60',null,j=>JSON.stringify(j).slice(0,120));
+c('gate','https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=XAU_USDT&interval=1h&limit=2',null,n);
+c('bitget','https://api.bitget.com/api/v2/mix/market/candles?symbol=XAUUSDT&productType=usdt-futures&granularity=1H&limit=2',null,n);
+c('mexc','https://contract.mexc.com/api/v1/contract/kline/XAU_USDT?interval=Min60',null,n);
+c('hl dexs','https://api.hyperliquid.xyz/info',{type:'perpDexs'},j=>j.map(x=>x&&x.name).join(' '));
+for(const d of ['xyz','flx','km','cash','vntl'])c('hl '+d,'https://api.hyperliquid.xyz/info',{type:'metaAndAssetCtxs',dex:d},j=>j[0].universe.map((x,i)=>x.name+(x.isDelisted?'(X)':'')+':'+Math.round(j[1][i].dayNtlVlm/1e6)+'M').join(' '));
+const now=Date.now();
+for(const k of ['GOLD','CL','SP500','XYZ100','EUR','NVDA','GER40','COPPER'])for(const iv of ['1h','1d'])c('hl vela '+k+iv,'https://api.hyperliquid.xyz/info',{type:'candleSnapshot',req:{coin:'xyz:'+k,interval:iv,startTime:now-400*864e5,endTime:now}},j=>j.length+' desde '+new Date(j[0].t).toISOString()+' '+JSON.stringify(j.at(-1)));
