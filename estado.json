@@ -20,7 +20,7 @@
   "Tortugas 20 velas (Donchian)": "1:1798502400000",
   "Tortugas 55 velas (Donchian)": "0",
   "Parabolic SAR": "1:1798610400000",
-  "CCI ±100": "1:1798610400000",
+  "CCI ±100": "-1:1798635600000",
   "Williams %R": "-1:1798617600000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "1:1798621200000",
@@ -62,14 +62,14 @@
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
   "80-20 de Linda Raschke": "-1:1798614000000",
-  "The Anti de Linda Raschke": "1:1798614000000",
+  "The Anti de Linda Raschke": "-1:1798635600000",
   "Connors RSI": "0",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "0",
   "Método de 3 velas de Connors": "0",
   "R3 de Connors": "0",
   "RSI 25/75 de Connors": "0",
-  "Tendencia de Ed Seykota (EMA 15/150)": "0",
+  "Tendencia de Ed Seykota (EMA 15/150)": "1:1798635600000",
   "Regla 5/20 de Donchian": "1:1798610400000",
   "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "-1:1798567200000",
@@ -79,7 +79,7 @@
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "1:1798610400000",
   "Formación 1-2-3 de Joe Ross": "1:1798502400000",
-  "Alligator de Bill Williams": "0",
+  "Alligator de Bill Williams": "1:1798635600000",
   "Fractales de Bill Williams": "1:1798610400000",
   "RSI Laguerre de Ehlers": "-1:1798603200000",
   "Índice de vigor relativo de Ehlers": "-1:1798628400000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 20,
+ "consDf": 9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -328,7 +328,7 @@
    "tp": 46784.803199999995,
    "lev": 5,
    "sent": 1798634543825,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
