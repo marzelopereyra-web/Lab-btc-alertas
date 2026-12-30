@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -17,
+ "consDf": -16,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -126,30 +126,6 @@
   "🅻 Rebote en la SMA 200": "0"
  },
  "seg": [
-  {
-   "n": "Caja de Darvas",
-   "m": "fx",
-   "et": 1798416000000,
-   "dir": -1,
-   "e": 49193.43,
-   "sl": 50177.2986,
-   "tp": 47225.6928,
-   "lev": 5,
-   "sent": 1798417031268,
-   "upd": true
-  },
-  {
-   "n": "Pocket pivot de Morales y Kacher",
-   "m": "fx",
-   "et": 1798416000000,
-   "dir": -1,
-   "e": 49193.43,
-   "sl": 50177.2986,
-   "tp": 47225.6928,
-   "lev": 5,
-   "sent": 1798417031269,
-   "upd": true
-  },
   {
    "n": "Ruptura de Bandas de Bollinger",
    "m": "fx",
