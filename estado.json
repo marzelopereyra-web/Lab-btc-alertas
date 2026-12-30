@@ -22,7 +22,7 @@
   "Parabolic SAR": "1:1798585200000",
   "CCI ±100": "1:1798556400000",
   "Williams %R": "1:1798534800000",
-  "Chaikin Money Flow": "0",
+  "Chaikin Money Flow": "1:1798599600000",
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "0",
@@ -31,7 +31,7 @@
   "Ruptura con volumen": "-1:1798444800000",
   "Reversión a la media (z-score 50)": "0",
   "Pivotes clásicos R1/S1": "0",
-  "Transformada de Fisher": "1:1798567200000",
+  "Transformada de Fisher": "0",
   "Triple pantalla de Elder": "0",
   "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "0",
@@ -57,7 +57,7 @@
   "🅻 VWAP diario en tendencia": "1:1798516800000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
   "Ruptura de volatilidad de Larry Williams": "1:1798581600000",
-  "Oops! de Larry Williams": "-1:1798596000000",
+  "Oops! de Larry Williams": "1:1798599600000",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
   "Turtle Soup de Raschke y Connors": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798444800000"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 5,
+ "cons": -1,
+ "consDf": -16,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -126,90 +126,6 @@
   "🅻 Rebote en la SMA 200": "0"
  },
  "seg": [
-  {
-   "n": "Ruptura de Bandas de Bollinger",
-   "m": "fx",
-   "et": 1798423200000,
-   "dir": -1,
-   "e": 48659.04,
-   "sl": 49632.2208,
-   "tp": 46712.6784,
-   "lev": 5,
-   "sent": 1798424486310,
-   "upd": true
-  },
-  {
-   "n": "Ruptura del canal de Keltner",
-   "m": "fx",
-   "et": 1798423200000,
-   "dir": -1,
-   "e": 48659.04,
-   "sl": 49632.2208,
-   "tp": 46712.6784,
-   "lev": 5,
-   "sent": 1798424486311,
-   "upd": true
-  },
-  {
-   "n": "🅻 Inside bar a favor de tendencia",
-   "m": "fx",
-   "et": 1798423200000,
-   "dir": -1,
-   "e": 48659.04,
-   "sl": 49632.2208,
-   "tp": 46712.6784,
-   "lev": 5,
-   "sent": 1798424486311,
-   "upd": true
-  },
-  {
-   "n": "🅻 Ruptura del máximo/mínimo de ayer",
-   "m": "fx",
-   "et": 1798423200000,
-   "dir": -1,
-   "e": 48659.04,
-   "sl": 49632.2208,
-   "tp": 46712.6784,
-   "lev": 5,
-   "sent": 1798424486312,
-   "upd": true
-  },
-  {
-   "n": "Caja de Darvas",
-   "m": "fx",
-   "et": 1798423200000,
-   "dir": -1,
-   "e": 48659.04,
-   "sl": 49632.2208,
-   "tp": 46712.6784,
-   "lev": 5,
-   "sent": 1798424486313,
-   "upd": true
-  },
-  {
-   "n": "Barra de retroceso de Rob Hoffman",
-   "m": "fx",
-   "et": 1798423200000,
-   "dir": -1,
-   "e": 48659.04,
-   "sl": 49632.2208,
-   "tp": 46712.6784,
-   "lev": 5,
-   "sent": 1798424486313,
-   "upd": true
-  },
-  {
-   "n": "Pocket pivot de Morales y Kacher",
-   "m": "fx",
-   "et": 1798423200000,
-   "dir": -1,
-   "e": 48659.04,
-   "sl": 49632.2208,
-   "tp": 46712.6784,
-   "lev": 5,
-   "sent": 1798424486314,
-   "upd": true
-  },
   {
    "n": "Donchian con filtro Choppiness",
    "m": "fx",
@@ -400,7 +316,7 @@
    "tp": 46297.584,
    "lev": 5,
    "sent": 1798597207656,
-   "upd": false
+   "upd": true
   },
   {
    "n": "🅻 Retroceso a la media de Bollinger",
@@ -412,30 +328,32 @@
    "tp": 46297.584,
    "lev": 5,
    "sent": 1798597207657,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
-  "dia": "29/12/2026",
+  "dia": "30/12/2026",
   "clave": "1h|4|1|75|true|100",
   "n": [
    "Cruce EMA 20/50",
    "Retroceso a EMA 20 con tendencia EMA 200",
    "Ruptura de Bandas de Bollinger",
    "Ruptura del canal de Keltner",
+   "Aroon 25",
    "Ruptura con volumen",
    "Reversión a la media (z-score 50)",
    "Pivotes clásicos R1/S1",
+   "Transformada de Fisher",
    "Supertrend + EMA 200",
    "RSI 50 + EMA 200",
    "Donchian con filtro Choppiness",
+   "🅻 Retroceso de Fibonacci 61,8%",
    "🅻 Retroceso a la media de Bollinger",
    "🅻 IBS con SMA 200",
    "🅻 Inside bar a favor de tendencia",
    "🅻 VWAP diario en tendencia",
    "Holy Grail de Linda Raschke",
    "Double 7s de Connors",
-   "Método de 3 velas de Connors",
    "Caja de Darvas",
    "Método II de Bollinger (%b + MFI)",
    "Segunda entrada H2/L2 de Al Brooks",
@@ -444,8 +362,14 @@
    "Pocket pivot de Morales y Kacher",
    "Bow Tie de Dave Landry"
   ],
-  "entran": [],
-  "salen": []
+  "entran": [
+   "Aroon 25",
+   "Transformada de Fisher",
+   "🅻 Retroceso de Fibonacci 61,8%"
+  ],
+  "salen": [
+   "Método de 3 velas de Connors"
+  ]
  },
  "co": [
   {
