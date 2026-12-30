@@ -5,21 +5,21 @@
  "offset": 145296287,
  "pos": {
   "Cruce dorado / de la muerte (SMA 50/200)": "0",
-  "Cruce EMA 20/50": "1:1798671600000",
+  "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
-  "MACD cruce de señal": "1:1798671600000",
+  "MACD cruce de señal": "0",
   "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
   "RSI estocástico": "0",
   "Estocástico 14,3,3": "0",
   "Rebote en Bandas de Bollinger": "0",
-  "Ruptura de Bandas de Bollinger": "1:1798671600000",
+  "Ruptura de Bandas de Bollinger": "0",
   "Squeeze de Bollinger/Keltner": "0",
-  "Ruptura del canal de Keltner": "1:1798671600000",
-  "Tortugas 20 velas (Donchian)": "1:1798671600000",
-  "Tortugas 55 velas (Donchian)": "1:1798671600000",
-  "Parabolic SAR": "1:1798671600000",
+  "Ruptura del canal de Keltner": "0",
+  "Tortugas 20 velas (Donchian)": "0",
+  "Tortugas 55 velas (Donchian)": "0",
+  "Parabolic SAR": "0",
   "CCI ±100": "0",
   "Williams %R": "0",
   "Chaikin Money Flow": "0",
@@ -28,35 +28,35 @@
   "Aroon 25": "0",
   "Vortex 14": "0",
   "Ruptura de inside bar": "0",
-  "Ruptura con volumen": "1:1798671600000",
+  "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
-  "Pivotes clásicos R1/S1": "1:1798671600000",
+  "Pivotes clásicos R1/S1": "0",
   "Transformada de Fisher": "0",
   "Triple pantalla de Elder": "0",
-  "MACD + filtro RSI": "1:1798671600000",
+  "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "0",
   "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "0",
-  "Schaff Trend Cycle": "1:1798671600000",
+  "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "0",
   "Ruptura NR7": "0",
-  "Donchian con filtro Choppiness": "1:1798671600000",
+  "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
   "🅻 Tres velas en contra en tendencia": "0",
   "🅻 IBS con SMA 200": "0",
-  "🅻 Ruptura de 50 velas con ADX": "1:1798671600000",
+  "🅻 Ruptura de 50 velas con ADX": "0",
   "🅻 MACD + EMA 200": "0",
   "🅻 Retroceso de RSI en tendencia": "0",
   "🅻 Inside bar a favor de tendencia": "0",
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "0",
-  "🅻 Ruptura del máximo/mínimo de ayer": "1:1798671600000",
-  "Ruptura de volatilidad de Larry Williams": "1:1798671600000",
+  "🅻 Ruptura del máximo/mínimo de ayer": "0",
+  "Ruptura de volatilidad de Larry Williams": "0",
   "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
@@ -70,8 +70,8 @@
   "R3 de Connors": "0",
   "RSI 25/75 de Connors": "0",
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
-  "Regla 5/20 de Donchian": "1:1798671600000",
-  "Caja de Darvas": "1:1798671600000",
+  "Regla 5/20 de Donchian": "0",
+  "Caja de Darvas": "0",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "0",
   "Índice de fuerza de Elder": "0",
@@ -80,16 +80,16 @@
   "Rango de apertura de Toby Crabel": "0",
   "Formación 1-2-3 de Joe Ross": "0",
   "Alligator de Bill Williams": "0",
-  "Fractales de Bill Williams": "1:1798671600000",
+  "Fractales de Bill Williams": "0",
   "RSI Laguerre de Ehlers": "0",
-  "Índice de vigor relativo de Ehlers": "1:1798671600000",
+  "Índice de vigor relativo de Ehlers": "0",
   "Oscilador de momentum de Chande": "0",
-  "Punto pivote de Livermore": "1:1798671600000",
+  "Punto pivote de Livermore": "0",
   "Etapa 2 de Stan Weinstein": "0",
   "Doji en las bandas (Nison)": "0",
   "Teoría de Dow": "0",
   "Spring y upthrust de Wyckoff": "0",
-  "Canal de Keltner original (1960)": "1:1798671600000",
+  "Canal de Keltner original (1960)": "0",
   "Tendencia de Andreas Clenow": "0",
   "TD Sequential (setup 9) de DeMark": "0",
   "Segunda entrada H2/L2 de Al Brooks": "0",
@@ -101,9 +101,9 @@
   "Gann HiLo Activator": "0",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
-  "Pocket pivot de Morales y Kacher": "1:1798671600000",
-  "Dual Thrust de Michael Chalek": "1:1798671600000",
-  "Bow Tie de Dave Landry": "1:1798671600000"
+  "Pocket pivot de Morales y Kacher": "0",
+  "Dual Thrust de Michael Chalek": "0",
+  "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
  "cons": 1,
@@ -328,7 +328,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631385,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Ruptura de Bandas de Bollinger",
@@ -340,7 +340,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631385,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Ruptura del canal de Keltner",
@@ -352,7 +352,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631385,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Ruptura con volumen",
@@ -364,7 +364,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631386,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pivotes clásicos R1/S1",
@@ -376,7 +376,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631386,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Donchian con filtro Choppiness",
@@ -388,7 +388,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631386,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -400,7 +400,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631386,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -412,7 +412,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631387,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Bow Tie de Dave Landry",
@@ -424,7 +424,7 @@
    "tp": 51841.348,
    "lev": 5,
    "sent": 1798672631387,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
