@@ -7,7 +7,7 @@
   "Cruce dorado / de la muerte (SMA 50/200)": "1:1798693200000",
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
-  "MACD cruce de señal": "0",
+  "MACD cruce de señal": "-1:1798722000000",
   "Giro del histograma MACD": "0",
   "RSI 30/70": "-1:1798700400000",
   "RSI-2 de Connors": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 15,
+ "consDf": 5,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
