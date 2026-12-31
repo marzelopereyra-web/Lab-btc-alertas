@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -16,
+ "consDf": -20,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -364,7 +364,7 @@
    "tp": 51240.73760000001,
    "lev": 5,
    "sent": 1798759641240,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
