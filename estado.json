@@ -31,7 +31,7 @@
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "-1:1798700400000",
   "Pivotes clásicos R1/S1": "0",
-  "Transformada de Fisher": "0",
+  "Transformada de Fisher": "-1:1798707600000",
   "Triple pantalla de Elder": "0",
   "MACD + filtro RSI": "0",
   "Supertrend + EMA 200": "0",
@@ -56,7 +56,7 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "1:1798686000000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "1:1798704000000",
+  "Ruptura de volatilidad de Larry Williams": "-1:1798707600000",
   "Oops! de Larry Williams": "1:1798704000000",
   "Smash Day de Larry Williams": "0",
   "Holy Grail de Linda Raschke": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 12,
+ "consDf": 10,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -316,6 +316,18 @@
    "tp": 53194.08640000001,
    "lev": 5,
    "sent": 1798705912713,
+   "upd": true
+  },
+  {
+   "n": "Transformada de Fisher",
+   "m": "fx",
+   "et": 1798707600000,
+   "dir": -1,
+   "e": 51026.82,
+   "sl": 52047.356400000004,
+   "tp": 48985.7472,
+   "lev": 5,
+   "sent": 1798708731093,
    "upd": false
   }
  ],
