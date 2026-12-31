@@ -11,8 +11,8 @@
   "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "1:1798736400000",
-  "RSI estocástico": "1:1798740000000",
-  "Estocástico 14,3,3": "0",
+  "RSI estocástico": "0",
+  "Estocástico 14,3,3": "1:1798743600000",
   "Rebote en Bandas de Bollinger": "0",
   "Ruptura de Bandas de Bollinger": "-1:1798736400000",
   "Squeeze de Bollinger/Keltner": "0",
@@ -23,7 +23,7 @@
   "CCI ±100": "0",
   "Williams %R": "0",
   "Chaikin Money Flow": "0",
-  "Awesome Oscillator": "0",
+  "Awesome Oscillator": "-1:1798743600000",
   "TRIX": "-1:1798736400000",
   "Aroon 25": "0",
   "Vortex 14": "0",
@@ -75,7 +75,7 @@
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "0",
   "Índice de fuerza de Elder": "0",
-  "Método II de Bollinger (%b + MFI)": "0",
+  "Método II de Bollinger (%b + MFI)": "-1:1798743600000",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
   "Formación 1-2-3 de Joe Ross": "0",
@@ -329,6 +329,18 @@
    "lev": 5,
    "sent": 1798738289391,
    "upd": true
+  },
+  {
+   "n": "Método II de Bollinger (%b + MFI)",
+   "m": "fx",
+   "et": 1798743600000,
+   "dir": -1,
+   "e": 49218.62,
+   "sl": 50202.9924,
+   "tp": 47249.8752,
+   "lev": 5,
+   "sent": 1798745391808,
+   "upd": false
   }
  ],
  "cal": {
