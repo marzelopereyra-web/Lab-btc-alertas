@@ -13,7 +13,7 @@
   "RSI-2 de Connors": "0",
   "RSI estocástico": "-1:1798686000000",
   "Estocástico 14,3,3": "-1:1798686000000",
-  "Rebote en Bandas de Bollinger": "0",
+  "Rebote en Bandas de Bollinger": "-1:1798689600000",
   "Ruptura de Bandas de Bollinger": "0",
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -7,
+ "cons": 1,
+ "consDf": 10,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
