@@ -11,7 +11,7 @@
   "Giro del histograma MACD": "0",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "1:1798736400000",
-  "RSI estocástico": "0",
+  "RSI estocástico": "1:1798740000000",
   "Estocástico 14,3,3": "0",
   "Rebote en Bandas de Bollinger": "0",
   "Ruptura de Bandas de Bollinger": "-1:1798736400000",
@@ -97,7 +97,7 @@
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "0",
   "Stochastic Pop de Jake Bernstein": "0",
-  "Bandas de aceleración de Price Headley": "0",
+  "Bandas de aceleración de Price Headley": "-1:1798740000000",
   "Gann HiLo Activator": "0",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
@@ -280,7 +280,7 @@
    "tp": 47222.1696,
    "lev": 5,
    "sent": 1798738289388,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Holy Grail de Linda Raschke",
@@ -292,7 +292,7 @@
    "tp": 47222.1696,
    "lev": 5,
    "sent": 1798738289389,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Double 7s de Connors",
@@ -304,7 +304,7 @@
    "tp": 51157.3504,
    "lev": 5,
    "sent": 1798738289389,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -316,7 +316,7 @@
    "tp": 47222.1696,
    "lev": 5,
    "sent": 1798738289390,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -328,7 +328,7 @@
    "tp": 47222.1696,
    "lev": 5,
    "sent": 1798738289391,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
