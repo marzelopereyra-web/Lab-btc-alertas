@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": -2,
+ "cons": -1,
+ "consDf": -5,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -364,7 +364,7 @@
    "tp": 47099.376,
    "lev": 5,
    "sent": 1798816580798,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Donchian con filtro Choppiness",
@@ -376,7 +376,7 @@
    "tp": 47099.376,
    "lev": 5,
    "sent": 1798816580799,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -388,7 +388,7 @@
    "tp": 47099.376,
    "lev": 5,
    "sent": 1798816580799,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -400,7 +400,7 @@
    "tp": 47099.376,
    "lev": 5,
    "sent": 1798816580799,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
