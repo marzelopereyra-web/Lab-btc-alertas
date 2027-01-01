@@ -26,7 +26,7 @@
   "Awesome Oscillator": "-1:1798743600000",
   "TRIX": "-1:1798736400000",
   "Aroon 25": "-1:1798765200000",
-  "Vortex 14": "-1:1798808400000",
+  "Vortex 14": "1:1798812000000",
   "Ruptura de inside bar": "1:1798747200000",
   "Ruptura con volumen": "0",
   "Reversión a la media (z-score 50)": "0",
@@ -56,7 +56,7 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "1:1798772400000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "-1:1798804800000",
+  "Ruptura de volatilidad de Larry Williams": "1:1798812000000",
   "Oops! de Larry Williams": "-1:1798776000000",
   "Smash Day de Larry Williams": "1:1798772400000",
   "Holy Grail de Linda Raschke": "-1:1798736400000",
@@ -73,7 +73,7 @@
   "Regla 5/20 de Donchian": "1:1798801200000",
   "Caja de Darvas": "-1:1798736400000",
   "Sistema de volatilidad de Wilder": "0",
-  "Sistema Impulse de Elder": "-1:1798808400000",
+  "Sistema Impulse de Elder": "1:1798812000000",
   "Índice de fuerza de Elder": "1:1798804800000",
   "Método II de Bollinger (%b + MFI)": "-1:1798743600000",
   "ID/NR4 de Toby Crabel": "1:1798747200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -12,
+ "consDf": -9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -460,7 +460,7 @@
    "tp": 51545.1768,
    "lev": 5,
    "sent": 1798810790269,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
