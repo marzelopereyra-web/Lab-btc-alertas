@@ -11,7 +11,7 @@
   "Giro del histograma MACD": "1:1798747200000",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
-  "RSI estocástico": "1:1798776000000",
+  "RSI estocástico": "1:1798747200000",
   "Estocástico 14,3,3": "0",
   "Rebote en Bandas de Bollinger": "1:1798747200000",
   "Ruptura de Bandas de Bollinger": "-1:1798736400000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -31,
+ "consDf": -36,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
