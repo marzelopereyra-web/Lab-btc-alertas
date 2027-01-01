@@ -25,7 +25,7 @@
   "Chaikin Money Flow": "-1:1798747200000",
   "Awesome Oscillator": "-1:1798743600000",
   "TRIX": "-1:1798736400000",
-  "Aroon 25": "0",
+  "Aroon 25": "-1:1798765200000",
   "Vortex 14": "0",
   "Ruptura de inside bar": "1:1798747200000",
   "Ruptura con volumen": "0",
@@ -66,7 +66,7 @@
   "Connors RSI": "1:1798732800000",
   "Double 7s de Connors": "0",
   "RSI acumulado de Connors": "1:1798732800000",
-  "Método de 3 velas de Connors": "0",
+  "Método de 3 velas de Connors": "1:1798765200000",
   "R3 de Connors": "0",
   "RSI 25/75 de Connors": "1:1798732800000",
   "Tendencia de Ed Seykota (EMA 15/150)": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -11,
+ "consDf": -35,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -365,6 +365,18 @@
    "lev": 5,
    "sent": 1798759641240,
    "upd": true
+  },
+  {
+   "n": "Aroon 25",
+   "m": "fx",
+   "et": 1798765200000,
+   "dir": -1,
+   "e": 49187.88,
+   "sl": 50171.6376,
+   "tp": 47220.364799999996,
+   "lev": 5,
+   "sent": 1798767952495,
+   "upd": false
   }
  ],
  "cal": {
