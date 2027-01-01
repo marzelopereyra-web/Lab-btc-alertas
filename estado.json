@@ -42,7 +42,7 @@
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "1:1798747200000",
-  "Ruptura NR7": "-1:1798779600000",
+  "Ruptura NR7": "1:1798786800000",
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "1:1798747200000",
@@ -56,7 +56,7 @@
   "🅻 Rebote en la SMA 200": "0",
   "🅻 VWAP diario en tendencia": "1:1798772400000",
   "🅻 Ruptura del máximo/mínimo de ayer": "0",
-  "Ruptura de volatilidad de Larry Williams": "-1:1798776000000",
+  "Ruptura de volatilidad de Larry Williams": "1:1798786800000",
   "Oops! de Larry Williams": "-1:1798776000000",
   "Smash Day de Larry Williams": "1:1798772400000",
   "Holy Grail de Linda Raschke": "-1:1798736400000",
@@ -93,12 +93,12 @@
   "Tendencia de Andreas Clenow": "0",
   "TD Sequential (setup 9) de DeMark": "0",
   "Segunda entrada H2/L2 de Al Brooks": "0",
-  "2B de Victor Sperandeo": "0",
+  "2B de Victor Sperandeo": "-1:1798786800000",
   "Chandelier de Chuck LeBeau": "0",
   "Curva de Coppock": "1:1798768800000",
   "Stochastic Pop de Jake Bernstein": "0",
   "Bandas de aceleración de Price Headley": "-1:1798740000000",
-  "Gann HiLo Activator": "-1:1798768800000",
+  "Gann HiLo Activator": "1:1798786800000",
   "Barra de retroceso de Rob Hoffman": "0",
   "Media de 200 de Paul Tudor Jones": "0",
   "Pocket pivot de Morales y Kacher": "-1:1798736400000",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "-1:1798779600000"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -36,
+ "cons": 0,
+ "consDf": 1,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -471,6 +471,15 @@
     "Tendencia de Andreas Clenow|1798679700000"
    ],
    "t": 1798702749374
+  },
+  {
+   "dir": -1,
+   "nivel": 2,
+   "keys": [
+    "Connors RSI|1798785000000",
+    "Cruce dorado / de la muerte (SMA 50/200)|1798770600000"
+   ],
+   "t": 1798788079138
   }
  ]
 }
