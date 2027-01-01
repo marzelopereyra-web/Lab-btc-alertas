@@ -11,7 +11,7 @@
   "Giro del histograma MACD": "1:1798747200000",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
-  "RSI estocástico": "1:1798747200000",
+  "RSI estocástico": "1:1798776000000",
   "Estocástico 14,3,3": "0",
   "Rebote en Bandas de Bollinger": "1:1798747200000",
   "Ruptura de Bandas de Bollinger": "-1:1798736400000",
@@ -42,7 +42,7 @@
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "1:1798747200000",
-  "Ruptura NR7": "1:1798747200000",
+  "Ruptura NR7": "-1:1798779600000",
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "1:1798747200000",
@@ -103,11 +103,11 @@
   "Media de 200 de Paul Tudor Jones": "0",
   "Pocket pivot de Morales y Kacher": "-1:1798736400000",
   "Dual Thrust de Michael Chalek": "1:1798758000000",
-  "Bow Tie de Dave Landry": "0"
+  "Bow Tie de Dave Landry": "-1:1798779600000"
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -23,
+ "consDf": -31,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -400,7 +400,7 @@
    "tp": 51211.2224,
    "lev": 5,
    "sent": 1798777296423,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
