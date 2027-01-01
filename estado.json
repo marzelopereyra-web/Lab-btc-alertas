@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": 1,
- "consDf": 26,
+ "consDf": 9,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -424,7 +424,7 @@
    "tp": 51558.052,
    "lev": 5,
    "sent": 1798802487398,
-   "upd": false
+   "upd": true
   },
   {
    "n": "RSI 50 + EMA 200",
@@ -436,7 +436,7 @@
    "tp": 51558.052,
    "lev": 5,
    "sent": 1798802487398,
-   "upd": false
+   "upd": true
   }
  ],
  "cal": {
@@ -481,15 +481,6 @@
   ]
  },
  "co": [
-  {
-   "dir": -1,
-   "nivel": 1,
-   "keys": [
-    "Tendencia de Andreas Clenow|1798542900000",
-    "Bandas de aceleración de Price Headley|1798542900000"
-   ],
-   "t": 1798543815967
-  },
   {
    "dir": 1,
    "nivel": 1,
