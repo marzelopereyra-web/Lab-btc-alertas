@@ -22,7 +22,7 @@
   "Parabolic SAR": "0",
   "CCI ±100": "1:1798822800000",
   "Williams %R": "1:1798754400000",
-  "Chaikin Money Flow": "0",
+  "Chaikin Money Flow": "-1:1798830000000",
   "Awesome Oscillator": "0",
   "TRIX": "0",
   "Aroon 25": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -7,
+ "consDf": -14,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
