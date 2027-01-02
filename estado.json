@@ -20,7 +20,7 @@
   "Tortugas 20 velas (Donchian)": "-1:1798851600000",
   "Tortugas 55 velas (Donchian)": "-1:1798851600000",
   "Parabolic SAR": "1:1798884000000",
-  "CCI ±100": "1:1798869600000",
+  "CCI ±100": "0",
   "Williams %R": "1:1798855200000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": -1,
- "consDf": -23,
+ "cons": 1,
+ "consDf": 13,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
