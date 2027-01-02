@@ -8,12 +8,12 @@
   "Cruce EMA 20/50": "0",
   "Retroceso a EMA 20 con tendencia EMA 200": "0",
   "MACD cruce de señal": "0",
-  "Giro del histograma MACD": "0",
+  "Giro del histograma MACD": "1:1798855200000",
   "RSI 30/70": "0",
   "RSI-2 de Connors": "0",
-  "RSI estocástico": "0",
-  "Estocástico 14,3,3": "0",
-  "Rebote en Bandas de Bollinger": "0",
+  "RSI estocástico": "1:1798855200000",
+  "Estocástico 14,3,3": "1:1798855200000",
+  "Rebote en Bandas de Bollinger": "1:1798855200000",
   "Ruptura de Bandas de Bollinger": "0",
   "Squeeze de Bollinger/Keltner": "0",
   "Ruptura del canal de Keltner": "0",
@@ -21,7 +21,7 @@
   "Tortugas 55 velas (Donchian)": "-1:1798851600000",
   "Parabolic SAR": "0",
   "CCI ±100": "0",
-  "Williams %R": "0",
+  "Williams %R": "1:1798855200000",
   "Chaikin Money Flow": "0",
   "Awesome Oscillator": "0",
   "TRIX": "0",
@@ -29,7 +29,7 @@
   "Vortex 14": "0",
   "Ruptura de inside bar": "0",
   "Ruptura con volumen": "-1:1798851600000",
-  "Reversión a la media (z-score 50)": "0",
+  "Reversión a la media (z-score 50)": "1:1798855200000",
   "Pivotes clásicos R1/S1": "0",
   "Transformada de Fisher": "0",
   "Triple pantalla de Elder": "0",
@@ -37,11 +37,11 @@
   "Supertrend + EMA 200": "0",
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
-  "Pauta penetrante / nube oscura": "0",
+  "Pauta penetrante / nube oscura": "1:1798855200000",
   "Harami con RSI extremo": "0",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
-  "Canal de regresión lineal": "0",
+  "Canal de regresión lineal": "1:1798855200000",
   "Ruptura NR7": "0",
   "Donchian con filtro Choppiness": "0",
   "🅻 Estocástico + EMA 50": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 0,
- "consDf": 3,
+ "cons": 1,
+ "consDf": 6,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -220,7 +220,7 @@
    "tp": 45285.168,
    "lev": 5,
    "sent": 1798853672401,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Caja de Darvas",
@@ -232,7 +232,7 @@
    "tp": 45285.168,
    "lev": 5,
    "sent": 1798853672401,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Método II de Bollinger (%b + MFI)",
@@ -244,7 +244,7 @@
    "tp": 45285.168,
    "lev": 5,
    "sent": 1798853672401,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Barra de retroceso de Rob Hoffman",
@@ -256,7 +256,7 @@
    "tp": 45285.168,
    "lev": 5,
    "sent": 1798853672402,
-   "upd": false
+   "upd": true
   },
   {
    "n": "Pocket pivot de Morales y Kacher",
@@ -268,6 +268,18 @@
    "tp": 45285.168,
    "lev": 5,
    "sent": 1798853672402,
+   "upd": true
+  },
+  {
+   "n": "Reversión a la media (z-score 50)",
+   "m": "fx",
+   "et": 1798855200000,
+   "dir": 1,
+   "e": 47272.62,
+   "sl": 46327.1676,
+   "tp": 49163.52480000001,
+   "lev": 5,
+   "sent": 1798856376374,
    "upd": false
   }
  ],
