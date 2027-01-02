@@ -54,8 +54,8 @@
   "🅻 Retroceso de RSI en tendencia": "0",
   "🅻 Inside bar a favor de tendencia": "0",
   "🅻 Rebote en la SMA 200": "0",
-  "🅻 VWAP diario en tendencia": "0",
-  "🅻 Ruptura del máximo/mínimo de ayer": "0",
+  "🅻 VWAP diario en tendencia": "-1:1798866000000",
+  "🅻 Ruptura del máximo/mínimo de ayer": "-1:1798866000000",
   "Ruptura de volatilidad de Larry Williams": "-1:1798851600000",
   "Oops! de Larry Williams": "0",
   "Smash Day de Larry Williams": "0",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -10,
+ "consDf": -27,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -304,6 +304,18 @@
    "tp": 49063.3624,
    "lev": 5,
    "sent": 1798864135071,
+   "upd": true
+  },
+  {
+   "n": "🅻 Ruptura del máximo/mínimo de ayer",
+   "m": "fx",
+   "et": 1798866000000,
+   "dir": -1,
+   "e": 47028.52,
+   "sl": 47969.0904,
+   "tp": 45147.379199999996,
+   "lev": 5,
+   "sent": 1798866819377,
    "upd": false
   }
  ],
