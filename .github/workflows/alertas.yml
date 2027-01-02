@@ -28,3 +28,18 @@ jobs:
           git config user.email "alertas-bot@users.noreply.github.com"
           git add estado.json
           git diff --cached --quiet || (git commit -m "Actualiza estado de señales" && git push)
+      # Avisos de oro en simulación: van después y aparte, así una falla del oro no frena los avisos de Bitcoin
+      - name: Oro en simulación
+        if: ${{ !cancelled() }}
+        run: node oro.mjs
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      - name: Guardar oro
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f oro.json ] || exit 0
+          git config user.name "alertas-bot"
+          git config user.email "alertas-bot@users.noreply.github.com"
+          git add oro.json
+          git diff --cached --quiet || git commit -m "Actualiza cuenta de oro" -- oro.json
+          git push || (git checkout -- . && git pull --rebase && git push)
