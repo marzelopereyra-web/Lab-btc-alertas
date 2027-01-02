@@ -47,7 +47,7 @@
   "🅻 Estocástico + EMA 50": "0",
   "🅻 Retroceso de Fibonacci 61,8%": "0",
   "🅻 Retroceso a la media de Bollinger": "0",
-  "🅻 Tres velas en contra en tendencia": "0",
+  "🅻 Tres velas en contra en tendencia": "-1:1798862400000",
   "🅻 IBS con SMA 200": "0",
   "🅻 Ruptura de 50 velas con ADX": "-1:1798851600000",
   "🅻 MACD + EMA 200": "0",
@@ -74,7 +74,7 @@
   "Caja de Darvas": "-1:1798851600000",
   "Sistema de volatilidad de Wilder": "0",
   "Sistema Impulse de Elder": "0",
-  "Índice de fuerza de Elder": "0",
+  "Índice de fuerza de Elder": "-1:1798862400000",
   "Método II de Bollinger (%b + MFI)": "-1:1798851600000",
   "ID/NR4 de Toby Crabel": "0",
   "Rango de apertura de Toby Crabel": "0",
@@ -91,7 +91,7 @@
   "Spring y upthrust de Wyckoff": "1:1798844400000",
   "Canal de Keltner original (1960)": "0",
   "Tendencia de Andreas Clenow": "-1:1798851600000",
-  "TD Sequential (setup 9) de DeMark": "0",
+  "TD Sequential (setup 9) de DeMark": "1:1798862400000",
   "Segunda entrada H2/L2 de Al Brooks": "0",
   "2B de Victor Sperandeo": "0",
   "Chandelier de Chuck LeBeau": "0",
@@ -106,8 +106,8 @@
   "Bow Tie de Dave Landry": "0"
  },
  "src": "Binance",
- "cons": 1,
- "consDf": 11,
+ "cons": -1,
+ "consDf": -10,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
@@ -293,6 +293,18 @@
    "lev": 5,
    "sent": 1798859025858,
    "upd": true
+  },
+  {
+   "n": "TD Sequential (setup 9) de DeMark",
+   "m": "fx",
+   "et": 1798862400000,
+   "dir": 1,
+   "e": 47176.31,
+   "sl": 46232.7838,
+   "tp": 49063.3624,
+   "lev": 5,
+   "sent": 1798864135071,
+   "upd": false
   }
  ],
  "cal": {
