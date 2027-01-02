@@ -38,7 +38,7 @@
   "RSI 50 + EMA 200": "0",
   "Estrella de la mañana / de la tarde": "0",
   "Pauta penetrante / nube oscura": "1:1798855200000",
-  "Harami con RSI extremo": "0",
+  "Harami con RSI extremo": "1:1798873200000",
   "KST (Know Sure Thing)": "0",
   "Schaff Trend Cycle": "0",
   "Canal de regresión lineal": "1:1798855200000",
@@ -107,7 +107,7 @@
  },
  "src": "Binance",
  "cons": -1,
- "consDf": -32,
+ "consDf": -20,
  "hpos": {
   "🅻 Estocástico + EMA 50": "0",
   "RSI-2 de Connors": "0",
